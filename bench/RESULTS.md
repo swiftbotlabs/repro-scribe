@@ -30,4 +30,7 @@ Code: the sha256 of every source file is in [runs/2026-12-18-gemini/started](run
 
 Final code, same models. After 1 case (doctor-json: #1088 DUP by both hunters, report saved) every request answered 429 from 10:18 UTC. Kept as is: [runs/2026-12-18-gemini-run2-stopped/](runs/2026-12-18-gemini-run2-stopped/).
 
-<!--RERUN-->
+## Rerun of the 3 rejected cases: stopped by the free-tier quota
+
+Final code, gemini-3.5-flash + gemini-flash-latest. The first case ended in HTTP 429 on both tries (45 requests, 11 answered); no
+dedup result can be read from it. Details: [runs/2026-12-18-rerun-rejected/NOTE.md](runs/2026-12-18-rerun-rejected/NOTE.md).

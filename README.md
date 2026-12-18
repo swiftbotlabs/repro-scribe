@@ -9,7 +9,7 @@
 **What it shows that triage bots don't:** it does not classify a report someone already wrote. It runs the failing command itself
 on a clean install, searches the tracker with two models that must agree, and refuses to save any claim the tool output doesn't
 back. On 9 real OpenMinion failures (18 Dec 2026) every duplicate call it made was right (3 of 3, no false duplicate), and two of
-the nine are bugs nobody had filed (F12, F13). It found 3 of the 6 known duplicates: recall is its weak side, and the numbers say so.
+the nine are problems nobody had filed (F12, F13). It found 3 of the 6 known duplicates: recall is its weak side, and the numbers say so.
 
 **Demo (2:32, narrated):** [docs/repro-scribe-demo.mp4](docs/repro-scribe-demo.mp4). The pipeline, a live Cortensor Portal run (real
 gateway ledger with Portal request ids), the 13-check probe, and the findings.
@@ -71,7 +71,9 @@ provider error ("unsupported tool", F14); 3 times the model skipped an evidence 
 bug and left the openminion version out of the environment line; it named #882 (related, not a duplicate) for the logging bug; and
 it named #1088 on the control. None of the three was saved as a draft. What changed after run 1: a failed hunter is retried in a
 fresh session (up to 3 tries), the needs-info questions are written even when the model forgets the handoff, and the writer gets
-the captured environment line verbatim. <!--RERUN-->
+the captured environment line verbatim. A rerun of those three cases on the final code could not be completed on 18 Dec: the
+free-tier quota of the remaining Gemini models ran out during the first case (`bench/runs/2026-12-18-rerun-rejected/NOTE.md`; its trace
+shows the retries and the evidence backfill working, and no report saved without evidence).
 
 **Run 2** of all nine on that final code stopped after one case (`doctor --json`: DUP #1088 again, report saved) when the free tier's
 daily quota for both models ran out at 10:18 UTC (`bench/runs/2026-12-18-gemini-run2-stopped/NOTE.md`, ledger kept).

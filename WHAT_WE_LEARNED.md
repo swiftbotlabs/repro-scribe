@@ -139,12 +139,15 @@ Second live run (20 Nov 2026, 18:08-19:27 UTC; `examples/portal-run/live2/`), `-
 - **Ask (OpenMinion)**: `forced_tools` forces one tool; a way to require a *set* of tools before the turn may close (here:
   `reproduce` and `capture_environment`; for the hunter, at least one search) would stop the model closing early.
 
-## F12. `openminion status tools` leaves a daemon running (0.1.27, new)
+## F12. An inspect command starts a daemon that outlives it (0.1.27)
 
-On a fresh home, `openminion status tools` starts `python -m openminion.daemon serve` and the process is still alive after the
-command has returned. Run it in CI or a script and each call leaves one more background process. Repro:
-`python bench/cases/status_tools_daemon.py` (exits 1 while the bug is there). Repro Scribe found it in its own sandbox: `reproduce`
-now reaps anything left running in its temp home and reports `left_running_after_exit`. Not in the 18 Dec issue snapshot.
+On a fresh home, `openminion status tools` (an inspect command) starts `python -m openminion.daemon serve` on 127.0.0.1:18789 and
+the daemon is still running after the command has returned; the only hint is `source=daemon` in the output. It comes from the
+`runtime.daemon_auto_start` default (true), so it is a design choice rather than a crash, but a surprising one in CI or a script:
+the job ends with a server still listening, holding the home's files. `status readiness` says it runs "without starting runtime";
+the other inspect commands could do the same, or print that they started a daemon. Repro: `python bench/cases/status_tools_daemon.py`
+(exits 1 while it happens). Repro Scribe noticed it in its own sandbox: `reproduce` now stops anything left running in its temp home
+and reports `left_running_after_exit`. Not in the 18 Dec issue snapshot; related: #1054 (daemon outlives its deleted home).
 
 ## F13. `openminion tasks list` prints ~67 INFO bootstrap lines on stderr (0.1.27, new variant of #882)
 

@@ -13,7 +13,7 @@ Each item has a repro in [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md) or `findings/`
 | F6 | config | connection `base_url` override ignored by `Agent.run`; `providers.openai.base_url` used | new |
 | F7 | Portal + hybrid tool calls | oss-20b reply `Respond(answer=Paris, freshness=Known)` returned as text | new |
 | F10 | Portal | 502 for model-output validation errors ("function not advertised", "tool arguments do not match") | new, request ids listed |
-| F12 | CLI | `openminion status tools` on a fresh home starts `python -m openminion.daemon serve` and leaves it running after the command exits (0.1.27). Repro: `python bench/cases/status_tools_daemon.py` | new, found by the benchmark; not in the 464-issue snapshot |
+| F12 | CLI | the inspect command `openminion status tools` on a fresh home starts `python -m openminion.daemon serve` (the `runtime.daemon_auto_start` default) and leaves it running after it exits, without saying so (0.1.27). Repro: `python bench/cases/status_tools_daemon.py` | not in the 464-issue snapshot (related: #1054); a design choice worth surfacing, not a crash |
 | F13 | CLI logging | `openminion tasks list` prints ~67 INFO bootstrap lines on stderr on a fresh home (0.1.27). Repro: `python bench/cases/list_info_logs.py` | new variant, related to #882 |
 | F14 | OpenAI-compatible providers | on Gemini's OpenAI endpoint some turns end in `ProviderError: openai response returned an unsupported tool` or `EMPTY_PROVIDER_RESPONSE`; a retry in a fresh session usually passes | seen in 6 of 9 benchmark cases (counts in bench/RESULTS.md) |
 | F11 | agent loop on Portal | the model closes turns without required tools (no environment capture, no search); a "required tool set" would help | complete live run, 24 request ids |
