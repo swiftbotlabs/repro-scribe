@@ -1,0 +1,9 @@
+{"id": "doctor-json", "exit": 0, "seconds": 128.8, "consensus": {"1088": "DUP"}, "hunters": [{"1088": "DUP"}, {"1088": "DUP"}], "checks": ["ok"], "handoff": false, "rejected": false, "reproduced": true, "searches": ["openminion doctor json config", "openminion config not found", "openminion doctor json", "config file not found doctor json", "openminion doctor json config missing", "doctor json config missing"]}
+{"id": "sessions-list", "exit": 1, "seconds": 20.8}
+{"id": "verify-unit", "exit": 1, "seconds": 24.5}
+{"id": "reply-prefix", "exit": 1, "seconds": 22.8}
+{"id": "instructions-cut", "exit": 1, "seconds": 24.1}
+{"id": "output-type-schema", "exit": 1, "seconds": 22.4}
+{"id": "status-tools-daemon", "exit": 1, "seconds": 27.8}
+{"id": "tasks-list-logs", "exit": 1, "seconds": 22.3}
+{"id": "control-version", "exit": 1, "seconds": 17.0}

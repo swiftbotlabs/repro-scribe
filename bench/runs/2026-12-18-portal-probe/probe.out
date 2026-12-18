@@ -1,0 +1,28 @@
+FAIL  agent_run          302.2s    2 req  TurnTimeoutError: Turn execution timed out after 300.00 seconds.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 32874)
+Traceback (most recent call last):
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 755, in __init__
+    self.handle()
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/http/server.py", line 442, in handle
+    self.handle_one_request()
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/http/server.py", line 428, in handle_one_request
+    method()
+  File "/data/cortensor-hack5/repro-scribe/repro_scribe/gateway.py", line 425, in do_POST
+    self._send(status, payload, ctype, headers)
+  File "/data/cortensor-hack5/repro-scribe/repro_scribe/gateway.py", line 408, in _send
+    self.wfile.write(body)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 834, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+FAIL  tool_call          300.2s    1 req  TurnTimeoutError: Turn execution timed out after 300.00 seconds.
+0/2 passed (portal)
+
+real	10m12.503s
+user	0m16.505s
+sys	0m1.216s

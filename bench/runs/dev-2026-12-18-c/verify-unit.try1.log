@@ -1,0 +1,57 @@
+## cli: openminion verify unit fails unconditionally in pip/wheel installs
+
+The `openminion verify` command fails across all categories because it attempts to locate a test directory that is missing from standard pip/wheel installations.
+
+### Reproduce
+
+```bash
+openminion verify
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+The verify command should either pass or skip the unit test step when installed via pip.
+
+### Actual
+
+verify unit: tests directory not found: /data/cortensor-hack5/.venv127/lib/python3.11/tests
+
+<details><summary>Output (tail)</summary>
+
+```text
+verify unit: tests directory not found: /data/cortensor-hack5/.venv127/lib/python3.11/tests
+verify smoke: doctor => fail
+verify smoke: protocol => ok
+verify smoke: agent-check => fail
+verify skills: fail (skills=0 warnings=0 errors=1)
+verify: FAIL suite=all
+- unit: fail
+- smoke: fail
+- skills: fail
+```
+
+</details>
+
+### Environment
+
+Python 3.11.18, openminion 0.1.27, Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+
+### Possible duplicates
+
+- #1023 https://github.com/openminion/openminion/issues/1023: The reported symptom and root cause match issue #1023 exactly.
+
+### Severity
+
+major
+
+### Suggested fix
+
+unknown
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-gemini/verify-unit.md  (124.3 s, 11 tool calls)
+
+--- stderr ---
+model requests: 28 (110.3 s), retried 1, rerouted 19, failed 0; ledger bench/runs/2026-12-18-gemini/ledger.jsonl
+human approval for save_draft: asked, yes

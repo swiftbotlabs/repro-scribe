@@ -1,0 +1,458 @@
+{
+ "seconds": 125.7,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/status_tools_daemon.py"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "call_7373852053843301308"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "read-only status command background daemon"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "status command daemon background"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "status command daemon"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "status command daemon outlive"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "read-only status command leaves daemon"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "daemon background process status command"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {},
+  {}
+ ],
+ "consensus": {},
+ "handoff_used": true,
+ "signature": null,
+ "stream_events": 39,
+ "writer_retries": [],
+ "session_id": "repro-scribe-writer-20261218T091930-1",
+ "report": {
+  "title": "cli: read-only status command leaves background OpenMinion daemon running",
+  "summary": "A read-only status command implicitly spawns a background OpenMinion daemon to query status or availability, but fails to clean it up upon exit, leaving the daemon process running.",
+  "reproduction_command": "python /data/cortensor-hack5/repro-scribe/bench/cases/status_tools_daemon.py",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "The status command exits cleanly without leaving any background daemon processes running.",
+  "actual": "FAIL: a read-only status command started 1 background process(es) (an OpenMinion daemon) that outlive it",
+  "environment": "Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43, openminion 0.1.27",
+  "possible_duplicates": [],
+  "severity": "major",
+  "suggested_fix": "unknown"
+ },
+ "ledger": "bench/runs/2026-12-18-gemini/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/status_tools_daemon.py"
+   },
+   "result": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/status_tools_daemon.py",
+    "exit_code": 1,
+    "seconds": 14.28,
+    "stdout_tail": "status tools: exit 0; status tools: ok=True source=daemon total=106 available=106 blocked=0 disabled=0\nstill running after the command exited: pid 33013: /data/cortensor-hack5/.venv127/bin/python3.11 -m openminion.daemon serve --config /data/cortensor-hack5/tmp/repro-fp0a6f60/home/.openminion/agents.json --host 1\nFAIL: a read-only status command started 1 background process(es) (an OpenMinion daemon) that outlive it\n",
+    "stderr_tail": "",
+    "left_running_after_exit": 1
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   }
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "call_7373852053843301308"
+   },
+   "result": {
+    "approved": true,
+    "mode": "policy"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "read-only status command background daemon"
+   },
+   "result": {
+    "query": "read-only status command background daemon",
+    "total": 51,
+    "items": [
+     {
+      "number": 1111,
+      "title": "docs: the opsctl command-plan example in system-operations.md fails with \"No such option: -a\"",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1111",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1109,
+      "title": "docs: system-operations.md shows openminion debug module <name>, but the command requires --name",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1109",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 591,
+      "title": "cli: `status` and `service` resolve a different config file than every other command",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/591",
+      "labels": [
+       "area:config",
+       "area:runtime",
+       "bug"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1255,
+      "title": "[0.1.27] config: an unknown runtime.process_mode silently runs as daemon (in_process included)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1255",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 4.57
+     },
+     {
+      "number": 1243,
+      "title": "`plugins install --root` enables a plugin outside discovery roots, leaving `plugins list` and other commands failing with `Enabled plugin was not found`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1243",
+      "labels": [
+       "area:cli",
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.57
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "status command daemon background"
+   },
+   "result": {
+    "query": "status command daemon background",
+    "total": 37,
+    "items": [
+     {
+      "number": 1111,
+      "title": "docs: the opsctl command-plan example in system-operations.md fails with \"No such option: -a\"",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1111",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1109,
+      "title": "docs: system-operations.md shows openminion debug module <name>, but the command requires --name",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1109",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 591,
+      "title": "cli: `status` and `service` resolve a different config file than every other command",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/591",
+      "labels": [
+       "area:config",
+       "area:runtime",
+       "bug"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1255,
+      "title": "[0.1.27] config: an unknown runtime.process_mode silently runs as daemon (in_process included)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1255",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 4.57
+     },
+     {
+      "number": 1243,
+      "title": "`plugins install --root` enables a plugin outside discovery roots, leaving `plugins list` and other commands failing with `Enabled plugin was not found`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1243",
+      "labels": [
+       "area:cli",
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.57
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "status command daemon"
+   },
+   "result": {
+    "query": "status command daemon",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "NONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "status command daemon outlive"
+   },
+   "result": {
+    "query": "status command daemon outlive",
+    "total": 37,
+    "items": [
+     {
+      "number": 1054,
+      "title": "daemon serve outlives its deleted home and re-creates an empty skeleton on the next connection (0.1.25)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1054",
+      "labels": [
+       "area:runtime",
+       "area:sdk",
+       "documentation",
+       "question"
+      ],
+      "score": 11.02
+     },
+     {
+      "number": 1111,
+      "title": "docs: the opsctl command-plan example in system-operations.md fails with \"No such option: -a\"",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1111",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1109,
+      "title": "docs: system-operations.md shows openminion debug module <name>, but the command requires --name",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1109",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 591,
+      "title": "cli: `status` and `service` resolve a different config file than every other command",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/591",
+      "labels": [
+       "area:config",
+       "area:runtime",
+       "bug"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1255,
+      "title": "[0.1.27] config: an unknown runtime.process_mode silently runs as daemon (in_process included)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1255",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 4.57
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "read-only status command leaves daemon"
+   },
+   "result": {
+    "query": "read-only status command leaves daemon",
+    "total": 59,
+    "items": [
+     {
+      "number": 403,
+      "title": "memctl leaves the memory audit database open after a write command until garbage collection, blocking file cleanup on Windows",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/403",
+      "labels": [
+       "area:runtime",
+       "bug",
+       "platform:windows"
+      ],
+      "score": 9.41
+     },
+     {
+      "number": 1111,
+      "title": "docs: the opsctl command-plan example in system-operations.md fails with \"No such option: -a\"",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1111",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1109,
+      "title": "docs: system-operations.md shows openminion debug module <name>, but the command requires --name",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1109",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 591,
+      "title": "cli: `status` and `service` resolve a different config file than every other command",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/591",
+      "labels": [
+       "area:config",
+       "area:runtime",
+       "bug"
+      ],
+      "score": 8.88
+     },
+     {
+      "number": 1200,
+      "title": "bug(storage): restore_snapshot leaves stale -wal/-shm sidecars on WAL-mode DBs (undoing rollback/restore), and backup_cli breaks on paths with spaces",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1200",
+      "labels": [
+       "area:storage",
+       "bug"
+      ],
+      "score": 4.84
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "daemon background process status command"
+   },
+   "result": {
+    "query": "daemon background process status command",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "NONE"
+   }
+  }
+ ]
+}

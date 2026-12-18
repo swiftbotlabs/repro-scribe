@@ -1,0 +1,49 @@
+## openminion sessions list: startup error due to missing agents.json on fresh install
+
+Running `openminion sessions list` on a fresh installation fails during startup because the CLI expects the configuration file `agents.json` to be present, but it is not automatically created.
+
+### Reproduce
+
+```bash
+openminion sessions list
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+An empty list or clear next step on a fresh install, with exit code 0.
+
+### Actual
+
+openminion sessions: startup error — config file not found: /data/cortensor-hack5/tmp/repro-gbf5x27l/home/.openminion/agents.json
+
+<details><summary>Output (tail)</summary>
+
+```text
+openminion sessions: startup error — config file not found: /data/cortensor-hack5/tmp/repro-gbf5x27l/home/.openminion/agents.json
+```
+
+</details>
+
+### Environment
+
+Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43, openminion 0.1.27
+
+### Possible duplicates
+
+- none found
+
+### Severity
+
+major
+
+### Suggested fix
+
+Implement automatic creation of default configuration files/directories during CLI startup or when invoking commands that require them.
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-gemini/sessions-list.md  (240.3 s, 17 tool calls)
+
+--- stderr ---
+model requests: 34 (231.0 s), retried 2, rerouted 9, failed 0; ledger bench/runs/2026-12-18-gemini/ledger.jsonl
+human approval for save_draft: asked, yes

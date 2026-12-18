@@ -378,7 +378,7 @@ class Gateway:
 
     def __init__(self, upstream: str = "portal", models: list[str] | None = None, ledger: str | Path | None = None,
                  api_key_env: str = "CORTENSOR_API_KEY", attempts: int = 3, timeout_s: float = 150.0,
-                 backoff_s: float = 2.0, port: int = 0, fail_plan: dict[str, int] | None = None):
+                 backoff_s: float = 2.0, port: int = 0, fail_plan: dict[str, int] | None = None, min_interval_s: float = 0.0):
         self.upstream = upstream
         self.upstream_url = PORTAL_URL if upstream == "portal" else upstream
         self.router = Router(models or ["oss-20b", "gemma4"])
@@ -387,6 +387,9 @@ class Gateway:
         self.api_key_env, self.attempts, self.timeout_s, self.backoff_s = api_key_env, attempts, timeout_s, backoff_s
         self.fail_plan = dict(fail_plan or {})     # loopback only: {model: n} = fail the next n requests to that model with 503
         self._lock = threading.Lock()
+        # Pacing for rate-limited upstreams (free tiers): at most one request every min_interval_s, and a 429's Retry-After is
+        # honoured before the retry (OpenMinion's own retry ignores Retry-After: upstream issue #717).
+        self.min_interval_s, self._pace_lock, self._last_send, self._retry_after = min_interval_s, threading.Lock(), 0.0, 0.0
         gw = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -444,7 +447,9 @@ class Gateway:
         status, payload, ctype, served, rid = 502, b'{"error":"no attempt"}', "application/json", None, None
         for i, model in enumerate(self.router.plan(requested if requested in self.router.health else None, self.attempts)):
             if i:
-                time.sleep(self.backoff_s * (2 ** (i - 1)) if self.upstream != "loopback" else 0)
+                wait = self.backoff_s * (2 ** (i - 1)) if self.upstream != "loopback" else 0
+                time.sleep(min(60.0, max(wait, self._retry_after)))
+                self._retry_after = 0.0
             a0 = time.monotonic()
             status, payload, ctype, rid, err = self._forward({**body, "model": model}, model)
             secs = round(time.monotonic() - a0, 2)
@@ -480,6 +485,10 @@ class Gateway:
             if body.get("stream"):
                 return 200, _sse(model, msg), "text/event-stream", f"loop-{len(self.entries)}", ""
             return 200, json.dumps(_completion(model, msg)).encode(), "application/json", f"loop-{len(self.entries)}", ""
+        if self.min_interval_s:
+            with self._pace_lock:
+                time.sleep(max(0.0, self._last_send + self.min_interval_s - time.monotonic()))
+                self._last_send = time.monotonic()
         key = os.environ.get(self.api_key_env, "")
         req = urllib.request.Request(self.upstream_url.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
@@ -488,6 +497,11 @@ class Gateway:
                 return resp.status, resp.read(), resp.headers.get("content-type", "application/json"), resp.headers.get("x-request-id"), ""
         except urllib.error.HTTPError as exc:
             data = exc.read()
+            if exc.code == 429:
+                try:
+                    self._retry_after = float(exc.headers.get("retry-after") or 0) or 20.0
+                except ValueError:
+                    self._retry_after = 20.0
             return exc.code, data, exc.headers.get("content-type", "application/json"), exc.headers.get("x-request-id"), data[:200].decode("utf-8", "replace")
         except Exception as exc:  # timeout or connection error: retried, then reported as 504
             return -1, json.dumps({"error": f"{type(exc).__name__}: {exc}"}).encode(), "application/json", None, f"{type(exc).__name__}: {exc}"
@@ -529,3 +543,39 @@ def write_home(home: Path, base_url: str, models: list[str]) -> Path:
     data.setdefault("providers", {}).setdefault("openai", {})["base_url"] = base_url
     cfg.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return cfg
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run the gateway on its own, in front of any OpenMinion app (or any OpenAI-compatible client):
+
+        repro-scribe-gateway --upstream portal --models gemma4,oss-20b --port 8790 --ledger portal.ledger.jsonl
+        # then point the client's base_url at http://127.0.0.1:8790/v1
+
+    Ctrl-C stops it and prints the summary (requests, retries, reroutes, failures, last request ids)."""
+    import argparse
+    ap = argparse.ArgumentParser(prog="repro-scribe-gateway", description="Routing, retries, circuit breaker and a request-id "
+                                 "ledger in front of Cortensor Portal or any OpenAI-compatible endpoint. Listens on 127.0.0.1 only.")
+    ap.add_argument("--upstream", default="portal", help="portal (default), loopback (offline scripted model) or a base URL")
+    ap.add_argument("--models", default="oss-20b,gemma4", help="model aliases, in preference order")
+    ap.add_argument("--port", type=int, default=8790)
+    ap.add_argument("--ledger", help="JSONL file: one line per request (shape, timing, request ids; never prompts or keys)")
+    ap.add_argument("--key-env", default="CORTENSOR_API_KEY", help="environment variable holding the upstream key")
+    ap.add_argument("--attempts", type=int, default=3)
+    ap.add_argument("--timeout", type=float, default=150.0, help="seconds per upstream attempt")
+    ap.add_argument("--min-interval", type=float, default=0.0, help="at most one upstream request every N seconds")
+    a = ap.parse_args(argv)
+    gw = Gateway(upstream=a.upstream, models=[m.strip() for m in a.models.split(",") if m.strip()], ledger=a.ledger,
+                 api_key_env=a.key_env, attempts=a.attempts, timeout_s=a.timeout, port=a.port, min_interval_s=a.min_interval)
+    with gw:
+        print(f"gateway on {gw.base_url} -> {gw.upstream_url}  (Ctrl-C to stop)", flush=True)
+        try:
+            while True:
+                time.sleep(3600)
+        except KeyboardInterrupt:
+            pass
+        print(json.dumps(gw.summary(), indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

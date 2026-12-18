@@ -1,0 +1,4722 @@
+{
+"_note": "Frozen snapshot of all 464 issues (titles, labels, open/closed) of openminion/openminion, read from the public issues list pages on 2026-12-18 ~09:00 UTC. Pull requests not included. Used by bench/ and --issues-snapshot so duplicate searches are repeatable and need no GitHub API.",
+"repo": "openminion/openminion",
+"taken": "2026-12-18",
+"issue": [
+{
+"number": 1275,
+"title": "Skill ingest succeeds with admission.pending, but list shows nothing and show returns NOT_FOUND until admission",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1275",
+"labels": [
+"area:skills",
+"documentation"
+]
+},
+{
+"number": 1274,
+"title": "[0.1.27] config: provider_config_overrides of the default model connection are ignored; providers.<name> wins",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1274",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1273,
+"title": "[0.1.27] prompting: the system prompt tells the model to call respond/clarify and lists enabled_tools that the request does not offer; obeying fails the turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1273",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1272,
+"title": "[0.1.27] config: context.identity_budget.total_tokens can lower the instruction limit but not raise it",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1272",
+"labels": [
+"area:brain"
+]
+},
+{
+"number": 1270,
+"title": "[0.1.27] github_pr_review requeues an unchanged approved PR when the optional summary is absent",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1270",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1269,
+"title": "[0.1.27] github.fetch_checks stays pending on completed Actions-only CI when expected_checks is omitted",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1269",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1268,
+"title": "[0.1.27] github.fetch_checks reports overall success on a truncated run list with an unseen failure",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1268",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1267,
+"title": "[0.1.27] github_pr_review emits a skipped PR absent from the facts while dropping the same reviewed PR",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1267",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1266,
+"title": "[0.1.27] github_pr_review double-counts findings and loses earlier hashes for repeated PR rows",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1266",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1265,
+"title": "[0.1.27] github_pr_review marks a still-open PR closed when it falls off page one",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1265",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1264,
+"title": "[0.1.27] github.fetch_comments accepts limit=150 but requests one oversized page and misses comments 101-150",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1264",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1263,
+"title": "[0.1.27] github_pr_review: a single closure repeats on every successful empty poll",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1263",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1262,
+"title": "[0.1.27] github_pr_review: unavailable list tool reports every previously seen PR as closed",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1262",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1261,
+"title": "[0.1.27] github_pr_review: state_filter=all labels a closed PR as newly opened",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1261",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1260,
+"title": "[0.1.27] save_config writes a second tool_schema_shortlisting_enabled=true that overrides a later runtime edit to false",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1260",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1259,
+"title": "[0.1.27] A provider raising the public openminion.ProviderError(code=...) loses its code and details, and the call is retried 9 times",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1259",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1258,
+"title": "[0.1.27] capability_report() marks the provider serving turns as disabled and \"blocked by the effective provider allowlist\" when no allowlist is configured",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1258",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1257,
+"title": "[0.1.27] brain: Portal's HTTP 502 to the closure judge's forced submit_output call skips the structured retry, so the judge fails closed",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1257",
+"labels": [
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 1256,
+"title": "[0.1.27] cli: setup --json is documented as a general flag but only works with --list-providers",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1256",
+"labels": [
+"area:cli",
+"documentation"
+]
+},
+{
+"number": 1255,
+"title": "[0.1.27] config: an unknown runtime.process_mode silently runs as daemon (in_process included)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1255",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1254,
+"title": "[0.1.27] runtime: a key-less default agent stops APIRuntime from starting, even for runs that name another agent",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1254",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1253,
+"title": "[0.1.27] llm(cortensor): the /api/v1/ to /api/v2/ base URL rewrite makes the router's v1-only trial and x402 completion routes unreachable",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1253",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1248,
+"title": "policy: a non-English or unlisted reply to a confirmation prompt (\"sim\", \"ok\", \"approve\") silently drops the pending action instead of re-asking",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1248",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 1247,
+"title": "tools(fetch): web.fetch ignores <meta charset> and decodes legacy-encoded HTML as UTF-8, replacing accented characters with U+FFFD",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1247",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1245,
+"title": "`openminion skill ingest` fails with `UNKNOWN` when the user id has no passwd entry (`docker run --user`)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1245",
+"labels": [
+"area:cli",
+"area:identity",
+"area:skills",
+"bug"
+]
+},
+{
+"number": 1244,
+"title": "`sessions expire --at not-a-date` succeeds and stores `\"not-a-date\"` in `expires_at`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1244",
+"labels": [
+"area:cli",
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1243,
+"title": "`plugins install --root` enables a plugin outside discovery roots, leaving `plugins list` and other commands failing with `Enabled plugin was not found`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1243",
+"labels": [
+"area:cli",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1242,
+"title": "`status tokens`, `status context-trace`, and `debug timeline` reject session ids that `sessions show` finds",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1242",
+"labels": [
+"area:cli",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 1240,
+"title": "[Windows 0.1.27] Omitted cron timezone silently resolves to UTC on a UTC+8 host even with tzdata installed",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1240",
+"labels": [
+"area:scheduling",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 1239,
+"title": "[0.1.27] compute_next_due skips pending staggered cron occurrences and can turn a one-minute cadence into three minutes",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1239",
+"labels": [
+"area:scheduling",
+"bug"
+]
+},
+{
+"number": 1238,
+"title": "[0.1.27] Knowledge graph settings interpret \"false\" as enabled and reject watch=\"false\" as automatic refresh",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1238",
+"labels": [
+"area:config",
+"question"
+]
+},
+{
+"number": 1237,
+"title": "[0.1.27] Editing a to_dict() export changes the resolved retrieval budget in two separately parsed configs",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1237",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1236,
+"title": "[0.1.27] OpenMinionConfig.to_dict and save_config drop the entire vector section on round-trip",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1236",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1235,
+"title": "[0.1.27] Handoff returns ok=True and verified=True for a target with explicit run_state=\"failed\"",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1235",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1234,
+"title": "[0.1.27] Custom @tool results lose nested provider and endpoints fields in both data and content",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1234",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1233,
+"title": "[0.1.27] @tool runs AfterValidator twice through execute_tool_spec_call, silently shifting the requested page",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1233",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1230,
+"title": "Groq: agent tool names leak into submit_output-only internal calls, causing HTTP 400 tool_use_failed",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1230",
+"labels": [
+"area:brain",
+"area:providers",
+"question"
+]
+},
+{
+"number": 1229,
+"title": "[0.1.27] `simulate_call` at a pruned block returns `RPC_UNAVAILABLE`, the same as an RPC outage",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1229",
+"labels": [
+"area:tools",
+"enhancement"
+]
+},
+{
+"number": 1227,
+"title": "Freshness verifier ignores dated evidence inside JSON-string tool results",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1227",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 1226,
+"title": "config: `config init`/`setup` write an absolute `storage.path`, so a config reused under another data root keeps writing sessions to the first root",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1226",
+"labels": [
+"area:config",
+"question"
+]
+},
+{
+"number": 1225,
+"title": "sdk/policy: an approved `@tool(min_scope=\"POWER_USER\")` call is still denied with `missing_tool_scope`, and the run reports `completed`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1225",
+"labels": [
+"area:approvals",
+"question"
+]
+},
+{
+"number": 1224,
+"title": "mcp: stdio MCP servers cannot be used on Windows - `StdioMCPTransport` calls `select()` on a pipe (WinError 10038)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1224",
+"labels": [
+"area:mcp",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 1223,
+"title": "Question (perf): should a fresh SQLite home survive concurrent first turns and concurrent `APIRuntime` builds?",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1223",
+"labels": [
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1222,
+"title": "Question (perf): should parallel children with `@tool`s on one `APIRuntime` wait for each other's whole turn?",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1222",
+"labels": [
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 1221,
+"title": "`openminion cron run` reports ok and `queued` without a daemon, and the run never starts",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1221",
+"labels": [
+"area:cli",
+"area:scheduling",
+"enhancement"
+]
+},
+{
+"number": 1220,
+"title": "`@tool` parameter typed `datetime` ends the turn with RUNTIME_ERROR before the handler runs",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1220",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1219,
+"title": "[0.1.26] A text reply holding only the `respond` arguments reaches the user as raw JSON",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1219",
+"labels": [
+"area:providers",
+"question"
+]
+},
+{
+"number": 1218,
+"title": "[0.1.27] Agent(output_type=BaseModel) silently accepts the first record of a top-level JSON array",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1218",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1217,
+"title": "Published-package evidence for 36 status:awaiting-release issues (wheels 0.1.12 to 0.1.27)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1217",
+"labels": [
+"question"
+]
+},
+{
+"number": 1215,
+"title": "Subagent inheriting parent tools can return `[system: UNEXECUTABLE_TOOL_ENVELOPE]`; tool inheritance should be opt-in",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1215",
+"labels": [
+"area:sdk",
+"question"
+]
+},
+{
+"number": 1214,
+"title": "Echo provider: `forced_tools` silently no-ops; `output_type` raises schema validation error instead of a clear signal",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1214",
+"labels": [
+"area:providers",
+"area:sdk",
+"question"
+]
+},
+{
+"number": 1213,
+"title": "forced_tools + WRITE_SAFE tool: approval_callback intermittently never invoked, tool never runs",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1213",
+"labels": [
+"area:approvals",
+"area:brain",
+"question"
+]
+},
+{
+"number": 1211,
+"title": "CortensorProvider._post_with_retries re-POSTs completion on offchain pending/TIMEOUT instead of polling /api/v3/offchain/result",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1211",
+"labels": [
+"area:providers",
+"question"
+]
+},
+{
+"number": 1210,
+"title": "CortensorProvider._looks_like_offchain_result_pending scans valid assistant answer text for 'not found'/'s3'",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1210",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1209,
+"title": "openminion setup --provider cortensor-portal overwrites global providers.openai",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1209",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1208,
+"title": "SQLite MemoryService.import_bundle_snapshot crashes with FOREIGN KEY constraint failed on superseded records",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1208",
+"labels": [
+"area:memory",
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1207,
+"title": "run_state is \"completed\" for turns that stop unfinished (brain_status \"error\" or \"waiting_user\")",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1207",
+"labels": [
+"area:sdk",
+"question"
+]
+},
+{
+"number": 1204,
+"title": "llm: Gemma 4 `<thought>` blocks reach `AgentRunResult.text` on the Gemini OpenAI-compatible endpoint",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1204",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1203,
+"title": "skill: `skill test` asks for `## Goal`, then reports a `## Goal` section as missing",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1203",
+"labels": [
+"area:skills",
+"bug"
+]
+},
+{
+"number": 1201,
+"title": "api: run_stream(on_delta=...) forwards PhaseStatus progress events, and the turn stream is unreachable from the Agent facade",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1201",
+"labels": [
+"area:sdk",
+"documentation"
+]
+},
+{
+"number": 1200,
+"title": "bug(storage): restore_snapshot leaves stale -wal/-shm sidecars on WAL-mode DBs (undoing rollback/restore), and backup_cli breaks on paths with spaces",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1200",
+"labels": [
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1199,
+"title": "bug(policy): PolicyCtlBrainAdapter._effective_policy_config drops working_state permission_mode and permission_overrides when action_policy_config and session override are None",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1199",
+"labels": [
+"area:approvals",
+"bug"
+]
+},
+{
+"number": 1198,
+"title": "sessions list reports message count as turns",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1198",
+"labels": [
+"area:cli",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 1197,
+"title": "sessions continue cannot resolve a session created by openminion run",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1197",
+"labels": [
+"area:cli",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 1196,
+"title": "bug(tools): resolve_path() unconditionally strips leading segment matching workspace_root.name, causing NOT_FOUND and wrong-file overwrites",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1196",
+"labels": [
+"area:storage",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1195,
+"title": "bug(cron): overdue >512-interval cap causes duplicate run_once executions, DST fall-back returns next_due < after, and N/step cron syntax drops step",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1195",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1193,
+"title": "[0.1.27] llm(ollama): provider-prefixed model 'ollama/<tag>' is sent verbatim and retried 8x on deterministic HTTP 404",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1193",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1192,
+"title": "api: the SDK missing-config error names no next step, and the guidance in #577 lives only in the CLI",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1192",
+"labels": [
+"area:config",
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 1189,
+"title": "bug(config): _build_action_policy_config silently coerces invalid action_policy.mode values and raises AttributeError on non-string modes",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1189",
+"labels": [
+"area:approvals",
+"area:config",
+"bug"
+]
+},
+{
+"number": 1188,
+"title": "bug(tools): @tool crashes with NameError on Python 3.14 (PEP 649) for TYPE_CHECKING-only return or variadic annotations",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1188",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1187,
+"title": "[0.1.26] AgentRunResult does not say which skill was selected",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1187",
+"labels": [
+"area:sdk",
+"area:skills",
+"enhancement"
+]
+},
+{
+"number": 1186,
+"title": "[0.1.26] Skill picker never sees description or when_to_use; the example skills use keys ingest drops",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1186",
+"labels": [
+"area:skills",
+"bug"
+]
+},
+{
+"number": 1185,
+"title": "[0.1.26] skill test reports \"passed\" while portable_conformance.ok is false",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1185",
+"labels": [
+"area:cli",
+"area:skills",
+"enhancement"
+]
+},
+{
+"number": 1184,
+"title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1184",
+"labels": [
+"area:skills",
+"bug"
+]
+},
+{
+"number": 1181,
+"title": "PolicyCtl.register_risk('tool_name', spec) silently stores an unreachable dead entry for bare tool names",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1181",
+"labels": [
+"area:approvals",
+"bug"
+]
+},
+{
+"number": 1180,
+"title": "PolicyCtl.check(config_overrides=...) ignores overrides for subject_id_default (infinite approval loop), decision_log_enabled, and sandbox_path_prefixes",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1180",
+"labels": [
+"area:approvals",
+"area:config",
+"bug"
+]
+},
+{
+"number": 1179,
+"title": "SecurityPolicyEngine._check_identity_constraint_violation extracts wrong word for 'NEVER ...' and skips verb/resource due to ternary precedence",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1179",
+"labels": [
+"area:approvals",
+"area:identity",
+"bug"
+]
+},
+{
+"number": 1178,
+"title": "api(agent): policy confirmation string raises AgentOutputValidationError with output_type; ApprovalCallback not exported",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1178",
+"labels": [
+"area:approvals",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1177,
+"title": "api(handoff): subagent() eagerly calls parent._ensure_runtime() at build time, breaking offline CI tests",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1177",
+"labels": [
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 1173,
+"title": "`context selection credit failed ... record not found` logged on every run after a few runs in one project (dangling memory id)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1173",
+"labels": [
+"area:memory"
+]
+},
+{
+"number": 1171,
+"title": "output_type agent: a call to an unoffered tool name ends in the canned task-condition reply, reported as `AgentOutputValidationError: json_invalid`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1171",
+"labels": [
+"area:brain",
+"area:sdk"
+]
+},
+{
+"number": 1170,
+"title": "brain(closure): Agent(instructions=...) requesting raw JSON triggers brain.closure_gate.invalid_structured_output",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1170",
+"labels": [
+"area:brain",
+"area:sdk"
+]
+},
+{
+"number": 1168,
+"title": "Agent(output_type=BaseModel) fails when prose contains an earlier JSON object or a respond tool envelope",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1168",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1166,
+"title": "Durable memory has no public Python write path; the docs only describe memctl and the HTTP API",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1166",
+"labels": [
+"area:memory",
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 1165,
+"title": "memory: `openminion memory blocks pin` succeeds, but pinned blocks never reach a turn because `memory_blocks_enabled` cannot be turned on",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1165",
+"labels": [
+"area:config",
+"area:memory",
+"bug"
+]
+},
+{
+"number": 1164,
+"title": "runtime: a tool that already ran is recorded as \"Turn ended before tool call completed\" when `cancel_event` is set inside it",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1164",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 1163,
+"title": "API_COMPATIBILITY documents memory_posture=\"read_only_bounded\", but subagent() raises for it",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1163",
+"labels": [
+"area:sdk",
+"documentation"
+]
+},
+{
+"number": 1162,
+"title": "API_COMPATIBILITY documents memory_posture=\"read_only_bounded\", but subagent() raises for it",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/1162",
+"labels": []
+},
+{
+"number": 1161,
+"title": "API_COMPATIBILITY documents memory_posture=\"read_only_bounded\", but subagent() raises for it",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/1161",
+"labels": []
+},
+{
+"number": 1159,
+"title": "skill.ingest prints an admit command that admission rejects for skills without verification",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1159",
+"labels": [
+"area:skills",
+"bug"
+]
+},
+{
+"number": 1157,
+"title": "Connection reuse crashes on bracketed IPv6 NO_PROXY entries",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1157",
+"labels": [
+"bug"
+]
+},
+{
+"number": 1152,
+"title": "brain(closure): judge phase hint filter drops `available_memory_refs`, so a cited memory ref can never validate",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1152",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 1151,
+"title": "`subagent(deadline_iso=...)` is checked once at build time; later runs ignore the deadline",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1151",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1150,
+"title": "ToolSpec handler that raises is run a second time with (ctx, args) swapped",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1150",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1148,
+"title": "bug(ingress): resolve_timeout_seconds ignores providers.<provider>.timeout_seconds for non-cortensor providers",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1148",
+"labels": [
+"area:runtime",
+"question"
+]
+},
+{
+"number": 1147,
+"title": "brain: _normalize_finalization_status_response ignores native finalization_status ToolCall causing disallowed_tool",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1147",
+"labels": [
+"area:brain",
+"question"
+]
+},
+{
+"number": 1145,
+"title": "feat: add the official Discord Gateway channel adapter",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1145",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 1143,
+"title": "run metadata `model` is always `brain-orchestrator`; nothing reports the provider model that served the turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1143",
+"labels": [
+"area:brain",
+"area:sdk"
+]
+},
+{
+"number": 1141,
+"title": "llm: Gemma 4 text tool calls (`<|tool_call>call:respond{...}<tool_call|>`) are returned as the reply in subagent runs",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1141",
+"labels": [
+"area:brain",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1138,
+"title": "memory(portability): bundle import with conflict_mode=\"supersede\" leaves both versions active, and a full export (scopes=[]) drops all candidates",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1138",
+"labels": [
+"area:memory",
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1137,
+"title": "tools: ToolSpec execution loses two failure paths (watch-target denial raises out of execute_calls; a handler's failed ToolExecutionResult is reported as ok)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1137",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1134,
+"title": "APIRuntime has close() but does not support \"with\" (Agent does)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1134",
+"labels": [
+"area:runtime",
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 1133,
+"title": "Cortensor provider: default session_id=1 makes the doctor session probe pass on an unconfigured config",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1133",
+"labels": [
+"area:config",
+"area:providers"
+]
+},
+{
+"number": 1132,
+"title": "memory import_bundle() returns a success-shaped result but stores nothing, and accepts any bundle version",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1132",
+"labels": [
+"area:memory",
+"documentation"
+]
+},
+{
+"number": 1131,
+"title": "`@tool` on an instance method fails on every call: self is never bound",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1131",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1130,
+"title": "[0.1.26] Multi-agent run with two failed turns (closure judgment unavailable + canned task-conditions reply) still exits 0",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1130",
+"labels": [
+"area:brain",
+"area:sdk"
+]
+},
+{
+"number": 1129,
+"title": "[0.1.26] Embedding a document in the prompt fails task-condition/closure checks on real models - document tool-only prompt pattern",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1129",
+"labels": [
+"area:brain",
+"area:sdk"
+]
+},
+{
+"number": 1126,
+"title": "memory: recalled object content becomes [TRUNCATED] when the closure judge continues the turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1126",
+"labels": [
+"area:brain",
+"area:memory",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 1125,
+"title": "storage: every Agent run snapshots policy.db and authored_tools/store.sqlite even at schema head, so .bak/ grows without bound",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1125",
+"labels": [
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1124,
+"title": "bug(tools): @tool(min_scope=...) accepts unvalidated lowercase strings (e.g. \"read\") and silently escalates to WRITE_SAFE / UNKNOWN_REVERSIBILITY",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1124",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1123,
+"title": "Agent(output_type=...) discards run metadata on AgentOutputValidationError",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1123",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1121,
+"title": "cli: add an openminion import claude-code dry-run planner",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1121",
+"labels": [
+"area:cli",
+"area:memory",
+"area:skills",
+"enhancement"
+]
+},
+{
+"number": 1119,
+"title": "brain(closure): model-written memory_use_refs make _validate_closure_memory_use_refs raise, voiding finished turns (\"closure judgment unavailable\")",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1119",
+"labels": [
+"area:brain"
+]
+},
+{
+"number": 1116,
+"title": "bug(tool): Optional/Union container & aliased @tool arguments fail stringified-JSON coercion",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1116",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1113,
+"title": "docs: the security-reviewer-readonly skill tells the operator to run \"openminion artifactctl view\", which is not an openminion subcommand",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1113",
+"labels": [
+"status:awaiting-release"
+]
+},
+{
+"number": 1111,
+"title": "docs: the opsctl command-plan example in system-operations.md fails with \"No such option: -a\"",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1111",
+"labels": [
+"status:awaiting-release"
+]
+},
+{
+"number": 1109,
+"title": "docs: system-operations.md shows openminion debug module <name>, but the command requires --name",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1109",
+"labels": [
+"status:awaiting-release"
+]
+},
+{
+"number": 1107,
+"title": "docs: make lint fails in a plain clone because the openminion-eval checkout it needs is not documented",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1107",
+"labels": [
+"status:awaiting-release"
+]
+},
+{
+"number": 1105,
+"title": "tools: @tool(min_scope=...) accepts any string; a casing-correct typo (READ_ONLYY) silently reclassifies the tool's risk",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1105",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1104,
+"title": "sdk: a typo in forced_tools is silently dropped with zero signal (construction, run result, and metadata are all indistinguishable from not setting it)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1104",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1103,
+"title": "openminion agent list exits 1 on a fresh config: OperationalError: no such table: daemon_registry",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1103",
+"labels": [
+"area:cli",
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1098,
+"title": "cli: storage verify and migrate without --sqlite use a file named \":memory:\" instead of the home",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1098",
+"labels": [
+"area:cli",
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1097,
+"title": "cli: storage verify reports a failed quick_check as passed and exits 0",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1097",
+"labels": [
+"area:cli",
+"area:storage",
+"bug"
+]
+},
+{
+"number": 1095,
+"title": "SDK docs/API: executed-tool metadata (tool_execution_count, tool_verified, tool_results) exists on AgentRunResult.metadata but is undocumented",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1095",
+"labels": [
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 1089,
+"title": "cli: add an offline openminion models view (list, show, compare)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1089",
+"labels": [
+"area:cli",
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 1088,
+"title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1088",
+"labels": [
+"area:cli",
+"bug"
+]
+},
+{
+"number": 1087,
+"title": "bug(llm): _decode_bridge_json_like recursively parses JSON string arguments into dict, breaking ClosureJudgment.final_answer",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1087",
+"labels": [
+"area:brain",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1086,
+"title": "Dangerous-command detector misses common variants when a shell is allowlisted (rm -fr, curl | bash)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1086",
+"labels": [
+"area:approvals",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1084,
+"title": "brain: resumed thread replays earlier tool calls after that turn's final answer (0.1.25, dev)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1084",
+"labels": [
+"area:brain",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 1082,
+"title": "cli: add a local openminion docs reader (index, show, search, path)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1082",
+"labels": [
+"area:cli",
+"enhancement"
+]
+},
+{
+"number": 1081,
+"title": "llm: the configured provider temperature is never sent (generation_defaults missing from the runtime config)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1081",
+"labels": [
+"area:config",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1080,
+"title": "memory: a stored post_completion_critique can push a remembered fact out of the Agent Memory block",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1080",
+"labels": [
+"area:brain",
+"area:memory",
+"bug"
+]
+},
+{
+"number": 1077,
+"title": "Restore automatic runtime packaging dispatch after PyPI release",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1077",
+"labels": [
+"github_actions"
+]
+},
+{
+"number": 1075,
+"title": "[0.1.25] config: the unsupported agents.<id>.model key is dropped silently; the supported per-agent key is provider_config_overrides.model",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1075",
+"labels": [
+"area:config"
+]
+},
+{
+"number": 1074,
+"title": "[0.1.25] A one-line turn ships a ~45 KB (~11k-token) prompt and is retried 7x in the field (9x on current source) against an 8k TPM tier, failing with a truncated HTTP 413",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1074",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1068,
+"title": "llm: provider calls crash with \"Invalid port: ':1]'\" when NO_PROXY contains bracketed IPv6 entries (httpx 0.29)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1068",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1066,
+"title": "[0.1.25] config: OpenMinionConfig.from_dict() legacy 'provider' error recommends removed 'agent.provider' and defers empty 'agents' validation",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1066",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 1055,
+"title": "[Bug] UTF-8 BOM in JSON config files causes JSONDecodeError crash on Windows",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1055",
+"labels": [
+"area:config",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 1054,
+"title": "daemon serve outlives its deleted home and re-creates an empty skeleton on the next connection (0.1.25)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1054",
+"labels": [
+"area:runtime",
+"area:sdk",
+"documentation",
+"question"
+]
+},
+{
+"number": 1052,
+"title": "test-configs directory not in repo breaks 9 tests on a clean clone",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1052",
+"labels": [
+"documentation",
+"question"
+]
+},
+{
+"number": 1051,
+"title": "test_self_improvement_product_loop: opt-in closed run test fails on clean checkout (ctx fake missing context_llm_call_id)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1051",
+"labels": [
+"bug"
+]
+},
+{
+"number": 1050,
+"title": "Closure judge fails when final_answer is a JSON string: OpenRouter adapter decodes it into a dict",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1050",
+"labels": [
+"area:brain",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1046,
+"title": "a2a(http): A2AHTTPRequestHandler double-schemes Host URLs, accepts negative/unbounded Content-Length, and drops connections on runtime errors in job_status/job_cancel",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1046",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1045,
+"title": "tools(blockchain): request_public_https allows CGNAT 100.64.0.0/10, rewrites port :0 to 443, and leaks ValueError on NaN/inf timeouts",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1045",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1044,
+"title": "policy(grants): persistent DENY grants are rejected by validate_grant_input and dropped by matching_grant_decision for policy-authorization tools",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1044",
+"labels": [
+"area:approvals",
+"bug"
+]
+},
+{
+"number": 1043,
+"title": "brain(closure): _has_successful_mutation_tool_evidence rejects file.trash/file.mkdir/file.copy and custom mutating @tool calls",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1043",
+"labels": [
+"area:brain"
+]
+},
+{
+"number": 1042,
+"title": "[0.1.25] StubProvider is registered but rejected by config validation (\"Unknown provider 'stub'\")",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1042",
+"labels": [
+"area:providers",
+"area:sdk",
+"question"
+]
+},
+{
+"number": 1038,
+"title": "memory(portability): MemoryBundle.from_json and export_bundle silently corrupt non-list items and raise raw errors on malformed payloads",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1038",
+"labels": [
+"area:memory",
+"bug"
+]
+},
+{
+"number": 1035,
+"title": "An SDK `@tool` whose name normalizes to a built-in tool id (for example `git_log`) is rewritten to the built-in and rejected",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1035",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1032,
+"title": "setup: Gemini preset recommends nonexistent model 'gemini-3.6-flash'",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1032",
+"labels": [
+"area:providers",
+"question"
+]
+},
+{
+"number": 1031,
+"title": "session: failed first turn (0 completed turns) permanently locks session_id to failed agent_id, blocking provider failover",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1031",
+"labels": [
+"area:sessions",
+"enhancement"
+]
+},
+{
+"number": 1030,
+"title": "[Bug] Cortensor Router preset authless setup, session probe env overrides, and completion-mode tool trace issues (0.1.25)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1030",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1029,
+"title": "cli(timeline): build_timeline does not project durable approval.requested / approval.resolved events as approval entries",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1029",
+"labels": [
+"area:approvals",
+"area:cli",
+"bug"
+]
+},
+{
+"number": 1028,
+"title": "health(cortensor): probe_provider_session ignores Cortensor env overrides and contradicts runtime bootstrap",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1028",
+"labels": [
+"area:config",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1027,
+"title": "cron: CronScheduler._normalize_result overwrites structured error dicts and drops retryable=True",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1027",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1026,
+"title": "llm(cortensor): CortensorProvider._build_completion_prompt mislabels trailing tool/assistant/system messages as user:",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1026",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1025,
+"title": "tools(fetch): fetch.head raises ValueError on valid HTTP 200 responses with non-integer or duplicate Content-Length headers",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1025",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 1024,
+"title": "api/ollama: Agent(output_type=BaseModel) does not propagate JSON schema to Ollama when custom @tool functions are attached",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1024",
+"labels": [
+"area:providers",
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 1023,
+"title": "cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1023",
+"labels": [
+"area:cli",
+"bug"
+]
+},
+{
+"number": 1022,
+"title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1022",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1021,
+"title": "\"closure judgment unavailable\" is returned as result.text instead of a typed run state",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1021",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1020,
+"title": "ProviderError messages include the Groq organization id (org_...), which leaks into logs and recordings",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1020",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1019,
+"title": "setup: Groq preset recommends llama-3.3-70b-versatile (404 for the account); the 404 is then retried as transient (3 attempts)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1019",
+"labels": [
+"area:cli",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1016,
+"title": "tests: add a cross-surface parity harness for session state",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1016",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 1012,
+"title": "api: APIRuntime.submit_turn(deliver=False) silently replays Turn 1 on subsequent turns for the same session_id",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1012",
+"labels": [
+"area:sdk",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 1011,
+"title": "plugins: _build_default_plugin_registry() ignores APIRuntime home_root when OPENMINION_PLUGIN_PATHS is unset",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1011",
+"labels": [
+"area:config",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 1010,
+"title": "llm(cortensor): CortensorProvider fails on top-level \"message\" with valid choices and overrides explicit max_output_tokens below 4096",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1010",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1009,
+"title": "api: APIRuntime.submit_turn() rejects omitted session_id and drops target",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1009",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1007,
+"title": "cli: doctor failures should end with a Next remediation command",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1007",
+"labels": [
+"area:cli",
+"enhancement"
+]
+},
+{
+"number": 1006,
+"title": "llm(providers): _sanitize_visible_assistant_text strips leading indentation from content lines",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1006",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 1005,
+"title": "`mcp_publish` with an empty `include_tools` publishes every runtime tool",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1005",
+"labels": [
+"area:config",
+"area:mcp",
+"documentation",
+"enhancement"
+]
+},
+{
+"number": 1004,
+"title": "Agent(output_type=list[Model]) silently returns a list of characters",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1004",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 1002,
+"title": "llm: non-streaming requests fail against OpenAI-compatible gateways that always respond with SSE (PROVIDER_ERROR: response was not valid JSON)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/1002",
+"labels": [
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 999,
+"title": "memory: a session_id with \"/\" silently disables memory (the scope parser rejects the raw id)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/999",
+"labels": [
+"area:memory",
+"bug"
+]
+},
+{
+"number": 990,
+"title": "`AgentOutputValidationError` drops the turn's `stats`, `run_id` and `session_id`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/990",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 979,
+"title": "tools: show the schema command on argument validation failures",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/979",
+"labels": [
+"area:cli",
+"enhancement"
+]
+},
+{
+"number": 976,
+"title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/976",
+"labels": [
+"area:cli",
+"bug",
+"documentation"
+]
+},
+{
+"number": 973,
+"title": "Agent shared-runtime Handoff/subagent fails with ToolRuntimeError when sharing a @tool function",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/973",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 969,
+"title": "memory: memctl consolidate builds the model handle before the eligibility check, so an idle store exits 2 without provider credentials",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/969",
+"labels": [
+"area:memory",
+"bug"
+]
+},
+{
+"number": 968,
+"title": "cli: global --demo flag is ignored by `openminion run`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/968",
+"labels": [
+"area:cli",
+"bug",
+"documentation"
+]
+},
+{
+"number": 967,
+"title": "Bug: `CortensorProvider` URL mangling (`/chat/chat/completions`), `empty_result_max_attempts <= 0` crash, and unreachable retry-exhaustion telemetry",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/967",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 966,
+"title": "Bug: `sessctl` CLI crashes with `ModuleNotFoundError: No module named 'web3'` on default `pip install openminion`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/966",
+"labels": [
+"area:cli",
+"bug"
+]
+},
+{
+"number": 954,
+"title": "memory: re-superseding a stale record on the Postgres store raises raw sqlalchemy IntegrityError instead of InvalidArgumentError",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/954",
+"labels": [
+"area:memory",
+"bug"
+]
+},
+{
+"number": 952,
+"title": "runtime: cancel_event surfaces a bare RuntimeError with no session_id/thread_id, though the inbound message is already persisted",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/952",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 950,
+"title": "memory: re-superseding an already-superseded record raises raw sqlite3.IntegrityError instead of InvalidArgumentError",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/950",
+"labels": [
+"area:memory",
+"bug"
+]
+},
+{
+"number": 949,
+"title": "subagent() silently drops parent.agent_id (routes child turns to default profile)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/949",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 947,
+"title": "sessions continue: add --last for the most recent active session",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/947",
+"labels": [
+"area:cli",
+"enhancement"
+]
+},
+{
+"number": 944,
+"title": "A thread_id minted by another session is silently accepted and runs with no history",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/944",
+"labels": [
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 943,
+"title": "Agent.run timeout orphans the turn: TurnTimeoutError carries no session_id/thread_id although the turn was persisted",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/943",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 941,
+"title": "api: Agent.run() has no resume option, so a new Agent on an existing session_id always starts a new thread",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/941",
+"labels": [
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 940,
+"title": "cli: UnicodeEncodeError crashes openminion run on Windows non-UTF-8 consoles (cp936/cp1252)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/940",
+"labels": [
+"area:cli",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 937,
+"title": "sessions: set a deterministic title from the first message",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/937",
+"labels": [
+"area:sessions",
+"enhancement"
+]
+},
+{
+"number": 934,
+"title": "Echo/mock brain: forced_tools silently no-ops from natural prompts; tool execution needs undocumented tool-command syntax",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/934",
+"labels": [
+"area:providers",
+"question"
+]
+},
+{
+"number": 933,
+"title": "Docs: structured-output validation failure (AgentOutputValidationError) and non-rollback of tool side effects not stated",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/933",
+"labels": [
+"area:sdk",
+"question"
+]
+},
+{
+"number": 932,
+"title": "tools list: expose risk metadata in --verbose",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/932",
+"labels": [
+"area:tools",
+"enhancement"
+]
+},
+{
+"number": 931,
+"title": "Bug: @tool silently drops *args/**kwargs parameters",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/931",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 930,
+"title": "Docs: blank session_id semantics (constructor generation, per-run inheritance, recoverable agent.session_id) not documented",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/930",
+"labels": [
+"area:sdk",
+"documentation"
+]
+},
+{
+"number": 928,
+"title": "brain: a signal trailer that is not last in the reply is neither parsed nor stripped and reaches the user",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/928",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 927,
+"title": "brain: entry schema offers question_quote with no pending clarification, so a filled field always fails the task update",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/927",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 926,
+"title": "brain: closure judge calls are not registered with the call-order tracker, so every closure emits context.manifest.validation_failed",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/926",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 925,
+"title": "brain: an over-length post_completion_critique voids a valid closure verdict and stops the turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/925",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 924,
+"title": "httpx.Client(trust_env=True) crashes with `Invalid port: ':1]'` when NO_PROXY contains IPv6 literals",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/924",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 922,
+"title": "config: a profile whose `name` differs from its key fails the first Agent.run with \"Unknown agent profile '<name>'\"",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/922",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 918,
+"title": "[0.1.24] Agent.__init__ accepts duplicate decorated @tool functions and @tool/Handoff name collisions, crashing later at Agent.run()",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/918",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 917,
+"title": "[0.1.24] CortensorProvider ignores config tool_call_strategy in completion prompt, crashes on non-positive empty_result_max_attempts, and skips EMPTY_PAYLOAD exhaustion diagnostics",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/917",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 915,
+"title": "memory: add a manual memctl consolidate command over the existing cycle",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/915",
+"labels": [
+"area:cli",
+"area:memory",
+"enhancement"
+]
+},
+{
+"number": 913,
+"title": "runtime: persist audit events and record kill-switch interventions",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/913",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 912,
+"title": "The provider config cannot add a request header, so a provider that requires one refuses every turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/912",
+"labels": [
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 910,
+"title": "approvals: persist pending approval requests and add a restart-safe pending list",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/910",
+"labels": [
+"area:approvals",
+"enhancement"
+]
+},
+{
+"number": 909,
+"title": "forced_tools can end a turn with 0 tool calls and an ungrounded refusal; `tool <name>` direct request also does not execute",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/909",
+"labels": [
+"area:brain",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 907,
+"title": "runtime: remove Pyodide from the sandbox registry and mark it untrusted",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/907",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 905,
+"title": "brain: fail closed when the closure judge raises",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/905",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 903,
+"title": "runtime: pause, resume and redirect for active turns, including budget-exceeded resume",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/903",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 902,
+"title": "[Bug] Agent reopens a new runtime after close(); post-close run() succeeds instead of raising",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/902",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 901,
+"title": "[Bug] resolve_timeout_seconds accepts NaN and infinity, silently disabling turn deadlines",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/901",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 900,
+"title": "Injected task_update tool schema contains a regex pattern that GBNF-converting servers (llama.cpp) reject - all tool calls fail",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/900",
+"labels": [
+"area:brain",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 899,
+"title": "setup requires a credential env var even for keyless loopback custom endpoints",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/899",
+"labels": [
+"area:cli",
+"area:config",
+"enhancement"
+]
+},
+{
+"number": 898,
+"title": "Default provider timeout_seconds=60 is too small for local CPU models; no setup/doctor warning",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/898",
+"labels": [
+"area:config",
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 897,
+"title": "Provider transport fails at construction when NO_PROXY contains a bracketed IPv6 entry ([::1])",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/897",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 896,
+"title": "Cross-process session recall confabulates despite persisted transcript; memory_records never written; inbound message duplicated in transcript",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/896",
+"labels": [
+"area:memory",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 895,
+"title": "brain: task-context preflight discards a turn's tool calls and returns a canned clarify when the model omits a valid task_update",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/895",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 893,
+"title": "[0.1.24] All provider calls fail when NO_PROXY contains bracketed IPv6 entries (httpx trust_env client construction)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/893",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 891,
+"title": "cli: add a compact session timeline and /timeline slash",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/891",
+"labels": [
+"area:cli",
+"enhancement"
+]
+},
+{
+"number": 889,
+"title": "brain: after a turn timeout, the late worker runs tool transcript recovery on a closed SQLite connection (recovery_failed error_type=ProgrammingError)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/889",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 888,
+"title": "providers: opt-in HTTP retry for Cortensor Portal when the caller accepts resubmission (runtime.provider_retry_max_attempts is ignored for Portal)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/888",
+"labels": [
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 887,
+"title": "sdk: a @tool that returns a dataclass or Pydantic model fails the turn with \"not JSON serializable\", and run stats report 0 tool calls",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/887",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 884,
+"title": "brain: _looks_like_unexecutable_tool_payload_text misclassifies structured JSON replies containing status and summary",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/884",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 883,
+"title": "api: Agent(output_type=BaseModel) raises AgentOutputValidationError on policy confirmation prompt and denial",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/883",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 882,
+"title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/882",
+"labels": [
+"area:cli",
+"bug"
+]
+},
+{
+"number": 881,
+"title": "cli: BrokenPipeError caught by _TERMINAL_CLI_ERRORS as internal error when piping output",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/881",
+"labels": [
+"area:cli",
+"bug"
+]
+},
+{
+"number": 876,
+"title": "cli: config init --provider accepts only 9 providers while setup --list-providers advertises 20 (missing cortensor-portal, custom-openai-compatible)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/876",
+"labels": [
+"area:cli",
+"enhancement"
+]
+},
+{
+"number": 875,
+"title": "config: invalid context.identity_budget raises mislabeled ConfigError ('context.budget must be an object')",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/875",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 874,
+"title": "gateway: omitting default_channel in agents.json raises RuntimeError even when channel_authenticity mode=warn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/874",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 873,
+"title": "memory: MemoryMerger._import_direct_mode performs non-atomic partial writes on conflict_mode='error' (applied=False) and ignores namespace_allowlist",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/873",
+"labels": [
+"area:memory",
+"bug"
+]
+},
+{
+"number": 872,
+"title": "runtime: TurnHandle.stream(timeout_s=...) and subscribe(timeout_s=...) never time out (infinite wait loop)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/872",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 870,
+"title": "Multi-step task with a search tool plus an approval-gated tool returns a canned \"could not safely update the task conditions\" reply as a completed run",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/870",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 868,
+"title": "Security repair child scope overwrites concurrently committed task metadata",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/868",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 859,
+"title": "Reject malformed explicit plugin contract versions before loading",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/859",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 858,
+"title": "Completed gateway receipts conflict after request-hash upgrade",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/858",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 857,
+"title": "session: SQLiteSessionStore(\":memory:\").close() leaks temporary storage directory on disk",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/857",
+"labels": [
+"area:storage",
+"bug"
+]
+},
+{
+"number": 856,
+"title": "diagnostics: coerce_phase_status and normalize_phase_status crash with ValidationError on negative counters and fallback drops valid status_key",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/856",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 854,
+"title": "blockchain: a write's native value has no per-transaction cap",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/854",
+"labels": [
+"area:tools",
+"enhancement"
+]
+},
+{
+"number": 853,
+"title": "`Agent(output_type=Model)` does not tell the model the schema, so replies fail validation",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/853",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 852,
+"title": "`approval_callback` exceptions are swallowed into a normal-looking reply",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/852",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 835,
+"title": "Freshness classifier on small local models misclassifies session-recall turns as live-data requests and forces a canned refusal",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/835",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 834,
+"title": "Localhost provider (ollama) breaks when proxy env vars contain bracketed IPv6 no_proxy entries (Invalid port: ':1]')",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/834",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 827,
+"title": "import_omx allows out-of-bundle table paths, drops heterogeneous SQLite columns, fails on keyword columns, and ignores fatal verification",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/827",
+"labels": [
+"area:artifacts",
+"bug"
+]
+},
+{
+"number": 826,
+"title": "session: diff_session_branches hashes session_id/timestamps into refs and carry_forward_branch_fields drops summary refs",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/826",
+"labels": [
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 825,
+"title": "context: RepoMapCache.refresh drops all subdirectory symbols and returns empty symbols after save_to/load_from",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/825",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 824,
+"title": "memory: purge_soft_deleted compares expires_at as text, deleting live offset/non-expiry records and skipping expired offset/Z records",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/824",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 823,
+"title": "SSM transport can leave dispatched attempts unfinished or mark failed/missing-code invocations succeeded",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/823",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 821,
+"title": "fetch URL policy crashes or misclassifies malformed IPv6 URLs, invalid/zero ports, and embedded whitespace or control characters",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/821",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 819,
+"title": "utility.calculate_expression raises uncaught OverflowError on float-overflowing literals/powers and skips finite/bounds checks on non-binary expressions",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/819",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 813,
+"title": "tool: add file.mkdir and file.copy to the file family",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/813",
+"labels": [
+"area:tools",
+"enhancement"
+]
+},
+{
+"number": 811,
+"title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/811",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 809,
+"title": "Freshness guardrail intercepts session-recall questions and refuses with a \"regulation answer\" message",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/809",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 808,
+"title": "Echo (demo) provider silently produces \"successful\" runs that never call tools",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/808",
+"labels": [
+"area:providers",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 806,
+"title": "cli: capture a clipboard image into a one-shot run",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/806",
+"labels": [
+"area:artifacts",
+"area:tools",
+"enhancement"
+]
+},
+{
+"number": 805,
+"title": "memctl cannot run in the standard layout: it requires a memory.yaml file that nothing creates",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/805",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 804,
+"title": "Agent.run with a user message over 12,000 characters returns a canned \"restate the task\" reply as a completed run",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/804",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 803,
+"title": "AgentOutputValidationError reports \"Invalid JSON\" when the recovered JSON object fails the schema",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/803",
+"labels": [
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 797,
+"title": "[0.1.23] A turn that times out during a tool call leaves the session unusable: every later run fails with 'Tool transcript invariant failed'",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/797",
+"labels": [
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 790,
+"title": "tools: the prompt truncates every tool output string at a fixed 1200 chars, and agent_loop_tool_result_max_chars does not govern it",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/790",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 784,
+"title": "freshness: a verb-plus-tool-noun message skips classification and proceeds with the neutral contract",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/784",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 783,
+"title": "brain: the per-loop read cache keeps serving stale results after writes it does not recognise (grep results, exec writes, alias argument names)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/783",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 780,
+"title": "plugins: enabled external plugins never activate on the one-shot CLI run path (hooks silently skipped, no error)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/780",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 779,
+"title": "self_improvement: max_applied_notes and min_token_overlap are accepted, persisted and never enforced",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/779",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 778,
+"title": "brain: completion still rests on confidence - unverified closes pass, and two of three closure gates stop blocking at budget exhaustion",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/778",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 777,
+"title": "llm: measured redundant calls per turn (reflect on no-work turns, duplicate freshness classify, judge on plain answers)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/777",
+"labels": [
+"area:brain",
+"enhancement"
+]
+},
+{
+"number": 774,
+"title": "[0.1.22] Handoff cannot bound or approve the delegated target run: build_delegate_tool calls target.run(message) with no timeout or approval_callback",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/774",
+"labels": [
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 773,
+"title": "[0.1.22] TurnResponse.telemetry reports 0 tokens when usage_*_tokens metadata keys are absent (no in-tree producer)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/773",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 770,
+"title": "[0.1.22] Agent.run(timeout_seconds=...) cannot extend the 300 s brain turn budget, and the budget stop is returned as a normal reply",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/770",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 769,
+"title": "[0.1.22] Runtime bootstrap fails on Windows (WinError 206) because browser-playwright artifact dirs are created under the CWD even when no browser tool is used",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/769",
+"labels": [
+"area:tools",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 767,
+"title": "cli: add `config diff` so an import can be previewed before it overwrites the config",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/767",
+"labels": [
+"area:config",
+"enhancement"
+]
+},
+{
+"number": 766,
+"title": "storage: empty storage.path (\"\") in agents.json resolves to data_root directory and fails with sqlite3.OperationalError",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/766",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 759,
+"title": "llm: add a provider cooldown registry and honour Retry-After instead of a constant retry backoff",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/759",
+"labels": [
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 757,
+"title": "turn-input: an accepted `steer_current` is never applied or retired when its turn ends, and 20 of them wedge the session queue (QUEUE_FULL)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/757",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 754,
+"title": "cli: `mcp import --from` reports a missing or malformed source file as an internal error",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/754",
+"labels": [
+"area:mcp",
+"bug"
+]
+},
+{
+"number": 752,
+"title": "cli: bare `openminion replay` crashes with AttributeError instead of usage",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/752",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 751,
+"title": "cli: `openminion time <subcommand>` fails with tool_not_found on the default daemon route",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/751",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 746,
+"title": "Every turn starts with an undocumented fact-extraction request that carries the agent's prompt, and `agents.<id>.auto_fact_extraction` is silently ignored",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/746",
+"labels": [
+"area:brain",
+"area:config",
+"bug",
+"documentation"
+]
+},
+{
+"number": 745,
+"title": "README `Agent` + `@tool` snippet stops at a policy confirmation: its bare `lookup_order` is the #464 pattern, and the `@tool` risk options are undocumented",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/745",
+"labels": [
+"area:approvals",
+"area:sdk",
+"area:tools",
+"documentation"
+]
+},
+{
+"number": 740,
+"title": "Bound header request IDs in shared provider error facts",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/740",
+"labels": []
+},
+{
+"number": 733,
+"title": "Direct import of openminion.modules.tool.executor fails with circular import on ToolExecutionBatch",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/733",
+"labels": []
+},
+{
+"number": 727,
+"title": "Docs site: commands and import paths that do not exist in 0.1.20",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/727",
+"labels": []
+},
+{
+"number": 726,
+"title": "Freshness verifier replaces answers to local, time-independent tasks with a live-data refusal (also breaks `output_type`)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/726",
+"labels": []
+},
+{
+"number": 725,
+"title": "Ollama: no way to set the context window (`num_ctx`)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/725",
+"labels": []
+},
+{
+"number": 724,
+"title": "Ollama: `forced_tools` is silently not enforced",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/724",
+"labels": []
+},
+{
+"number": 720,
+"title": "Closure judge can replace a valid output_type answer with a truncated copy, raising AgentOutputValidationError",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/720",
+"labels": [
+"area:brain",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 719,
+"title": "An invalid optional task_update on a first turn ends it with \"Please restate the current task\"",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/719",
+"labels": [
+"area:brain",
+"question"
+]
+},
+{
+"number": 718,
+"title": "Groq: freshness classifier enum and required task_update fail as HTTP 400 tool_use_failed and end or burn the turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/718",
+"labels": [
+"area:brain",
+"area:providers",
+"question"
+]
+},
+{
+"number": 717,
+"title": "Provider retry ignores Retry-After on 429, so a per-minute rate limit always ends the turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/717",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 709,
+"title": "Services layout validator accepts a missing budget row",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/709",
+"labels": []
+},
+{
+"number": 707,
+"title": "cli: `/model setup` asks for a connection number without showing the provider list",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/707",
+"labels": []
+},
+{
+"number": 703,
+"title": "subagent(parent, tools=[...]) crashes with TypeError when passed @tool-decorated functions",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/703",
+"labels": []
+},
+{
+"number": 686,
+"title": "Provider transport crashes on hosts whose `no_proxy` contains bracketed IPv6 literals (`[::1]`): raw `httpx.InvalidURL` escapes `urlopen` and every provider call fails",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/686",
+"labels": []
+},
+{
+"number": 679,
+"title": "no-progress counter ends productive turns: two failures of the same tool/error anywhere in a turn terminate it",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/679",
+"labels": []
+},
+{
+"number": 678,
+"title": "destructive-action approval gate is unwired dead code and hardcodes a vendor model",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/678",
+"labels": []
+},
+{
+"number": 677,
+"title": "expired memory records stay retrievable: expires_at is only honoured by a manual `memory gc`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/677",
+"labels": []
+},
+{
+"number": 676,
+"title": "session turn lease rejects concurrent turns correctly, but the busy error is mapped to nothing and retry_after is discarded",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/676",
+"labels": []
+},
+{
+"number": 675,
+"title": "agent execution flattens tool results: error codes, retry hints and truncation never reach the model",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/675",
+"labels": []
+},
+{
+"number": 674,
+"title": "reasoning blocks never re-enter the conversation: dropped after each tool result and unobservable by design",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/674",
+"labels": []
+},
+{
+"number": 668,
+"title": "drift guards: env-guard and filename-hygiene baselines still allow files that no longer exist",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/668",
+"labels": []
+},
+{
+"number": 667,
+"title": "config drift: 18 declared knobs are never read, including the memory lock and clarify model settings",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/667",
+"labels": []
+},
+{
+"number": 666,
+"title": "file tools stringify non-string `path` values, so invalid arguments are reported as NOT_FOUND",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/666",
+"labels": []
+},
+{
+"number": 663,
+"title": "Reject malformed RPC nonce values during blockchain preparation and send checks",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/663",
+"labels": [
+"bug"
+]
+},
+{
+"number": 661,
+"title": "Final judge can replace an answer using a task that omits current-turn steering",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/661",
+"labels": [
+"bug"
+]
+},
+{
+"number": 660,
+"title": "Repeated-tool answer-only closeouts omit current-turn user steering",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/660",
+"labels": [
+"bug"
+]
+},
+{
+"number": 659,
+"title": "Budget answer-only finalization drops pending and already-applied user steering",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/659",
+"labels": [
+"bug"
+]
+},
+{
+"number": 658,
+"title": "MCP server invokes published tools for malformed empty arguments",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/658",
+"labels": [
+"bug"
+]
+},
+{
+"number": 655,
+"title": "Cron can clear a future one-shot job when its stored due time has a UTC offset",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/655",
+"labels": [
+"bug"
+]
+},
+{
+"number": 654,
+"title": "Kubernetes exec can leave a dispatched attempt unfinished when the exit status is missing",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/654",
+"labels": [
+"bug"
+]
+},
+{
+"number": 653,
+"title": "Turn-input API silently drops session audit write failures",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/653",
+"labels": [
+"bug"
+]
+},
+{
+"number": 651,
+"title": "Slack Socket Mode reports SDK initialization errors as a missing extra",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/651",
+"labels": [
+"bug"
+]
+},
+{
+"number": 650,
+"title": "Provider factories hide invalid default agent selection by constructing Echo",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/650",
+"labels": [
+"bug"
+]
+},
+{
+"number": 649,
+"title": "Preserve invalid criterion_ids for plan declaration validation",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/649",
+"labels": [
+"bug"
+]
+},
+{
+"number": 648,
+"title": "Distinguish a failed usage-event read from an empty turn history",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/648",
+"labels": [
+"bug"
+]
+},
+{
+"number": 647,
+"title": "Read the existing turn memory-write decision directly",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/647",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 645,
+"title": "Simplify one-shot CLI config loading at its existing owner",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/645",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 644,
+"title": "context: assembly is deterministic, but the volatile facts block precedes the cacheable prefix and only memory layers carry staleness",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/644",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 642,
+"title": "security audit: approval binding holds and guards fail closed, but PII sits in 0644 stores and approval/rollback events are missing",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/642",
+"labels": [
+"bug"
+]
+},
+{
+"number": 641,
+"title": "completion gate: tool_verified and tool_no_success do not gate success (measured false-success rate 2/4)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/641",
+"labels": [
+"bug"
+]
+},
+{
+"number": 640,
+"title": "telemetry: token/context attribution is entry-only, and unused context is unmeasured",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/640",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 639,
+"title": "trace: recordings cannot be re-executed and failures have no layer attribution",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/639",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 635,
+"title": "freshness: a missing entry contract costs a second full LLM call, even for \"Hello\"",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/635",
+"labels": [
+"bug"
+]
+},
+{
+"number": 634,
+"title": "auto-fact extraction: timeout_seconds is a per-read transport timeout, not a bound on the extraction call",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/634",
+"labels": [
+"bug"
+]
+},
+{
+"number": 631,
+"title": "agent loop: a text-only response is reported as \"Tool loop reached max steps\" and its answer is dropped",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/631",
+"labels": [
+"bug"
+]
+},
+{
+"number": 629,
+"title": "cli: cancellation and unexpected failures recover badly (Ctrl-C hangs, corrupted store tracebacks, stale PID after daemon death)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/629",
+"labels": [
+"bug"
+]
+},
+{
+"number": 622,
+"title": "run: one-shot turns report success for work that did not run (failed tool claim, policy confirmation)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/622",
+"labels": [
+"bug"
+]
+},
+{
+"number": 621,
+"title": "run: a clarify tool call is silently dropped in one-shot turns",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/621",
+"labels": [
+"bug"
+]
+},
+{
+"number": 619,
+"title": "context: inactive tool directory adds ~2.1k tokens of static prompt per agent call",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/619",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 618,
+"title": "daemon: session/state databases and logs are created world-readable (0644)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/618",
+"labels": [
+"bug"
+]
+},
+{
+"number": 617,
+"title": "daemon: start reports a health timeout when the port is already in use",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/617",
+"labels": [
+"bug"
+]
+},
+{
+"number": 616,
+"title": "daemon: stop signals the PID in the file without verifying it is the daemon",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/616",
+"labels": [
+"bug"
+]
+},
+{
+"number": 612,
+"title": "tools: async @tool handlers are never awaited; the tool result is a coroutine object",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/612",
+"labels": [
+"bug"
+]
+},
+{
+"number": 610,
+"title": "Focus PTY composer disappears from captured screen after resize with fixed harness",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/610",
+"labels": [
+"bug"
+]
+},
+{
+"number": 606,
+"title": "file.search expects `query` while file.find expects `pattern`, and neither accepts the other's key",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/606",
+"labels": [
+"bug"
+]
+},
+{
+"number": 605,
+"title": "file.read: offset/max_chars are undocumented and offset is a character offset with no continuation hint",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/605",
+"labels": [
+"bug"
+]
+},
+{
+"number": 604,
+"title": "runtime: agent_loop_tool_result_max_chars is validated but never read",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/604",
+"labels": [
+"bug"
+]
+},
+{
+"number": 603,
+"title": "cli/daemon: in-process runs fail with a session-ownership ValueError after any daemon-routed turn",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/603",
+"labels": [
+"bug"
+]
+},
+{
+"number": 602,
+"title": "brain: truncated or safety-filtered provider responses are reported as a normal stop",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/602",
+"labels": [
+"bug"
+]
+},
+{
+"number": 595,
+"title": "Triage maintainer work on older reports",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/595",
+"labels": [
+"enhancement"
+]
+},
+{
+"number": 594,
+"title": "cli: `--dir` help text omits one-shot `run` and the subcommand-position form is rejected",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/594",
+"labels": [
+"area:runtime",
+"bug",
+"documentation"
+]
+},
+{
+"number": 593,
+"title": "cli: root `--session` is silently ignored by `run`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/593",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 592,
+"title": "cli: `daemon stop` refuses to stop a reachable daemon when its PID file is missing",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/592",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 591,
+"title": "cli: `status` and `service` resolve a different config file than every other command",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/591",
+"labels": [
+"area:config",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 585,
+"title": "Remove decorative section banners from reasoning-route tests",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/585",
+"labels": [
+"area:providers",
+"enhancement"
+]
+},
+{
+"number": 584,
+"title": "Trim A2A HTTP section banners and duplicated helper narration",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/584",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 583,
+"title": "Deduplicate one-shot delivery test commentary and correct its evidence wording",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/583",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 582,
+"title": "Remove repeated harness narration from runtime regression tests",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/582",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 581,
+"title": "Trim storage comment narratives while preserving migration invariants",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/581",
+"labels": [
+"area:runtime",
+"enhancement"
+]
+},
+{
+"number": 575,
+"title": "cli: `run` resolves file tools against the sandbox root instead of the caller's working directory",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/575",
+"labels": [
+"area:runtime",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 574,
+"title": "cli/transport: a definitive 4xx daemon answer is discarded and the operation re-executed in-process",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/574",
+"labels": [
+"area:runtime",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 573,
+"title": "cli: first-run missing-config error gives no next step and uses two different exit codes",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/573",
+"labels": [
+"area:config",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 572,
+"title": "brain: identity bridge logs a WARNING on every turn when no identity profile exists",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/572",
+"labels": [
+"area:brain",
+"area:identity",
+"bug"
+]
+},
+{
+"number": 569,
+"title": "macOS Focus resize check reports cursor outside inline composer",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/569",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 567,
+"title": "Agent.run(output_type=...) fails on the console channel because of the 'openminion: ' prefix",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/567",
+"labels": [
+"area:sdk",
+"question"
+]
+},
+{
+"number": 566,
+"title": "config init's system.providers mirror silently overrides providers.*",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/566",
+"labels": [
+"area:config",
+"bug"
+]
+},
+{
+"number": 564,
+"title": "Migration v14 fails on SQLite < 3.33 (UPDATE ... FROM), blocking first run on Ubuntu 20.04",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/564",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 557,
+"title": "Shared Python 3.11 CI failure in execution allowlist tests",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/557",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 556,
+"title": "openminion run --session returns the settled first turn instead of continuing the session",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/556",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 555,
+"title": "skill: importing a skill from a URL exhausts the turn budget before ingestion completes",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/555",
+"labels": [
+"area:brain",
+"area:skills",
+"bug"
+]
+},
+{
+"number": 547,
+"title": "Research truncates saved conclusions at 200/800-character prompt projections",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/547",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 543,
+"title": "[0.1.15] Research drops a correct child answer when raw tool output has a long prefix",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/543",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 542,
+"title": "[0.1.15] Research reuses spent child allocations and exceeds its parent brain tool budget",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/542",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 541,
+"title": "A second Agent.run on the same session does not answer a waiting tool confirmation: it is routed to a new thread",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/541",
+"labels": [
+"area:approvals",
+"area:sdk",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 531,
+"title": "[0.1.15] Research child tool calls are omitted from final turn statistics (5 successful calls reported as 0)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/531",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 530,
+"title": "[0.1.15] Native structured synthesis is instructed not to execute the user task",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/530",
+"labels": [
+"area:brain",
+"area:providers",
+"bug"
+]
+},
+{
+"number": 529,
+"title": "[0.1.15] Execution handoff drops prior conversation constraints on follow-up input",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/529",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 527,
+"title": "Cancelling a turn during approval can persist a successful terminal state",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/527",
+"labels": [
+"area:approvals",
+"area:runtime",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 526,
+"title": "[0.1.15] examples/sdk/delegation.py --mode handoff always ends at a policy confirmation, and Handoff has no way to declare the handoff's risk",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/526",
+"labels": [
+"area:approvals",
+"area:sdk",
+"bug",
+"documentation"
+]
+},
+{
+"number": 524,
+"title": "A tool call the user denies leaves its arguments in a `tool_outcome` memory candidate when memory writes are allowed",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/524",
+"labels": [
+"area:approvals",
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 516,
+"title": "Reconcile turn usage statistics with actual provider calls",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/516",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 497,
+"title": "Assess per-stage context and tool-schema token cost",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/497",
+"labels": [
+"area:brain",
+"area:config",
+"enhancement"
+]
+},
+{
+"number": 496,
+"title": "Turn writes `decision` records and a `tool_outcome` candidate without a memory.write check under `NEVER write memory records`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/496",
+"labels": [
+"area:approvals",
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 495,
+"title": "Room selection can store an agent that has left: set_active_agent checks and writes outside the session-row lock",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/495",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 494,
+"title": "`storage migrate` on PostgreSQL: the controlplane and telemetry baselines fail on `INTEGER PRIMARY KEY AUTOINCREMENT`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/494",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 493,
+"title": "`storage migrate --module compress` fails with \"Alembic configuration missing\": discovery looks for `openminion.modules.compress.storage`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/493",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 492,
+"title": "file.find and file.search glob patterns match across path separators (over-matching)",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/492",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 491,
+"title": "git.status misparses porcelain v2 rename records (path includes rename score and old path)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/491",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 490,
+"title": "utility.calculate_expression raises raw Python exceptions for negative powers and complex results",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/490",
+"labels": [
+"area:tools",
+"bug"
+]
+},
+{
+"number": 489,
+"title": "MemoryAuditStore.query_audit ignores since_ts/until_ts, so query_errors returns stale errors from all time",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/489",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 488,
+"title": "Cron day-of-week ranges containing Sunday-as-7 are mis-parsed (valid expressions rejected or truncated)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/488",
+"labels": [
+"area:scheduling",
+"bug"
+]
+},
+{
+"number": 487,
+"title": "GET /health on a live runtime leaks a SQLite connection + storage engine per request",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/487",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 486,
+"title": "POST requests lose their query string: query-param POST routes (e.g. /v1/tasks?agent_id=...) fail",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/486",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 485,
+"title": "Identity SQLite clear_cache deletes other agents' snippets because LIKE is case-insensitive",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/485",
+"labels": [
+"area:identity",
+"bug"
+]
+},
+{
+"number": 484,
+"title": "BlobStoreFS loses content-addressability when identical content is stored under two extensions",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/484",
+"labels": [
+"area:artifacts",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 483,
+"title": "segments_to_messages emits 'memory' and 'self_awareness' system segments after the user turn_input",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/483",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 482,
+"title": "Recent-window token budget is mode-adjusted twice, quartering (respond) / double-subtracting (act)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/482",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 481,
+"title": "Reasoning effort is resolved as supported but never sent to OpenAI/Anthropic/Groq/Cerebras/OpenRouter",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/481",
+"labels": [
+"area:providers",
+"bug"
+]
+},
+{
+"number": 480,
+"title": "Streaming tool-call id and name are string-concatenated across deltas, corrupting call ids",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/480",
+"labels": [
+"area:providers",
+"question"
+]
+},
+{
+"number": 479,
+"title": "normalize_relevance inverts raw SQLite bm25 scores (stronger match scores lower)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/479",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 478,
+"title": "Freshness/grounding guard requires no live evidence for news/finance/regulation/shopping/sports domains",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/478",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 477,
+"title": "Consolidation 'defer' fallback permanently blocks deferred candidates from re-consolidation",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/477",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 476,
+"title": "Two Handoffs to same-named targets collide and fail at run time with 'profile_id values must be unique'",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/476",
+"labels": [
+"area:sdk",
+"enhancement"
+]
+},
+{
+"number": 475,
+"title": "@tool silently drops Field(default=...) inside Annotated when the parameter has no Python default",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/475",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 474,
+"title": "@tool handler crashes with TypeError for functions with positional-only parameters",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/474",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 464,
+"title": "[0.1.14] `examples/sdk/tool_agent.py` stops at a policy confirmation since 0.1.11: `lookup_order` declares no risk, so it is classified `write` / unknown reversibility",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/464",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug",
+"documentation"
+]
+},
+{
+"number": 456,
+"title": "Scheduled memory consolidation turn captures itself: the gateway drops the `memory_consolidation_job` marker",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/456",
+"labels": [
+"area:runtime",
+"area:scheduling",
+"bug"
+]
+},
+{
+"number": 454,
+"title": "SDK Agent.run rejects aliased @tool arguments (top-level and nested) before the handler runs",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/454",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 452,
+"title": "Upgrade guide: `openminion storage backup` refuses 10 of a runtime home's 17 SQLite files, and the turn-start reset writes the pre-#419 working-state shape before the typed save",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/452",
+"labels": [
+"area:runtime",
+"documentation"
+]
+},
+{
+"number": 450,
+"title": "`python -m openminion.modules.storage` exits 0 when storagectl's `main()` returns 2",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/450",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 449,
+"title": "Backend without atomic capture: each consolidation run re-extracts up to `batch_limit` unsupported intents and adds one more pending intent",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/449",
+"labels": [
+"area:runtime",
+"area:scheduling",
+"bug"
+]
+},
+{
+"number": 448,
+"title": "Identity hard constraint `NEVER write memory records` denies cron capture recovery, but a turn's own terminal capture writes the candidate with no policy check",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/448",
+"labels": [
+"area:approvals",
+"area:identity",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 447,
+"title": "`APIRuntime` start that fails after storage is built closes nothing: SQLite files and the PostgreSQL connection stay open",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/447",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 446,
+"title": "PostgreSQL: `storage migrate` modules share one `alembic_version`, and runtime storage then fails on `sessions`",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/446",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 437,
+"title": "`APIRuntime` does not start with `storage.backend: postgres`: `runtime record_store does not expose sqlite connection`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/437",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 435,
+"title": "[0.1.12] @tool arguments typed as a Pydantic model or dataclass reach the function as a plain dict",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/435",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 420,
+"title": "Memory consolidation cron runs fail with TypeError when a capture intent is pending: the recovery calls the agent's keyword-only extractor positionally",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/420",
+"labels": [
+"area:runtime",
+"area:scheduling",
+"bug"
+]
+},
+{
+"number": 419,
+"title": "A text entry answer ends the turn without the freshness check, also when the turn's typed obligations require live, sourced, exact-date evidence",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/419",
+"labels": [
+"area:brain",
+"bug"
+]
+},
+{
+"number": 413,
+"title": "`memctl inspect` without `--scope` fails with an uncaught `InvalidArgumentError`: the fallback catches only `ValueError`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/413",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 412,
+"title": "`storagectl restore` replaces a database that its own record store holds open: `PermissionError` on Windows, and on Linux a restore to a new path does not keep the snapshot",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/412",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 410,
+"title": "[0.1.11] Id-less tool calls reuse call_1 across model steps and fail the turn with \"session event idempotency conflict\"",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/410",
+"labels": [
+"area:providers",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 408,
+"title": "Storage tests leave their own `with sqlite3.connect(...)` connections open, so they fail on native Windows with `PermissionError`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/408",
+"labels": [
+"area:runtime",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 403,
+"title": "memctl leaves the memory audit database open after a write command until garbage collection, blocking file cleanup on Windows",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/403",
+"labels": [
+"area:runtime",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 402,
+"title": "`memctl inspect` never shows the history summary: `build_inspect_payload` checks for `SQLiteMemoryStore` and memctl passes `AuditedMemoryStore`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/402",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 401,
+"title": "`memctl gc` fails with a PostgreSQL memory store: `purge_soft_deleted` picks the SQLite branch for `AuditedMemoryStore`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/401",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 400,
+"title": "PostgreSQL memory retention and purge fail on any record or candidate that has evidence (`JSONDecodeError` in `decode_evidence_ref_values`)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/400",
+"labels": [
+"area:artifacts",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 397,
+"title": "External memory provider: every SDK turn raises `NotImplementedError` from `apply_capture_bundle` (bundled `reference-sqlite` adapter)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/397",
+"labels": [
+"area:artifacts",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 396,
+"title": "Run readers match the `run.` event-type prefix case-insensitively on SQLite only, so `RUN.`/`Run.` events change run listings by backend",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/396",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 395,
+"title": "Freshness obligation is reset to the default contract on a continuation step with no user input and no typed contract",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/395",
+"labels": [
+"area:brain",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 393,
+"title": "Room active agent: `add_participant` writes `active_agent_id` from a stale read, replacing a concurrent join, an explicit selection or a leave",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/393",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 392,
+"title": "PostgreSQL memory store: runtime session lifecycle retention never runs (`'PostgresMemoryStore' object has no attribute '_connect'`)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/392",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 391,
+"title": "Typed memory config cannot select the `remote` store backend: `resolve_memory_backend` reads `remote.endpoint`, `StoreConfig` has `remote_endpoint`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/391",
+"labels": [
+"area:config",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 390,
+"title": "Runtime memory assembly leaves its artifact store and memory store open when building fails after the store is created",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/390",
+"labels": [
+"area:artifacts",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 389,
+"title": "Bootstrap gateway memory fallback keeps only the gateway, so its memory store, audit sink and artifact store have no closer",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/389",
+"labels": [
+"area:artifacts",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 388,
+"title": "External memory provider: runtime shutdown raises in `BackendMemoryStoreAdapter` and leaves the memory artifact store open",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/388",
+"labels": [
+"area:artifacts",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 384,
+"title": "Agent.run returns run_state=\"completed\" when the runtime hits an internal error",
+"state": "open",
+"url": "https://github.com/openminion/openminion/issues/384",
+"labels": [
+"area:brain",
+"area:runtime",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 378,
+"title": "OMX import leaves the target SQLite connection open until garbage collection, blocking file cleanup on Windows",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/378",
+"labels": [
+"area:runtime",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 376,
+"title": "@tool fails when the module uses `from __future__ import annotations` with Annotated args",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/376",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 373,
+"title": "Migration runner leaves SQLite connections open until garbage collection, blocking database file cleanup on Windows",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/373",
+"labels": [
+"area:runtime",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 371,
+"title": "Child agent tool registration waits on the parent's tool-registry lock during a shared-runtime handoff",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/371",
+"labels": [
+"area:runtime",
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 369,
+"title": "PostgreSQL session metadata filters emit SQLite-specific JSON SQL",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/369",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 368,
+"title": "Runtime memory assembly does not close its owned wrapped store",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/368",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 365,
+"title": "Transcript export sorts tied event IDs lexicographically",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/365",
+"labels": [
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 364,
+"title": "Tied participant join timestamps reorder listings and active-agent fallback",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/364",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 361,
+"title": "Runtime-owned memory audit database remains open after shutdown",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/361",
+"labels": [
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 353,
+"title": "Messages with identical timestamps can be read in reverse append order",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/353",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 352,
+"title": "Run status readers omit new runs beyond the event scan window",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/352",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 349,
+"title": "Runtime memory artifact store is not closed on shutdown",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/349",
+"labels": [
+"area:artifacts",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 347,
+"title": "Gemini's OpenAI-compatible endpoint uses only the last system message, so schema-only control calls (closure judge, repair, reflect) run without their context",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/347",
+"labels": [
+"area:providers",
+"area:runtime",
+"bug"
+]
+},
+{
+"number": 345,
+"title": "Run listing derives run state from wall-clock event order, so a failed run can be listed as running or queued",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/345",
+"labels": [
+"area:runtime",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 342,
+"title": "[0.1.9] SDK writes the artifact index under the process cwd even with explicit home_root/data_root",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/342",
+"labels": [
+"area:artifacts",
+"area:config",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 329,
+"title": "[0.1.8] `skill ingest` ignores the declared `skill_id`: every `SKILL.md` becomes `skill`, and the result is invisible to `skill list`/`show`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/329",
+"labels": [
+"area:skills",
+"bug",
+"documentation"
+]
+},
+{
+"number": 328,
+"title": "[0.1.8] Closure judge replaces a correct, tool-grounded answer with a refusal (\"I do not have access to ...\")",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/328",
+"labels": [
+"area:brain",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 327,
+"title": "[0.1.8, Windows] Every `openminion cron create --cron ...` fails with `unknown timezone: UTC` (missing `tzdata` dependency)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/327",
+"labels": [
+"area:scheduling",
+"bug",
+"platform:windows"
+]
+},
+{
+"number": 326,
+"title": "[0.1.8] Rate limit (429) during a turn is still returned as reply text with `run_state=completed` (#251 fix incomplete)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/326",
+"labels": [
+"area:providers",
+"area:runtime",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 325,
+"title": "[0.1.8] `Agent(agent_id=\"b\")` silently runs on agent \"a\"'s provider when the session was first used by \"a\"",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/325",
+"labels": [
+"area:providers",
+"area:sdk",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 324,
+"title": "[0.1.4-0.1.8] A follow-up `Agent.run` on the same `session_id` replays the first reply instead of running a new turn",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/324",
+"labels": [
+"area:runtime",
+"area:sdk",
+"area:sessions",
+"bug"
+]
+},
+{
+"number": 323,
+"title": "[0.1.8] SDK writes `~/.openminion/identity/identity.db` even with explicit `home_root`/`data_root`",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/323",
+"labels": [
+"area:config",
+"area:identity",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 284,
+"title": "[0.1.7] Handoff tools (`transfer_to_*`) stop at a \"Risk: financial\" confirmation: risk is guessed from substrings of the tool name",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/284",
+"labels": [
+"area:approvals",
+"area:runtime",
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 270,
+"title": "[0.1.5] `Agent.run(approval_callback=...)` is never called for action-policy confirmations; the request comes back as reply text",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/270",
+"labels": [
+"area:approvals",
+"area:runtime",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 269,
+"title": "[0.1.5] `Agent(tools=[])` exposes every default tool; there is no way to run an SDK turn without tools",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/269",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 262,
+"title": "[0.1.4] MCP `approval.risk_levels` is not validated; values like `critical` are accepted but can never match",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/262",
+"labels": [
+"area:approvals",
+"area:config",
+"area:mcp",
+"bug"
+]
+},
+{
+"number": 261,
+"title": "[0.1.4] `RuntimeTurnHandle.resolve_approval` returns False for unsupported decisions and the approval silently expires as a deny",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/261",
+"labels": [
+"area:approvals",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 260,
+"title": "[0.1.4] `TurnTimeoutError` is raised by `Agent.run` but is not exported, and the SDK error-handling example crashes on it",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/260",
+"labels": [
+"area:sdk",
+"bug",
+"documentation"
+]
+},
+{
+"number": 259,
+"title": "[0.1.4] `tool(fn, dangerous=True, ...)` silently drops its options; `tool(fn, name=\"x\")` returns the decorator instead of a tool",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/259",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 258,
+"title": "[0.1.4] `Agent.run(timeout_seconds=N)` does not stop the turn: the caller blocks long past N and the brain keeps calling the LLM",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/258",
+"labels": [
+"area:runtime",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 257,
+"title": "[0.1.4] Handoff tools (`transfer_to_*`) are hidden from the model; still broken on dev after #250",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/257",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 251,
+"title": "Provider connection failure is returned as a successful answer (run_state=completed, no exception)",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/251",
+"labels": [
+"area:providers",
+"area:runtime",
+"area:sdk",
+"bug"
+]
+},
+{
+"number": 249,
+"title": "[0.1.2] String return value of a @tool function reaches the model as empty output",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/249",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 248,
+"title": "[0.1.3+] @tool-decorated functions passed via Agent(tools=...) are never exposed to the model; turn still reports success",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/248",
+"labels": [
+"area:sdk",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 239,
+"title": "[0.1.3] Policy confirmation ignored, allowlist conflict, context drift, and hallucinated HTTP status on ping request",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/239",
+"labels": [
+"area:approvals",
+"area:runtime",
+"area:tools",
+"bug"
+]
+},
+{
+"number": 236,
+"title": "[0.1.3] Path re-prefixing on absolute reads, sandbox exec unusable after approval, and canonical event conflict on turn.outcome",
+"state": "closed",
+"url": "https://github.com/openminion/openminion/issues/236",
+"labels": [
+"area:approvals",
+"area:runtime",
+"area:tools",
+"bug"
+]
+}
+],
+"pr": []
+}

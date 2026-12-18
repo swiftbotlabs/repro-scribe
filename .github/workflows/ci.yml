@@ -1,0 +1,31 @@
+name: ci
+# Offline only: the scripted loopback model, no key, no network calls to any model. Runs on push (and by hand), nothing scheduled.
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        openminion: ["0.1.23", "0.1.27"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (openminion ${{ matrix.openminion }})
+        run: |
+          python -m pip install -e ".[test]"
+          python -m pip install "openminion==${{ matrix.openminion }}"
+          python -m pip show openminion | head -2
+      - name: Tests (venv not activated on purpose; reproduce must still find openminion)
+        run: python -m pytest -q
+      - name: Building-block probe (13 checks, loopback model)
+        run: repro-scribe probe --backend loopback
+      - name: Offline end-to-end run
+        run: repro-scribe --backend loopback --consensus 2 --approve yes --again --command "openminion doctor --json"

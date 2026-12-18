@@ -4,5 +4,8 @@
   collaborators: []
   status: active
   created: 2026-11-19
-  version: v0.2.1
-  tags: [python, openminion, cortensor, bug-reports, qa, agent]
+  version: v0.3.0
+  license: MIT
+  hackathon: Cortensor Hackathon #5
+  source: https://github.com/swiftbotlabs/repro-scribe
+  tags: [python, openminion, cortensor, portal, gemma4, bug-reports, qa, agent]

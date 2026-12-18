@@ -1,0 +1,518 @@
+{
+ "seconds": 202.9,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion sessions list"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions config file not found"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions list agents.json missing"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "sessions list agents.json"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "openminion sessions list agents.json"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions config missing"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "sessions list agents.json missing"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "sessions list config missing"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {},
+  {}
+ ],
+ "consensus": {},
+ "handoff_used": false,
+ "signature": "fb6e690c165b5107",
+ "stream_events": 32,
+ "writer_retries": [],
+ "model_skipped": [],
+ "step_failures": [],
+ "session_id": "repro-scribe-writer-20261218T093331-1",
+ "report": {
+  "title": "openminion sessions list: startup error due to missing agents.json on fresh install",
+  "summary": "Running `openminion sessions list` on a fresh installation fails during startup because the CLI expects the configuration file `agents.json` to be present, but it is not automatically created.",
+  "reproduction_command": "openminion sessions list",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "An empty list or clear next step on a fresh install, with exit code 0.",
+  "actual": "openminion sessions: startup error \u2014 config file not found: /data/cortensor-hack5/tmp/repro-gbf5x27l/home/.openminion/agents.json",
+  "environment": "Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43, openminion 0.1.27",
+  "possible_duplicates": [],
+  "severity": "major",
+  "suggested_fix": "Implement automatic creation of default configuration files/directories during CLI startup or when invoking commands that require them."
+ },
+ "ledger": "bench/runs/2026-12-18-gemini/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion sessions list"
+   },
+   "result": {
+    "command": "openminion sessions list",
+    "exit_code": 1,
+    "seconds": 2.98,
+    "stdout_tail": "",
+    "stderr_tail": "openminion sessions: startup error \u2014 config file not found: /data/cortensor-hack5/tmp/repro-gbf5x27l/home/.openminion/agents.json\n"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions config file not found"
+   },
+   "result": {
+    "query": "openminion sessions config file not found",
+    "total": 145,
+    "items": [
+     {
+      "number": 1196,
+      "title": "bug(tools): resolve_path() unconditionally strips leading segment matching workspace_root.name, causing NOT_FOUND and wrong-file overwrites",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1196",
+      "labels": [
+       "area:storage",
+       "area:tools",
+       "bug"
+      ],
+      "score": 9.19
+     },
+     {
+      "number": 666,
+      "title": "file tools stringify non-string `path` values, so invalid arguments are reported as NOT_FOUND",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/666",
+      "labels": [],
+      "score": 9.19
+     },
+     {
+      "number": 1023,
+      "title": "cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1023",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 8.56
+     },
+     {
+      "number": 751,
+      "title": "cli: `openminion time <subcommand>` fails with tool_not_found on the default daemon route",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/751",
+      "labels": [
+       "area:tools",
+       "bug"
+      ],
+      "score": 8.56
+     },
+     {
+      "number": 805,
+      "title": "memctl cannot run in the standard layout: it requires a memory.yaml file that nothing creates",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/805",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 7.44
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions list agents.json missing"
+   },
+   "result": {
+    "query": "openminion sessions list agents.json missing",
+    "total": 135,
+    "items": [
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 12.59
+     },
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 11.73
+     },
+     {
+      "number": 874,
+      "title": "gateway: omitting default_channel in agents.json raises RuntimeError even when channel_authenticity mode=warn",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/874",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 766,
+      "title": "storage: empty storage.path (\"\") in agents.json resolves to data_root directory and fails with sqlite3.OperationalError",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/766",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 1066,
+      "title": "[0.1.25] config: OpenMinionConfig.from_dict() legacy 'provider' error recommends removed 'agent.provider' and defers empty 'agents' validation",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1066",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 8.67
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "sessions list agents.json"
+   },
+   "result": {
+    "query": "sessions list agents.json",
+    "total": 96,
+    "items": [
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 874,
+      "title": "gateway: omitting default_channel in agents.json raises RuntimeError even when channel_authenticity mode=warn",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/874",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 766,
+      "title": "storage: empty storage.path (\"\") in agents.json resolves to data_root directory and fails with sqlite3.OperationalError",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/766",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 1256,
+      "title": "[0.1.27] cli: setup --json is documented as a general flag but only works with --list-providers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1256",
+      "labels": [
+       "area:cli",
+       "documentation"
+      ],
+      "score": 8.29
+     },
+     {
+      "number": 1038,
+      "title": "memory(portability): MemoryBundle.from_json and export_bundle silently corrupt non-list items and raise raw errors on malformed payloads",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1038",
+      "labels": [
+       "area:memory",
+       "bug"
+      ],
+      "score": 8.29
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "openminion sessions list agents.json"
+   },
+   "result": {
+    "query": "openminion sessions list agents.json",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "NONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions config missing"
+   },
+   "result": {
+    "query": "openminion sessions config missing",
+    "total": 137,
+    "items": [
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 11.0
+     },
+     {
+      "number": 493,
+      "title": "`storage migrate --module compress` fails with \"Alembic configuration missing\": discovery looks for `openminion.modules.compress.storage`",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/493",
+      "labels": [
+       "area:runtime",
+       "bug"
+      ],
+      "score": 11.0
+     },
+     {
+      "number": 327,
+      "title": "[0.1.8, Windows] Every `openminion cron create --cron ...` fails with `unknown timezone: UTC` (missing `tzdata` dependency)",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/327",
+      "labels": [
+       "area:scheduling",
+       "bug",
+       "platform:windows"
+      ],
+      "score": 7.81
+     },
+     {
+      "number": 1192,
+      "title": "api: the SDK missing-config error names no next step, and the guidance in #577 lives only in the CLI",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1192",
+      "labels": [
+       "area:config",
+       "area:sdk",
+       "enhancement"
+      ],
+      "score": 7.38
+     },
+     {
+      "number": 1081,
+      "title": "llm: the configured provider temperature is never sent (generation_defaults missing from the runtime config)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1081",
+      "labels": [
+       "area:config",
+       "area:providers",
+       "bug"
+      ],
+      "score": 7.38
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "sessions list agents.json missing"
+   },
+   "result": {
+    "query": "sessions list agents.json missing",
+    "total": 112,
+    "items": [
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 874,
+      "title": "gateway: omitting default_channel in agents.json raises RuntimeError even when channel_authenticity mode=warn",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/874",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 766,
+      "title": "storage: empty storage.path (\"\") in agents.json resolves to data_root directory and fails with sqlite3.OperationalError",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/766",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 8.98
+     },
+     {
+      "number": 876,
+      "title": "cli: config init --provider accepts only 9 providers while setup --list-providers advertises 20 (missing cortensor-portal, custom-openai-compatible)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/876",
+      "labels": [
+       "area:cli",
+       "enhancement"
+      ],
+      "score": 8.56
+     },
+     {
+      "number": 1256,
+      "title": "[0.1.27] cli: setup --json is documented as a general flag but only works with --list-providers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1256",
+      "labels": [
+       "area:cli",
+       "documentation"
+      ],
+      "score": 8.29
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "sessions list config missing"
+   },
+   "result": {
+    "query": "sessions list config missing",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "NONE"
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+
+--- stderr ---
+model provider error: PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai response returned an unsupported tool). Please retry or switch models.

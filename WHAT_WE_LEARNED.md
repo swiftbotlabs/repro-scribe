@@ -40,7 +40,7 @@ actionable suggestion. We searched the issue tracker for each one (with Repro Sc
   diagnostics), and say in the `instructions=` docs that long instructions share a bounded identity budget. Keep the budget itself
   owned by the context service: no automatic increase and no silent rewriting.
 - **Status:** reported as openminion#811; a maintainer confirmed the bounded-context path at the component level (2,039 characters
-  in, 655 kept on the `decide` budget, `truncated=True`) and asked for a bounded caller-visibility change. Our fix PR #812 does that:
+  in, 655 kept on the `decide` budget, `truncated=True`) and asked for a bounded caller-visibility change. Our fix PR #812, merged into `dev` on 27 Nov 2026 (`0d08e96`), does that:
   the identity manifest and turn telemetry report that the identity budget truncated, with the cap and the tokens used, and 4 tests
   (3 of them fail when the change is reverted).
 
@@ -138,6 +138,37 @@ Second live run (20 Nov 2026, 18:08-19:27 UTC; `examples/portal-run/live2/`), `-
   `test_check_rejects_the_real_portal_live2_report` replays the real trace of this run (tests/fixtures) and must find all three.
 - **Ask (OpenMinion)**: `forced_tools` forces one tool; a way to require a *set* of tools before the turn may close (here:
   `reproduce` and `capture_environment`; for the hunter, at least one search) would stop the model closing early.
+
+## F12. `openminion status tools` leaves a daemon running (0.1.27, new)
+
+On a fresh home, `openminion status tools` starts `python -m openminion.daemon serve` and the process is still alive after the
+command has returned. Run it in CI or a script and each call leaves one more background process. Repro:
+`python bench/cases/status_tools_daemon.py` (exits 1 while the bug is there). Repro Scribe found it in its own sandbox: `reproduce`
+now reaps anything left running in its temp home and reports `left_running_after_exit`. Not in the 18 Dec issue snapshot.
+
+## F13. `openminion tasks list` prints ~67 INFO bootstrap lines on stderr (0.1.27, new variant of #882)
+
+A plain listing command on a fresh home writes the runtime's bootstrap and migration INFO logs to stderr. #882 reports the same for
+`doctor --json`; this is the same root cause on another command. Repro: `python bench/cases/list_info_logs.py`.
+
+## F14. OpenAI-compatible providers: "unsupported tool" and empty responses end a turn
+
+On Gemini's OpenAI-compatible endpoint, some turns end in `ProviderError: openai response returned an unsupported tool` or
+`EMPTY_PROVIDER_RESPONSE`. A fresh session usually passes. Repro Scribe now retries the investigator's evidence in plain Python,
+each hunter up to 3 times and the writer up to 3 times, all in fresh sessions, and logs every failed try in the trace
+(`step_failures`, `writer_retries`). The benchmark counts these instead of hiding them (bench/RESULTS.md).
+
+## What the benchmark taught us (18 Dec, 9 real failures)
+
+- **Consensus is what makes "duplicate" safe.** Single hunters sometimes call a near-miss a duplicate (#1171 for the output_type
+  case, whose real duplicate is #853); with two models that must agree, it stays RELATED and nobody's bug gets closed by mistake.
+- **Recall depends on the search words.** `sessions list` fails with the same missing-config message as #573, whose title talks about
+  "first-run missing-config error". In run 1 the hunters searched "config file not found" and "agents.json"; #573 came back 7th
+  for one query and neither hunter picked it. We did not tune the search to the cases.
+- **Models skip evidence tools under load.** Plain Python now runs `capture_environment` and `reproduce` itself when the model did
+  not, and records it in `model_skipped`. The report can only cite real output.
+- **The self-check earns its place.** When both hunters failed, the writer still named a search hit as a duplicate; the self-check
+  rejected the report (`duplicate #N was not confirmed by the duplicate hunter`) instead of saving it.
 
 ## Smaller notes
 

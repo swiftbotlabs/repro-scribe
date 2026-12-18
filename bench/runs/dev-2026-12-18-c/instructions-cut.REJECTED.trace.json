@@ -1,0 +1,361 @@
+{
+ "seconds": 105.3,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules model"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules truncation"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions cut rules truncation"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules missing"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions truncation rules missing"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811"
+   }
+  }
+ ],
+ "checks": [
+  "environment was never captured, so the report's environment line is the model's guess"
+ ],
+ "hunter_verdicts": [
+  {
+   "811": "DUP"
+  },
+  {
+   "811": "DUP"
+  }
+ ],
+ "consensus": {
+  "811": "DUP"
+ },
+ "handoff_used": false,
+ "signature": null,
+ "stream_events": 25,
+ "writer_retries": [],
+ "session_id": "repro-scribe-writer-20261218T085751-1",
+ "report": {
+  "title": "Agent instructions truncated silently",
+  "summary": "Long instruction strings passed to Agent(instructions=...) are silently truncated before reaching the model, causing later rules to be missing without any warning to the caller.",
+  "reproduction_command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "All 40 rules provided in the instruction string should reach the model.",
+  "actual": "FAIL: rules 17-40 never reached the model and the caller got no warning",
+  "environment": "openminion environment at /data/cortensor-hack5/tmp/gwhome5",
+  "possible_duplicates": [
+   {
+    "number": 811,
+    "url": "https://github.com/openminion/openminion/issues/811",
+    "why": "Identical symptom where instructions are truncated silently and later rules are lost."
+   }
+  ],
+  "severity": "major",
+  "suggested_fix": "unknown"
+ },
+ "ledger": "bench/runs/2026-12-18-gemini/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py"
+   },
+   "result": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py",
+    "exit_code": 1,
+    "seconds": 8.6,
+    "stdout_tail": "instructions: 2159 chars, 40 rules; last rule present in any model request: 16\nFAIL: rules 17-40 never reached the model and the caller got no warning\n",
+    "stderr_tail": ""
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules model"
+   },
+   "result": {
+    "query": "instructions cut rules model",
+    "total": 26,
+    "items": [
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 15.94
+     },
+     {
+      "number": 1184,
+      "title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1184",
+      "labels": [
+       "area:skills",
+       "bug"
+      ],
+      "score": 10.41
+     },
+     {
+      "number": 1272,
+      "title": "[0.1.27] config: context.identity_budget.total_tokens can lower the instruction limit but not raise it",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1272",
+      "labels": [
+       "area:brain"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1170,
+      "title": "brain(closure): Agent(instructions=...) requesting raw JSON triggers brain.closure_gate.invalid_structured_output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1170",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 530,
+      "title": "[0.1.15] Native structured synthesis is instructed not to execute the user task",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/530",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules truncation"
+   },
+   "result": {
+    "query": "instructions cut rules truncation",
+    "total": 14,
+    "items": [
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 16.72
+     },
+     {
+      "number": 1184,
+      "title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1184",
+      "labels": [
+       "area:skills",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 1272,
+      "title": "[0.1.27] config: context.identity_budget.total_tokens can lower the instruction limit but not raise it",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1272",
+      "labels": [
+       "area:brain"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1170,
+      "title": "brain(closure): Agent(instructions=...) requesting raw JSON triggers brain.closure_gate.invalid_structured_output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1170",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 530,
+      "title": "[0.1.15] Native structured synthesis is instructed not to execute the user task",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/530",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions cut rules truncation"
+   },
+   "result": {
+    "query": "instructions cut rules truncation",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #811"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules missing"
+   },
+   "result": {
+    "query": "instructions cut rules missing",
+    "total": 23,
+    "items": [
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 11.98
+     },
+     {
+      "number": 1184,
+      "title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1184",
+      "labels": [
+       "area:skills",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 1272,
+      "title": "[0.1.27] config: context.identity_budget.total_tokens can lower the instruction limit but not raise it",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1272",
+      "labels": [
+       "area:brain"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1170,
+      "title": "brain(closure): Agent(instructions=...) requesting raw JSON triggers brain.closure_gate.invalid_structured_output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1170",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 530,
+      "title": "[0.1.15] Native structured synthesis is instructed not to execute the user task",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/530",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions truncation rules missing"
+   },
+   "result": {
+    "query": "instructions truncation rules missing",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #811"
+   }
+  }
+ ]
+}

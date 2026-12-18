@@ -1,0 +1,51 @@
+## Agent instructions silently truncated
+
+When providing long instructions to an Agent, content exceeding approximately 860 characters is silently truncated without warning, causing subsequent rules or instructions to be ignored by the model.
+
+### Reproduce
+
+```bash
+python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+All instructions (40 rules) should be received by the model.
+
+### Actual
+
+instructions: 2159 chars, 40 rules; last rule present in any model request: 16
+FAIL: rules 17-40 never reached the model and the caller got no warning
+
+<details><summary>Output (tail)</summary>
+
+```text
+instructions: 2159 chars, 40 rules; last rule present in any model request: 16
+FAIL: rules 17-40 never reached the model and the caller got no warning
+```
+
+</details>
+
+### Environment
+
+Python 3.11.18, openminion 0.1.27, Linux-7.0.0-48-generic-x86_64
+
+### Possible duplicates
+
+- #811 https://github.com/openminion/openminion/issues/811: Same symptom: silent truncation of Agent instructions beyond ~860 characters.
+
+### Severity
+
+major
+
+### Suggested fix
+
+unknown
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-gemini/instructions-cut.md  (334.6 s, 12 tool calls)
+
+--- stderr ---
+model requests: 30 (319.5 s), retried 2, rerouted 12, failed 0; ledger bench/runs/2026-12-18-gemini/ledger.jsonl
+human approval for save_draft: asked, yes

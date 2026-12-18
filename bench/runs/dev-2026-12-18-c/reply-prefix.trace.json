@@ -1,0 +1,409 @@
+{
+ "seconds": 125.2,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "call_16818318729569379281"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "reply prefix openminion"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "result.text openminion reply prefix"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "reply prefix openminion"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #1022"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "agent label reply prefix"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "Agent.run output prefix"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #567"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {
+   "1022": "DUP"
+  },
+  {
+   "567": "DUP"
+  }
+ ],
+ "consensus": {
+  "567": "RELATED",
+  "1022": "RELATED"
+ },
+ "handoff_used": true,
+ "signature": null,
+ "stream_events": 42,
+ "writer_retries": [],
+ "session_id": "repro-scribe-writer-20261218T085526-1",
+ "report": {
+  "title": "Agent.run text property includes agent label prefix",
+  "summary": "Agent.run(...).text returns the model reply prefixed with the agent label (e.g. 'openminion: '), which breaks JSON parsing and exact match checks.",
+  "reproduction_command": "python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "result.text should contain only the model's clean reply without the agent label prefix.",
+  "actual": "FAIL: result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break",
+  "environment": "Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43, openminion 0.1.27",
+  "possible_duplicates": [
+   {
+    "number": 1022,
+    "url": "https://github.com/openminion/openminion/issues/1022",
+    "why": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers"
+   },
+   {
+    "number": 567,
+    "url": "https://github.com/openminion/openminion/issues/567",
+    "why": "Agent.run(output_type=...) fails on the console channel because of the 'openminion: ' prefix"
+   }
+  ],
+  "severity": "major",
+  "suggested_fix": "unknown"
+ },
+ "ledger": "bench/runs/2026-12-18-gemini/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py"
+   },
+   "result": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py",
+    "exit_code": 1,
+    "seconds": 8.4,
+    "stdout_tail": "result.text = 'openminion: ok'\nFAIL: result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break\n",
+    "stderr_tail": ""
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   }
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "call_16818318729569379281"
+   },
+   "result": {
+    "approved": true,
+    "mode": "policy"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "reply prefix openminion"
+   },
+   "result": {
+    "query": "reply prefix openminion",
+    "total": 52,
+    "items": [
+     {
+      "number": 1022,
+      "title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1022",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 8.56
+     },
+     {
+      "number": 567,
+      "title": "Agent.run(output_type=...) fails on the console channel because of the 'openminion: ' prefix",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/567",
+      "labels": [
+       "area:sdk",
+       "question"
+      ],
+      "score": 8.56
+     },
+     {
+      "number": 1193,
+      "title": "[0.1.27] llm(ollama): provider-prefixed model 'ollama/<tag>' is sent verbatim and retried 8x on deterministic HTTP 404",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1193",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 4.94
+     },
+     {
+      "number": 1180,
+      "title": "PolicyCtl.check(config_overrides=...) ignores overrides for subject_id_default (infinite approval loop), decision_log_enabled, and sandbox_path_prefixes",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1180",
+      "labels": [
+       "area:approvals",
+       "area:config",
+       "bug"
+      ],
+      "score": 4.94
+     },
+     {
+      "number": 644,
+      "title": "context: assembly is deterministic, but the volatile facts block precedes the cacheable prefix and only memory layers carry staleness",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/644",
+      "labels": [
+       "enhancement"
+      ],
+      "score": 4.94
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "result.text openminion reply prefix"
+   },
+   "result": {
+    "query": "result.text openminion reply prefix",
+    "total": 78,
+    "items": [
+     {
+      "number": 1022,
+      "title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1022",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 17.08
+     },
+     {
+      "number": 1219,
+      "title": "[0.1.26] A text reply holding only the `respond` arguments reaches the user as raw JSON",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1219",
+      "labels": [
+       "area:providers",
+       "question"
+      ],
+      "score": 8.93
+     },
+     {
+      "number": 1141,
+      "title": "llm: Gemma 4 text tool calls (`<|tool_call>call:respond{...}<tool_call|>`) are returned as the reply in subagent runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1141",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 8.93
+     },
+     {
+      "number": 326,
+      "title": "[0.1.8] Rate limit (429) during a turn is still returned as reply text with `run_state=completed` (#251 fix incomplete)",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/326",
+      "labels": [
+       "area:providers",
+       "area:runtime",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 8.93
+     },
+     {
+      "number": 270,
+      "title": "[0.1.5] `Agent.run(approval_callback=...)` is never called for action-policy confirmations; the request comes back as reply text",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/270",
+      "labels": [
+       "area:approvals",
+       "area:runtime",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 8.93
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "reply prefix openminion"
+   },
+   "result": {
+    "query": "reply prefix openminion",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #1022"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #1022"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "agent label reply prefix"
+   },
+   "result": {
+    "query": "agent label reply prefix",
+    "total": 72,
+    "items": [
+     {
+      "number": 567,
+      "title": "Agent.run(output_type=...) fails on the console channel because of the 'openminion: ' prefix",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/567",
+      "labels": [
+       "area:sdk",
+       "question"
+      ],
+      "score": 8.01
+     },
+     {
+      "number": 1171,
+      "title": "output_type agent: a call to an unoffered tool name ends in the canned task-condition reply, reported as `AgentOutputValidationError: json_invalid`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1171",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 7.56
+     },
+     {
+      "number": 1130,
+      "title": "[0.1.26] Multi-agent run with two failed turns (closure judgment unavailable + canned task-conditions reply) still exits 0",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1130",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 7.56
+     },
+     {
+      "number": 804,
+      "title": "Agent.run with a user message over 12,000 characters returns a canned \"restate the task\" reply as a completed run",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/804",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.56
+     },
+     {
+      "number": 770,
+      "title": "[0.1.22] Agent.run(timeout_seconds=...) cannot extend the 300 s brain turn budget, and the budget stop is returned as a normal reply",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/770",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.56
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "Agent.run output prefix"
+   },
+   "result": {
+    "query": "Agent.run output prefix",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #567"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #567"
+   }
+  }
+ ]
+}

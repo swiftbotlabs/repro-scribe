@@ -23,24 +23,34 @@ from pathlib import Path
 
 from .report import BugReport, to_markdown
 from . import memory
-from .tools import (CALLS, PENDING, capture_environment, find_existing_issues, find_related_prs, record_verdict, reproduce,
-                    save_draft)
+from .tools import (CALLS, PENDING, capture_environment, environment, find_existing_issues, find_related_prs, record_verdict,
+                    reproduce, run_command, save_draft)
 
 # Kept under ~600 characters on purpose: OpenMinion caps Agent instructions at a small identity token budget and cuts the rest
 # with "...[truncated]" (finding F3, issue #811). The full rules live in the tool docstrings and the BugReport schema.
 INSTRUCTIONS = """You investigate OpenMinion bugs. Steps: 1) capture_environment; 2) reproduce with exactly the given command;
 3) only if reproduce exited 0, transfer_to_needs_info. Then summarise in 3-4 lines: did it fail, the decisive output line,
-likely cause. Facts only. A task_update with operation start must include objective."""
+likely cause. Facts only. Environment: copy the given environment line as is. possible_duplicates: only issues the hunters confirmed, else [].
+A task_update with operation start must include objective."""
 NEEDS_INFO = """The reported failure did not reproduce on a clean install. Write 3 short questions for the reporter (version,
-config, exact output) that would let a maintainer reproduce it. A task_update with operation start must include objective."""
-HUNTER = """You look for existing reports of one failure. Call find_existing_issues with 2-5 distinctive words from the error,
-find_related_prs once, then record_verdict once with one line per real match: "DUP #<number>" (same symptom) or
+config, exact output) that would let a maintainer reproduce it. Environment: copy the given environment line as is. possible_duplicates: only issues the hunters confirmed, else [].
+A task_update with operation start must include objective."""
+HUNTER = """You look for existing reports of one failure. Call find_existing_issues 2-3 times with different 2-5 word
+queries: the command's own words plus the symptom, then distinctive words from the error. Call find_related_prs once, then record_verdict once with one line per real match: "DUP #<number>" (same symptom) or
 "RELATED #<number>" (related, or a fix in flight), or "NONE". Only numbers your searches returned.
+Environment: copy the given environment line as is. possible_duplicates: only issues the hunters confirmed, else [].
 A task_update with operation start must include objective."""
 PUBLISHER = """Call save_draft exactly once with a one-line reason, then reply with what it returned.
+Environment: copy the given environment line as is. possible_duplicates: only issues the hunters confirmed, else [].
 A task_update with operation start must include objective."""
 WRITER = """Turn the tool results into one bug report. Reply with only a JSON object that matches the given schema. Use only facts
-from the tool results; quote the decisive output line; list only duplicates that the search returned; unknown fix = "unknown"."""
+from the tool results; quote the decisive output line; list only duplicates that the search returned; unknown fix = "unknown".
+Environment: copy the given environment line as is. possible_duplicates: only issues the hunters confirmed, else [].
+A task_update with operation start must include objective."""
+
+
+CANNED = "could not safely update the task conditions"
+SNAPSHOT = Path(__file__).with_name("fixtures") / "openminion-issues-2026-12-18.json"
 
 
 def check(report: BugReport) -> list[str]:
@@ -130,6 +140,23 @@ def allow_only(*names: str):
     return cb
 
 
+def gate_handoff():
+    """approval_callback for the investigator: the needs-info Handoff is approved only when the tool evidence says the command
+    did NOT fail (last reproduce exit code 0). The model's wish alone is not enough; every decision is logged."""
+    def cb(tool_name: str, args: dict, approval_id: str) -> bool:
+        runs = [c for c in CALLS if c["tool"] == "reproduce"]
+        ok = tool_name == "transfer_to_needs_info" and bool(runs) and runs[-1]["result"].get("exit_code") == 0
+        CALLS.append({"tool": "approval", "args": {"tool": tool_name, "id": approval_id},
+                      "result": {"approved": ok, "mode": "evidence-gated"}})
+        return ok
+    return cb
+
+
+class _Notes:
+    def __init__(self, text: str):
+        self.text = text
+
+
 class Progress:
     """on_delta sink for Agent.run_stream: one terminal line per runtime event, and a count for the trace."""
 
@@ -152,7 +179,7 @@ class Progress:
 
 
 @contextlib.contextmanager
-def model_backend(backend: str, models: list[str], ledger: str | None, home: str | None):
+def model_backend(backend: str, models: list[str], ledger: str | None, home: str | None, upstream: dict | None = None):
     """config: the user's own OpenMinion setup. portal / loopback: a local gateway (gateway.py) in front of Cortensor Portal or
     of the scripted offline model, with an OpenMinion home written by `openminion setup --provider cortensor-portal`."""
     if backend == "config":
@@ -162,9 +189,17 @@ def model_backend(backend: str, models: list[str], ledger: str | None, home: str
     if backend == "loopback":
         os.environ.setdefault("REPRO_SCRIBE_SEARCH_FIXTURE", str(Path(__file__).with_name("fixtures") / "search.json"))
         os.environ.setdefault("CORTENSOR_API_KEY", "loopback")   # OpenMinion wants a key; the scripted model ignores it
+    elif backend == "openai":
+        upstream = upstream or {}
+        if not upstream.get("url") or not os.environ.get(upstream.get("key_env") or ""):
+            raise SystemExit("--backend openai needs --upstream-url and an API key in the env var named by --upstream-key-env")
+        os.environ.setdefault("CORTENSOR_API_KEY", "via-gateway")  # the preset wants a key; the gateway sends the real one
     elif not os.environ.get("CORTENSOR_API_KEY"):
         raise SystemExit("--backend portal needs CORTENSOR_API_KEY (a free Portal key: portal.cortensor.network)")
-    with Gateway(upstream=backend, models=models, ledger=ledger) as gw:
+    kw = {}
+    if backend == "openai":
+        kw = dict(api_key_env=upstream["key_env"], min_interval_s=float(upstream.get("min_interval") or 0), attempts=5)
+    with Gateway(upstream=upstream["url"] if backend == "openai" else backend, models=models, ledger=ledger, **kw) as gw:
         h = Path(home or f".repro-scribe/home-{backend}").resolve()
         write_home(h, gw.base_url, models)
         old = os.environ.get("OPENMINION_HOME")
@@ -176,6 +211,17 @@ def model_backend(backend: str, models: list[str], ledger: str | None, home: str
                 os.environ.pop("OPENMINION_HOME", None)
             else:
                 os.environ["OPENMINION_HOME"] = old
+
+
+def _failed(a, code: int, verdicts: list, skipped: list, failures: list, retries: list) -> int:
+    """No report: still keep what the run established (duplicate verdicts, tool calls) next to where the report would be."""
+    out = Path(a.out or "reports/failed.md")
+    trace = {"exit": code, "backend": a.backend, "command": a.command, "consensus": {str(k): v for k, v in consensus(verdicts).items()},
+             "hunter_verdicts": [{str(k): v for k, v in v_.items()} for v_ in verdicts], "model_skipped": skipped,
+             "step_failures": failures, "writer_retries": retries, "calls": CALLS}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.with_suffix(".FAILED.trace.json").write_text(json.dumps(trace, indent=1, default=str), encoding="utf-8")
+    return code
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -192,16 +238,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--approve", choices=("ask", "yes", "no"), default="ask", help="saving the draft needs a human yes (ask), or yes/no for CI")
     ap.add_argument("--memory", default=str(memory.DEFAULT), help="MemoryBundle of earlier drafts (cross-run dedup)")
     ap.add_argument("--again", action="store_true", help="run even if this command was drafted before")
-    ap.add_argument("--backend", choices=("config", "portal", "loopback"), default="config",
-                    help="config = your OpenMinion setup; portal = Cortensor Portal through the routing gateway; loopback = offline")
+    ap.add_argument("--backend", choices=("config", "portal", "openai", "loopback"), default="config",
+                    help="config = your OpenMinion setup; portal = Cortensor Portal through the routing gateway; openai = any "
+                         "OpenAI-compatible endpoint through the gateway (--upstream-url); loopback = offline")
+    ap.add_argument("--upstream-url", default=None, help="--backend openai: base URL, e.g. https://generativelanguage.googleapis.com/v1beta/openai")
+    ap.add_argument("--upstream-key-env", default="OPENAI_API_KEY", help="--backend openai: env var holding the API key")
+    ap.add_argument("--min-interval", type=float, default=0.0, help="gateway pacing: seconds between upstream requests (free tiers)")
     ap.add_argument("--models", default="oss-20b,gemma4", help="Portal aliases the gateway may route between (first = default)")
     ap.add_argument("--consensus", type=int, choices=(1, 2, 3), default=1, help="independent duplicate hunters, one per model")
     ap.add_argument("--ledger", default=None, help="JSONL of every model request (gateway backends; default runs/<time>.ledger.jsonl)")
     ap.add_argument("--home", default=None, help="OpenMinion home for the gateway backends (default .repro-scribe/home-<backend>)")
+    ap.add_argument("--issues-snapshot", default=None,
+                    help="search a frozen issue snapshot instead of the live GitHub API ('bundled' = the 18 Dec 2026 OpenMinion snapshot)")
     ap.add_argument("--timeout", type=float, default=420, help="seconds per agent turn")
     ap.add_argument("--quiet", action="store_true", help="no streamed progress lines")
     a = ap.parse_args(argv)
     CALLS.clear(); PENDING.clear()
+    if a.issues_snapshot:
+        os.environ["REPRO_SCRIBE_ISSUE_SNAPSHOT"] = (str(SNAPSHOT) if a.issues_snapshot == "bundled" else a.issues_snapshot)
     t0 = time.monotonic()
     mem_path = Path(a.memory)
     bundle = memory.load(mem_path)
@@ -219,8 +273,11 @@ def main(argv: list[str] | None = None) -> int:
     progress = Progress("investigator", a.quiet)
     run_tag = time.strftime("%Y%m%dT%H%M%S", time.gmtime())   # hunters get a fresh session each run: independent judgement
     verdicts: list[dict[int, str]] = []
-    needs_info, handed, sig, same, raw = "", [], None, None, ""
-    with model_backend(a.backend, models, ledger, a.home) as gw:
+    needs_info, handed, sig, same, raw, writer_retries = "", [], None, None, "", []
+    model_skipped: list[str] = []
+    failures: list[str] = []
+    upstream = {"url": a.upstream_url, "key_env": a.upstream_key_env, "min_interval": a.min_interval}
+    with model_backend(a.backend, models, ledger, a.home, upstream) as gw:
         try:
             peer = Agent(agent_id=a.agent, instructions=NEEDS_INFO, model=model, name="needs_info", session_id=a.session + "-needs-info")
             peer_replies: list[str] = []
@@ -233,8 +290,20 @@ def main(argv: list[str] | None = None) -> int:
                 # 1) investigator, streamed: every runtime event is printed as it happens.
                 # The Handoff counts as a local write of unknown reversibility (finding F8), so OpenMinion asks before it runs:
                 # this callback allows exactly the needs-info delegation and denies anything else.
-                notes = investigator.run_stream(prompt, on_delta=progress, timeout_seconds=a.timeout,
-                                                approval_callback=allow_only("transfer_to_needs_info"))
+                try:
+                    notes = investigator.run_stream(prompt, on_delta=progress, timeout_seconds=a.timeout,
+                                                    approval_callback=gate_handoff())
+                except (ProviderError, TurnTimeoutError) as exc:   # the evidence below does not depend on the model
+                    failures.append(f"investigator: {type(exc).__name__}: {str(exc)[:160]}")
+                    notes = _Notes("(the investigator turn failed; the tool results below were collected without it)")
+                # Do not trust the model to have called the evidence tools: whatever it skipped, plain Python runs now, and the
+                # trace says so. The report can then only cite real output, never a guess.
+                if not any(c["tool"] == "capture_environment" for c in CALLS):
+                    model_skipped.append("capture_environment")
+                    CALLS.append({"tool": "capture_environment", "args": {}, "result": environment(), "by": "repro-scribe"})
+                if not any(c["tool"] == "reproduce" for c in CALLS):
+                    model_skipped.append("reproduce")
+                    CALLS.append({"tool": "reproduce", "args": {"command": a.command}, "result": run_command(a.command), "by": "repro-scribe"})
                 runs = [c for c in CALLS if c["tool"] == "reproduce"]
                 last = runs[-1]["result"] if runs else {}
                 raw = ((last.get("stderr_tail") or "") + "\n" + (last.get("stdout_tail") or "")).strip()[-2500:]
@@ -245,34 +314,67 @@ def main(argv: list[str] | None = None) -> int:
                 # 2) duplicate hunters: subagents of the investigator with only read-only search tools and no parent transcript.
                 hunt_models = (models * 3)[:a.consensus] if use_models else [None] * a.consensus
                 for i, hm in enumerate(hunt_models):
-                    mark = len(CALLS)
-                    hunter = subagent(investigator, name=f"dup_hunter_{i + 1}", instructions=HUNTER, model=hm,
-                                      tools=[find_existing_issues, find_related_prs, record_verdict], timeout_seconds=int(a.timeout))
-                    vr = hunter.run(f"Failure to look up: {decisive.strip()[:300]} -- Command: {a.command}",
-                                    session_id=f"{a.session}-hunter-{i + 1}-{run_tag}", timeout_seconds=a.timeout)
-                    verdicts.append(hunter_numbers(vr.text, CALLS[mark:]))
+                    # A hunter whose provider fails is retried in a fresh session (up to 3 tries); one that never answers
+                    # votes for nothing, so consensus stays safe. Every failed try is logged in the trace.
+                    for hunt_try in (1, 2, 3):
+                        mark = len(CALLS)
+                        hunter = subagent(investigator, name=f"dup_hunter_{i + 1}", instructions=HUNTER, model=hm,
+                                          tools=[find_existing_issues, find_related_prs, record_verdict], timeout_seconds=int(a.timeout))
+                        try:
+                            vr = hunter.run(f"Failure to look up: {decisive.strip()[:300]} -- Command: {a.command} -- Reporter's note: {a.note or '(none)'}",
+                                            session_id=f"{a.session}-hunter-{i + 1}-{run_tag}-{hunt_try}", timeout_seconds=a.timeout)
+                            text = vr.text
+                            break
+                        except (ProviderError, TurnTimeoutError) as exc:
+                            failures.append(f"dup_hunter_{i + 1} try {hunt_try}/3: {type(exc).__name__}: {str(exc)[:160]}")
+                            text = ""
+                    verdicts.append(hunter_numbers(text, CALLS[mark:]))
                 verdict = consensus(verdicts)
                 handed = [c for c in CALLS if c["tool"] == "approval" and c["args"]["tool"] == "transfer_to_needs_info" and c["result"]["approved"]]
                 if last.get("exit_code") == 0:
+                    if not peer_replies:   # the model did not hand over: the command passed, so the reporter gets questions anyway
+                        model_skipped.append("transfer_to_needs_info")
+                        try:
+                            peer.run(f"The command exited 0 on a clean install: {a.command} -- Reporter's note: {a.note or '(none)'} -- "
+                                     f"Output: {raw[-600:]}", timeout_seconds=a.timeout)
+                        except (ProviderError, TurnTimeoutError) as exc:
+                            failures.append(f"needs_info: {type(exc).__name__}: {str(exc)[:160]}")
                     needs_info = speech(peer_replies[-1] if peer_replies else notes.text)
             evidence = json.dumps([{"tool": c["tool"], "args": c["args"], "result": c["result"]} for c in CALLS], default=str)[:12000]
             schema = json.dumps(BugReport.model_json_schema(), separators=(",", ":"))
+            env = next((c["result"] for c in reversed(CALLS) if c["tool"] == "capture_environment"), {})
+            env_line = ", ".join([f"{k} {v}" for k, v in (env.get("packages") or {}).items()] +
+                                 ([f"Python {env['python']}"] if env.get("python") else []) + ([str(env["platform"])] if env.get("platform") else []))
             confirmed = ", ".join(f"#{n} {k}" for n, k in sorted(verdict.items())) or "none"
             # 3) writer: tool-less, output_type=BugReport (OpenMinion validates it; the schema goes in the message: finding F4).
-            with Agent(agent_id=a.agent, instructions=WRITER, output_type=BugReport, model=model, session_id=a.session + "-writer",
-                       name="writer") as writer:
-                result = writer.run(f"Schema: {schema} -- Command: {a.command} -- Reporter's note: {a.note or '(none)'} -- "
-                                    f"Investigator notes: {notes.text[:1500]} -- Duplicates confirmed by the hunter: {confirmed} -- "
-                                    f"Tool results: {evidence}", timeout_seconds=a.timeout)
+            # One retry, in a fresh session, when the runtime answers with its canned "could not safely update the task
+            # conditions" text instead of the model's reply (upstream #870/#895 family); it is logged in the trace.
+            for attempt in (1, 2, 3):
+                with Agent(agent_id=a.agent, instructions=WRITER, output_type=BugReport, model=model,
+                           session_id=f"{a.session}-writer-{run_tag}-{attempt}", name="writer") as writer:
+                    try:
+                        result = writer.run(f"Schema: {schema} -- Command: {a.command} -- Reporter's note: {a.note or '(none)'} -- "
+                                            f"Investigator notes: {notes.text[:1500]} -- Duplicates confirmed by the hunter: {confirmed} -- "
+                                            f"Environment line: {env_line} -- "
+                                            f"Tool results: {evidence}", timeout_seconds=a.timeout)
+                        break
+                    except AgentOutputValidationError as exc:
+                        if attempt == 3 or CANNED not in (exc.raw_text or ""):
+                            raise
+                        writer_retries.append(speech(exc.raw_text)[:200])
+                    except ProviderError as exc:
+                        if attempt == 3:
+                            raise
+                        writer_retries.append(f"ProviderError: {str(exc)[:160]}")
         except AgentOutputValidationError as exc:
             print(f"model output did not match the BugReport schema:\n{exc.raw_text[:2000]}", file=sys.stderr)
-            return 2
+            return _failed(a, 2, verdicts, model_skipped, failures, writer_retries)
         except ProviderError as exc:
             print(f"model provider error: {exc}", file=sys.stderr)
-            return 1
+            return _failed(a, 1, verdicts, model_skipped, failures, writer_retries)
         except TurnTimeoutError as exc:
             print(f"model turn timed out ({exc}); try again or pick a faster model", file=sys.stderr)
-            return 4
+            return _failed(a, 4, verdicts, model_skipped, failures, writer_retries)
         report: BugReport = result.output
         problems = check(report) + disagreements(report, verdict)
         slug = re.sub(r"[^a-z0-9]+", "-", report.title.lower()).strip("-")[:60] or "report"
@@ -289,7 +391,8 @@ def main(argv: list[str] | None = None) -> int:
                  "tool_calls": [{"tool": c["tool"], "args": c["args"]} for c in CALLS], "checks": problems or ["ok"],
                  "hunter_verdicts": [{str(k): v for k, v in v_.items()} for v_ in verdicts],
                  "consensus": {str(k): v for k, v in verdict.items()}, "handoff_used": bool(handed), "signature": sig,
-                 "stream_events": len(progress.events), "session_id": result.session_id, "report": report.model_dump()}
+                 "stream_events": len(progress.events), "writer_retries": writer_retries, "model_skipped": model_skipped,
+                 "step_failures": failures, "session_id": result.session_id, "report": report.model_dump()}
         if gw is not None:
             trace["ledger"] = ledger
         PENDING.update(path=str(out), title=report.title, markdown=md + "\n<!-- repro-scribe trace: " + json.dumps(trace) + " -->\n",

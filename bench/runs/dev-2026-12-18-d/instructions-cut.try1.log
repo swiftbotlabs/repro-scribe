@@ -1,0 +1,4 @@
+
+--- stderr ---
+model output did not match the BugReport schema:
+openminion: I could not safely update the task conditions. Please restate the current task and its required conditions.

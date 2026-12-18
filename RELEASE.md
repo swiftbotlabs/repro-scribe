@@ -1,5 +1,27 @@
 # Release Notes
 
+## v0.3.0 - 2026-12-18
+- **Benchmark on real failures** (`bench/`): 9 cases on OpenMinion 0.1.27 (6 already filed, 2 not filed anywhere, 1 control that does
+  not fail), hand-labelled ground truth (`bench/truth.json`), a frozen snapshot of all 464 OpenMinion issues
+  (`repro_scribe/fixtures/openminion-issues-2026-12-18.json`, `--issues-snapshot bundled`) so every rerun searches the same tracker,
+  a runner (`bench/run_bench.py`) and a scorer (`bench/score.py`). Results: `bench/RESULTS.md`; every run's traces and ledger in `bench/runs/`.
+- **Evidence first, model second:** if the investigator skips `capture_environment` or `reproduce`, or its turn fails, plain Python
+  runs the tool and the trace records `model_skipped`. The needs-info `Handoff` is approved only when the recorded exit code is 0.
+  A duplicate hunter whose provider fails is retried up to 3 times in a fresh session, and one that never answers votes for
+  nothing. If the command passes and the model forgets the handoff, the needs-info peer still writes the reporter's questions.
+  The writer gets the captured environment line verbatim and retries the SDK's canned "could not safely update the task conditions"
+  reply (upstream #870/#895 family) up to 3 times in fresh sessions; a run that still fails keeps its verdicts in `*.FAILED.trace.json`.
+- **Any OpenAI-compatible model through the gateway** (`--backend openai --upstream-url ... --upstream-key-env ...`), with request
+  pacing for free tiers (`--min-interval`) and 429 `Retry-After` honoured before the retry (OpenMinion's own retry ignores it, #717).
+- `reproduce` finds `openminion` next to the interpreter when the venv is not activated (it used to fail with "not found"), writes
+  output to files so a background process holding a pipe cannot hang it, and stops (and reports) processes a command leaves
+  running in its throwaway directory, e.g. the daemon `openminion status tools` starts.
+- **`repro-scribe-gateway`**: the Portal gateway as a standalone tool for any OpenMinion app (or any OpenAI-compatible client):
+  routing, retries, circuit breaker, request-id ledger; `--upstream portal|loopback|<url>`.
+- OpenMinion `>=0.1.23,<0.1.28`; tested on 0.1.23 and 0.1.27. GitHub Actions CI runs both: tests, the 13-check probe, an offline
+  end-to-end run. Tests 22 → 29, all offline.
+- Docs: fix PR openminion#812 is merged (27 Nov, `0d08e96`); FEEDBACK/STATUS/BUILDING_BLOCKS updated.
+
 ## v0.2.1 - 2026-11-20
 - Self-check also rejects: "not reproduced" for a failing command, an environment line not from `capture_environment`, and
   "no duplicates" without a search. Found by our first complete live Portal run (F11); its real trace is a regression test.

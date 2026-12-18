@@ -1,0 +1,25 @@
+
+--- stderr ---
+2026-12-18 15:27:17,336 WARNING openminion.modules.brain.loop.tools.transcript: event=brain.tool_transcript.recovery_failed session_id=repro-scribe-hunter-1-20261218T093129::conv:repro-scribe-hunter-1-20261218T093129:270e4e71333543d68437c1386a11d4ad turn_scope_id=e97c60a881214965a08d97a06485f8c1 closed=0 error_type=ProgrammingError
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54012)
+Traceback (most recent call last):
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 755, in __init__
+    self.handle()
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/http/server.py", line 442, in handle
+    self.handle_one_request()
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/http/server.py", line 428, in handle_one_request
+    method()
+  File "/data/cortensor-hack5/repro-scribe/repro_scribe/gateway.py", line 425, in do_POST
+    self._send(status, payload, ctype, headers)
+  File "/data/cortensor-hack5/repro-scribe/repro_scribe/gateway.py", line 408, in _send
+    self.wfile.write(body)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 834, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+model turn timed out (Turn execution timed out after 900.00 seconds.); try again or pick a faster model

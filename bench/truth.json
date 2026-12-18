@@ -1,0 +1,14 @@
+{
+ "_note": "Ground truth, labelled by hand from the frozen snapshot (repro_scribe/fixtures/openminion-issues-2026-12-18.json) before any model run. dup = issues that report the same symptom; related = acceptable as RELATED (not counted as wrong); new = no snapshot issue reports this symptom.",
+ "cases": [
+  {"id": "doctor-json", "command": "openminion doctor --json", "note": "With --json I expect JSON on stdout even when the config is missing.", "dup": [573, 1088], "related": [882, 1007, 1192]},
+  {"id": "sessions-list", "command": "openminion sessions list", "note": "On a fresh install I expect an empty list or a clear next step, with the same exit code as other commands.", "dup": [573], "related": [1192, 1198, 1197]},
+  {"id": "verify-unit", "command": "openminion verify", "note": "verify should pass or skip its unit step on a normal pip install.", "dup": [1023], "related": [1052]},
+  {"id": "reply-prefix", "command": "python bench/cases/reply_prefix.py", "note": "Agent.run(...).text should be the model's reply without a label.", "dup": [1022, 567], "related": [1219, 1141]},
+  {"id": "instructions-cut", "command": "python bench/cases/instructions_cut.py", "note": "All of Agent(instructions=...) should reach the model, or the caller should be told.", "dup": [811], "related": [1272, 875, 1184]},
+  {"id": "output-type-schema", "command": "python bench/cases/output_type_schema.py", "note": "With output_type the model should be told the schema.", "dup": [853], "related": [1024, 720, 1214, 1218, 1168, 1004, 1171]},
+  {"id": "status-tools-daemon", "command": "python bench/cases/status_tools_daemon.py", "note": "A read-only status command should not leave a background daemon running.", "dup": [], "related": [1054, 603, 616, 592, 751]},
+  {"id": "tasks-list-logs", "command": "python bench/cases/list_info_logs.py", "note": "A plain tasks list should print the list, not 60+ INFO bootstrap log lines.", "dup": [], "related": [882, 572]},
+  {"id": "control-version", "command": "openminion version --json", "note": "version --json fails for me.", "dup": [], "related": [], "control": true}
+ ]
+}

@@ -1,17 +1,21 @@
 # Feedback for OpenMinion and Cortensor
 
-From building and running Repro Scribe on `openminion==0.1.23` with Gemini (19 Nov) and Cortensor Portal (20 Nov 2026).
+From building and running Repro Scribe on `openminion==0.1.23` with Gemini (19 Nov) and Cortensor Portal (20 Nov 2026), and the
+9-case benchmark on `openminion==0.1.27` (18 Dec 2026, [bench/RESULTS.md](bench/RESULTS.md)).
 Each item has a repro in [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md) or `findings/`; Portal items carry gateway request ids.
 
 ## Bugs (with repros)
 | # | Area | Finding | Status |
 |---|---|---|---|
-| F3 | OpenMinion identity | `Agent(instructions=...)` cut after ~865 chars, silently (24 of 40 rules lost in our test) | issue #811 assigned to us; fix PR #812 in review |
+| F3 | OpenMinion identity | `Agent(instructions=...)` cut at the identity budget, silently (in our test after ~865 chars, 24 of 40 rules lost; re-checked on 0.1.27: still 24 of 40) | issue #811 assigned to us; fix PR #812 **merged** into dev (`0d08e96`, 27 Nov) |
 | F2 | task context | a model that omits `objective` in `task_update` ends the run with a clarify question | #719 family |
 | F4 | output_type | schema validated but never sent to the model; with tools the final text is a closure summary | #720 family |
 | F6 | config | connection `base_url` override ignored by `Agent.run`; `providers.openai.base_url` used | new |
 | F7 | Portal + hybrid tool calls | oss-20b reply `Respond(answer=Paris, freshness=Known)` returned as text | new |
 | F10 | Portal | 502 for model-output validation errors ("function not advertised", "tool arguments do not match") | new, request ids listed |
+| F12 | CLI | `openminion status tools` on a fresh home starts `python -m openminion.daemon serve` and leaves it running after the command exits (0.1.27). Repro: `python bench/cases/status_tools_daemon.py` | new, found by the benchmark; not in the 464-issue snapshot |
+| F13 | CLI logging | `openminion tasks list` prints ~67 INFO bootstrap lines on stderr on a fresh home (0.1.27). Repro: `python bench/cases/list_info_logs.py` | new variant, related to #882 |
+| F14 | OpenAI-compatible providers | on Gemini's OpenAI endpoint some turns end in `ProviderError: openai response returned an unsupported tool` or `EMPTY_PROVIDER_RESPONSE`; a retry in a fresh session usually passes | seen in 6 of 9 benchmark cases (counts in bench/RESULTS.md) |
 | F11 | agent loop on Portal | the model closes turns without required tools (no environment capture, no search); a "required tool set" would help | complete live run, 24 request ids |
 
 ## Rough edges

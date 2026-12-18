@@ -1,11 +1,11 @@
 # Building Blocks Tested
 
-What Repro Scribe uses from the OpenMinion 0.1 Python SDK, how we exercised it, and what we saw. Version 0.1.23 (a55a98a).
+What Repro Scribe uses from the OpenMinion 0.1 Python SDK, how we exercised it, and what we saw. Built on 0.1.23 (a55a98a); re-tested on 0.1.27 (18 Dec 2026): 29 offline tests and the 13-check probe pass on both (the CI workflow runs both), and the 9-case benchmark ran on 0.1.27.
 
 | Building block | How Repro Scribe uses it | Result |
 |---|---|---|
-| `Agent(instructions=...)` | investigator persona + step list | works; **long instructions are cut** at the identity budget without telling the caller (F3, #811, fix PR #812); ours are kept to 423 characters |
-| `@tool` (min_scope READ_ONLY) | `capture_environment`, `reproduce`, `find_existing_issues` | works; the model called all three in order in every run we logged |
+| `Agent(instructions=...)` | investigator persona + step list | works; **long instructions are cut** at the identity budget without telling the caller (F3, #811, fix PR #812 merged 27 Nov); ours are kept to 423 characters |
+| `@tool` (min_scope READ_ONLY) | `capture_environment`, `reproduce`, `find_existing_issues` | works; the model called all three in order in the 19 Nov runs, but skipped an evidence tool in 3 of 9 benchmark cases on 18 Dec, so plain Python now runs any skipped one and the trace says so (F11) |
 | Tool-calling loop | 3-4 tool calls per run, then a summary | works on Gemini flash-lite; the entry `task_update` sidecar needs `objective` (F2) |
 | `output_type` (pydantic) | `BugReport` from a tool-less writer Agent | works once the schema is in the message; not sent by the SDK itself (F4) |
 | Sessions (`session_id`) | one session per investigation, `-writer` for the second pass | works; separate sessions keep the writer's context small |

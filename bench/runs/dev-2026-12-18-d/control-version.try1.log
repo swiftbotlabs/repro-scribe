@@ -1,0 +1,74 @@
+## cli: openminion version --json fails or requires more details
+
+The user reported that openminion version --json fails, but reproduction showed it exited with 0 and successfully returned JSON.
+
+### Reproduce
+
+```bash
+openminion version --json
+```
+
+Reproduced here: **no** (exit code 0)
+
+### Expected
+
+JSON version output
+
+### Actual
+
+{
+  "package": "openminion",
+  "version": "0.1.27"
+}
+
+<details><summary>Output (tail)</summary>
+
+```text
+{
+  "package": "openminion",
+  "version": "0.1.27"
+}
+```
+
+</details>
+
+### Environment
+
+openminion 0.1.27
+
+### Possible duplicates
+
+- none found
+
+### Severity
+
+minor
+
+### Suggested fix
+
+unknown
+
+### Questions for the reporter (did not reproduce)
+
+```json
+{
+"task_update": {
+"expected_revision": 0,
+"objective": "Write 3 short questions for the reporter (version, config, exact output) that would let a maintainer reproduce it.",
+"operation": "start",
+"user_quote": "The reproduction command `openminion version --json` exited with exit code 0 and successfully printed the version JSON. Please clarify what failure or error you encountered, or provide additional reproduction steps."
+}
+}
+```[
+"1. What version of openminion and its dependencies were installed when you encountered the issue?",
+"2. Could you share the relevant configuration file or environment setup used during reproduction?",
+"3. What is the exact output or stack trace (if any) produced when the failure occurs?"
+]
+
+REJECTED (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-gemini/control-version.REJECTED.md  (141.0 s, 15 tool calls)
+
+--- stderr ---
+report NOT accepted, it claims more than the tools showed:
+- environment was never captured, so the report's environment line is the model's guess
+model requests: 34 (134.1 s), retried 0, rerouted 0, failed 0; ledger bench/runs/2026-12-18-gemini/ledger.jsonl
+human approval for save_draft: asked, yes

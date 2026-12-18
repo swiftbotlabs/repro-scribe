@@ -1,0 +1,51 @@
+## Agent.run output prefixed with 'openminion: ' breaks downstream parsing
+
+The `result.text` property from `Agent.run()` includes an 'openminion: ' prefix, which causes failures in callers that expect clean, machine-parseable output (such as JSON).
+
+### Reproduce
+
+```bash
+python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+The agent's reply should be the raw content without the 'openminion: ' label.
+
+### Actual
+
+result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break
+
+<details><summary>Output (tail)</summary>
+
+```text
+result.text = 'openminion: ok'
+FAIL: result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break
+```
+
+</details>
+
+### Environment
+
+python 3.11.18, openminion 0.1.27
+
+### Possible duplicates
+
+- #1022 https://github.com/openminion/openminion/issues/1022: This issue explicitly identifies that the 'openminion: ' prefix breaks JSON parsing.
+- #567 https://github.com/openminion/openminion/issues/567: This issue reports that the same prefix causes failures in the console channel.
+
+### Severity
+
+major
+
+### Suggested fix
+
+unknown
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-gemini/reply-prefix.md  (334.9 s, 11 tool calls)
+
+--- stderr ---
+model requests: 32 (320.1 s), retried 3, rerouted 26, failed 0; ledger bench/runs/2026-12-18-gemini/ledger.jsonl
+human approval for save_draft: asked, yes

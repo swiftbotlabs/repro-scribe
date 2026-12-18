@@ -1,0 +1,49 @@
+## cli: openminion doctor --json outputs plain text instead of JSON when config is missing
+
+When the openminion configuration file is missing, running `openminion doctor --json` results in a plain text error message on stderr rather than a JSON response.
+
+### Reproduce
+
+```bash
+openminion doctor --json
+```
+
+Reproduced here: **yes** (exit code 2)
+
+### Expected
+
+JSON output on stdout indicating the error or status.
+
+### Actual
+
+openminion: config file not found: /data/cortensor-hack5/tmp/repro-sgwis139/home/.openminion/agents.json
+
+<details><summary>Output (tail)</summary>
+
+```text
+openminion: config file not found: /data/cortensor-hack5/tmp/repro-sgwis139/home/.openminion/agents.json
+```
+
+</details>
+
+### Environment
+
+openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+
+### Possible duplicates
+
+- #1088 https://github.com/openminion/openminion/issues/1088: The reported symptom matches exactly.
+
+### Severity
+
+minor
+
+### Suggested fix
+
+unknown
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-gemini-run2/doctor-json.md  (256.3 s, 10 tool calls)
+
+--- stderr ---
+model requests: 31 (239.1 s), retried 2, rerouted 23, failed 0; ledger bench/runs/2026-12-18-gemini-run2/ledger.jsonl
+human approval for save_draft: asked, yes
