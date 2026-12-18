@@ -1,0 +1,12 @@
+{
+ "id": "tasks-list-logs",
+ "run": "python /data/cortensor-hack5/repro-scribe/bench/cases/list_info_logs.py",
+ "result": {
+  "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/list_info_logs.py",
+  "exit_code": 1,
+  "seconds": 8.1,
+  "stdout_tail": "tasks list: exit 0; stdout 5 lines; stderr 67 INFO log lines\n  2026-12-18 15:31:39,123 INFO openminion.modules.tool.bootstrap: File: registered via REGISTRAR (openminion.tools.file)\n  2026-12-18 15:31:39,132 INFO openminion.modules.tool.bootstrap: Code: registered via REGISTRAR (openminion.tools.code)\nFAIL: every plain `tasks list` prints 67 INFO bootstrap log lines (tool registration) before the answer\n",
+  "stderr_tail": ""
+ },
+ "from": "runs/2026-12-18-gemini/tasks-list-logs.REJECTED.trace.json"
+}

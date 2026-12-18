@@ -1,0 +1,39 @@
+{
+ "decisive": "openminion: error: argument {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}: invalid choice: 'artifactctl' (choose from 'config', 'api', 'acp', 'autonomy', 'browser', 'data', 'daemon', 'service', 'run', 'schedule', 'room', 'channel', 'sessions', 'sidecar', 'tools', 'toolctl', 'time', 'gateway', 'agent', 'agent-check', 'agent-ctl', 'message', 'plugins', 'doctor', 'status', 'tasks', 'replay', 'checkpoint', 'rewind', 'branch', 'export', 'setup', 'storage', 'verify', 'version', 'scaffold', 'cron', 'debug', 'skill', 'identity', 'memory', 'graph', 'project-learning', 'mcp')",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1159": "RELATED"
+  },
+  {}
+ ],
+ "consensus": {
+  "1159": "RELATED"
+ },
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai response returned an unsupported tool). Please retry or switch mo"
+ ],
+ "searches": [
+  "artifactctl view unknown argument",
+  "artifactctl command not recognized",
+  "openminion invalid subcommand error",
+  "artifactctl subcommand add",
+  "artifactctl",
+  "security-reviewer-readonly skill command",
+  "artifactctl view argument error",
+  "\"Failure to look up\" artifactctl",
+  "artifactctl view subcommand argument parsing",
+  "artifactctl view argument",
+  "\"argument {config,api,acp\" openminion",
+  "artifactctl view \"Failure to look up\"",
+  "artifactctl command not found",
+  "artifactctl not recognized command"
+ ],
+ "excluded": "1113",
+ "seconds": 373.7,
+ "requests": 24,
+ "rerouted": 0
+}

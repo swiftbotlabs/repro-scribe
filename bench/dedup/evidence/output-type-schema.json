@@ -1,0 +1,12 @@
+{
+ "id": "output-type-schema",
+ "run": "python /data/cortensor-hack5/repro-scribe/bench/cases/output_type_schema.py",
+ "result": {
+  "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/output_type_schema.py",
+  "exit_code": 1,
+  "seconds": 8.6,
+  "stdout_tail": "run raised AgentOutputValidationError: Reply did not validate against Answer: 1 validation error for Answer\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openmini\nFAIL: no request to the model mentions the output_type field 'zebra_crossing_count', so the model is never told the schema\n",
+  "stderr_tail": ""
+ },
+ "from": "runs/2026-12-18-gemini/output-type-schema.trace.json"
+}

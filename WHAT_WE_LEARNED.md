@@ -120,6 +120,11 @@ Ask: a 4xx/422-style status (or an error `type` field the SDK can branch on), an
 single server-side retry. On the OpenMinion side, the preset note "requests do not automatically retry" is exactly what the
 gateway's retry + reroute covers.
 
+**Still the case on 18 Dec 2026.** A dedup-benchmark run of the duplicate hunters on Portal (12:36-14:04 UTC, gemma4 + oss-20b,
+`bench/dedup/runs/2026-12-18-portal/NOTE.md`) got 2 answers in 51 attempts: 18 were these F10 502s (10 "tool arguments do not
+match the advertised schema", 8 "function not advertised"), 2 were "did not contain the required tool call" (F11), 5 were
+"Router capacity is temporarily full" 503s and 24 were 150 s read timeouts. Every attempt's request id is in that NOTE and ledger.
+
 ## F11. A complete live Portal run: it finished, and it showed why the self-check must cover more than duplicates
 
 Second live run (20 Nov 2026, 18:08-19:27 UTC; `examples/portal-run/live2/`), `--backend portal --models gemma4,oss-20b
@@ -148,11 +153,17 @@ the job ends with a server still listening, holding the home's files. `status re
 the other inspect commands could do the same, or print that they started a daemon. Repro: `python bench/cases/status_tools_daemon.py`
 (exits 1 while it happens). Repro Scribe noticed it in its own sandbox: `reproduce` now stops anything left running in its temp home
 and reports `left_running_after_exit`. Not in the 18 Dec issue snapshot; related: #1054 (daemon outlives its deleted home).
+Reported upstream as openminion#ISSUE_F12.
 
 ## F13. `openminion tasks list` prints ~67 INFO bootstrap lines on stderr (0.1.27, new variant of #882)
 
 A plain listing command on a fresh home writes the runtime's bootstrap and migration INFO logs to stderr. #882 reports the same for
 `doctor --json`; this is the same root cause on another command. Repro: `python bench/cases/list_info_logs.py`.
+
+Cause: `cli/commands/run.py` turns default INFO logs off when `OPENMINION_LOG_LEVEL` is unset (`logging.disable(logging.INFO)`),
+but `cli/main.py` builds `APIRuntime.from_config_path(...)` for every other `needs_app` command without that guard. Checked from
+outside on 0.1.27: with INFO disabled around that branch, the same `tasks list` writes 1 stderr line instead of 49, and
+`OPENMINION_LOG_LEVEL=INFO` brings all 49 back. Reported upstream as openminion#ISSUE_F13, with the fix offered as a PR.
 
 ## F14. OpenAI-compatible providers: "unsupported tool" and empty responses end a turn
 
@@ -160,6 +171,16 @@ On Gemini's OpenAI-compatible endpoint, some turns end in `ProviderError: openai
 `EMPTY_PROVIDER_RESPONSE`. A fresh session usually passes. Repro Scribe now retries the investigator's evidence in plain Python,
 each hunter up to 3 times and the writer up to 3 times, all in fresh sessions, and logs every failed try in the trace
 (`step_failures`, `writer_retries`). The benchmark counts these instead of hiding them (bench/RESULTS.md).
+
+## F15. A request over 12,000 characters is refused, and with `output_type` it looks like a schema error
+
+On 0.1.27 the writer's request (schema + notes + tool results) reached 12,483 characters on a model with long tool outputs. The run
+ended with `AgentOutputValidationError`, and the "raw text" was the runtime's own refusal: "This request is too long to start as a
+task: it has 12,483 characters, and the task context holds a new request word for word only up to 12,000. Please shorten it or split
+it into smaller requests." Nothing in the SDK API exposes the limit, and the refusal is returned as if the model had said it. Repro
+Scribe now keeps every writer request under 11,500 characters (search results trimmed to number/title/url first) and has a test for
+the budget. Already filed upstream as #804 (we found it independently; it is still open on 0.1.27). Ask: a typed error, or a documented
+constant, for this limit instead of reply text.
 
 ## What the benchmark taught us (18 Dec, 9 real failures)
 

@@ -1,8 +1,8 @@
 # Project Status
 
-- **Project:** `repro-scribe` (`v0.3.0`), MIT
+- **Project:** `repro-scribe` (`v0.4.0`), MIT
 - **OpenMinion SDK:** `>=0.1.23,<0.1.28`; tested on 0.1.23 and 0.1.27 (CI matrix)
-- **Status:** active. 29 offline tests pass (`pytest -q`, no key, no network, venv activated or not) on OpenMinion 0.1.23 and 0.1.27 (the CI workflow runs both). Probe 13/13 offline. 9-case benchmark on real OpenMinion 0.1.27 failures, run twice on 18 Dec (bench/RESULTS.md). Real runs on Gemini (19 Nov) and a complete Cortensor Portal run (20 Nov).
+- **Status:** active. 33 offline tests pass (`pytest -q`, no key, no network, venv activated or not) on OpenMinion 0.1.23 and 0.1.27 (the CI workflow runs both). Probe 13/13 offline. 9-case benchmark on real OpenMinion 0.1.27 failures (bench/RESULTS.md; run 3 on the final code: 4/4 duplicate calls right, 0 of 9 reports rejected). Dedup benchmark: 18 failures, 34 runs with hold-outs, against keyword and single-model baselines (bench/dedup/). Real runs on Gemini (19 Nov) and a complete Cortensor Portal run (20 Nov).
 
 ## Implemented
 - Reproduces a failing command in a fresh temp directory with an empty OpenMinion home (allow-listed programs only, no shell, 60 s timeout).
@@ -20,6 +20,6 @@
 
 ## Known issues / next
 - Free-tier limits: Groq answers 413 on the default tool set (finding F1); Gemini flash-lite through `--backend openai` is the tested path.
-- Dedup recall: 2 of 6 known duplicates were missed in run 1 (bench/RESULTS.md); precision is the priority, recall is next.
-- Upstream to file: F12 (`status tools` leaves a daemon running) and F13 (INFO logs on `tasks list`), found by the benchmark.
-- Portal: slow (minutes per turn) and 502s on model-output errors (F10); the gateway retries and reroutes. On 18 Dec a new run timed out (41 min, 10 requests, 4 answered); the 20 Nov run is the complete one.
+- Dedup recall: run 3 found 4 of 6 known duplicates as DUP, one more as RELATED, and missed #573 (bench/RESULTS.md); the dedup benchmark shows the same trade: consensus gives up recall for no false duplicates.
+- Upstream: F12 (`status tools` leaves a daemon running) and F13 (INFO logs on `tasks list`, with a proposed fix), found by the benchmark; reported as openminion#ISSUE_F12 and openminion#ISSUE_F13.
+- Portal: slow (minutes per turn) and 502s on model-output errors (F10); the gateway retries and reroutes. On 18 Dec a new run timed out (41 min, 10 requests, 4 answered) and a dedup run got 2 answers in 51 attempts (bench/dedup/runs/2026-12-18-portal/NOTE.md); the 20 Nov run is the complete one.

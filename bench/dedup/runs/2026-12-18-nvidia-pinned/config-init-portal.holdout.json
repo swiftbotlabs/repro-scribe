@@ -1,0 +1,32 @@
+{
+ "decisive": "openminion config init: error: argument --provider: invalid choice: 'cortensor-portal' (choose from 'echo', 'openai', 'anthropic', 'claude', 'openrouter', 'cerebras', 'groq', 'ollama', 'cortensor')",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {},
+  {
+   "1209": "RELATED"
+  }
+ ],
+ "consensus": {
+  "1209": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "config init invalid provider choice",
+  "cortensor-portal not accepted provider",
+  "cortensor-portal provider config init",
+  "config init provider list mismatch cortensor",
+  "invalid choice cortensor-portal",
+  "config init provider cortensor-portal invalid choice",
+  "setup list-providers cortensor-portal config init",
+  "list-providers cortensor-portal invalid provider choice",
+  "cortensor-portal provider config init list-providers"
+ ],
+ "excluded": "876",
+ "seconds": 466.2,
+ "requests": 20,
+ "rerouted": 0
+}

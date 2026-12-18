@@ -1,0 +1,47 @@
+{
+ "decisive": "openminion: internal error: ValueError: Session 'cli-run' belongs to target 'api-user', not 'cli-user' (rerun with --verbosity verbose for a traceback)",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1197": "RELATED",
+   "968": "RELATED"
+  },
+  {
+   "968": "DUP",
+   "1009": "RELATED",
+   "1197": "RELATED",
+   "808": "RELATED"
+  }
+ ],
+ "consensus": {
+  "808": "RELATED",
+  "968": "RELATED",
+  "1009": "RELATED",
+  "1197": "RELATED"
+ },
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: RATE_LIMITED: The configured model provider could not continue this turn because it reported a quota, billing, or rate-limit block (openai rate limited: HTTP 42"
+ ],
+ "searches": [
+  "Session belongs to target not",
+  "cli-run session target ownership",
+  "demo mode session target ValueError",
+  "session target mismatch cli-run",
+  "session bound wrong target internal error",
+  "demo echo provider no provider reply",
+  "Session cli-run belongs to target api-user cli-user",
+  "openminion demo run session target mismatch",
+  "ValueError session belongs to target api-user cli-user",
+  "Session cli-run belongs target api-user cli-user",
+  "openminion demo session target mismatch",
+  "ValueError Session belongs to target api-user cli-user",
+  "demo session target mismatch api-user cli-user"
+ ],
+ "excluded": "603",
+ "seconds": 655.3,
+ "requests": 25,
+ "rerouted": 0
+}

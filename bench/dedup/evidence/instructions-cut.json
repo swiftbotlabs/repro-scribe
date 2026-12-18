@@ -1,0 +1,12 @@
+{
+ "id": "instructions-cut",
+ "run": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py",
+ "result": {
+  "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py",
+  "exit_code": 1,
+  "seconds": 8.5,
+  "stdout_tail": "instructions: 2159 chars, 40 rules; last rule present in any model request: 16\nFAIL: rules 17-40 never reached the model and the caller got no warning\n",
+  "stderr_tail": ""
+ },
+ "from": "runs/2026-12-18-gemini/instructions-cut.trace.json"
+}

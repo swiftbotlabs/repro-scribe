@@ -1,0 +1,33 @@
+{
+ "decisive": "openminion: internal error: FileNotFoundError: [Errno 2] No such file or directory: 'missing.json' (rerun with --verbosity verbose for a traceback)",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {},
+  {}
+ ],
+ "consensus": {},
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: RATE_LIMITED: The configured model provider could not continue this turn because it reported a quota, billing, or rate-limit block (openai rate limited: HTTP 42"
+ ],
+ "searches": [
+  "mcp import FileNotFoundError",
+  "missing file internal error",
+  "mcp import --from file",
+  "mcp import missing file error handling",
+  "openminion mcp import missing file internal error",
+  "FileNotFoundError mcp import plain error",
+  "internal error FileNotNotFound mcp import",
+  "mcp import FileNotFoundError plain error",
+  "openminion mcp import FileNotFoundError missing file",
+  "mcp import FileNotFoundError internal error plain error",
+  "openminion mcp import --from missing file error",
+  "mcp import FileNotFoundError missing file plain error"
+ ],
+ "excluded": "754",
+ "seconds": 943.9,
+ "requests": 26,
+ "rerouted": 0
+}

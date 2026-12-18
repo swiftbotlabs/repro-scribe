@@ -1,0 +1,1 @@
+Aborted 12:33Z after 1 case: minimaxai/minimax-m3.1-flash answered 429 (per-model rate limit), so the gateway served hunter 2 with qwen too and the two hunters were not independent. Restarted with nvidia/nemotron-3-ultra-550b-a55b as the second model.

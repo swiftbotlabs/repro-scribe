@@ -1,0 +1,31 @@
+{
+ "decisive": "openminion: config file not found: /data/cortensor-hack5/tmp/repro-j_00w_1k/home/.openminion/agents.json",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "882": "RELATED"
+  },
+  {}
+ ],
+ "consensus": {
+  "882": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "doctor --json config not found",
+  "openminion doctor agents.json missing",
+  "json output expected stdout error",
+  "doctor json missing config error",
+  "openminion doctor json config file not found",
+  "doctor --json config missing stdout JSON",
+  "openminion doctor config file not found agents.json",
+  "doctor json config missing stdout"
+ ],
+ "excluded": "573,1088",
+ "seconds": 484.0,
+ "requests": 17,
+ "rerouted": 0
+}

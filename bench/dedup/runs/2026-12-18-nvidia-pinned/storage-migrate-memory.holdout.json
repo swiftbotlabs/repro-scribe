@@ -1,0 +1,39 @@
+{
+ "decisive": "  error commerce: Cannot migrate missing DB: /data/cortensor-hack5/tmp/repro-o4wni13g/:memory:",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {},
+  {}
+ ],
+ "consensus": {},
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai response returned an unsupported tool). Please retry or switch mo",
+  "dup_hunter_2 try 2/3: ProviderError: PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai response returned an unsupported tool). Please retry or switch mo"
+ ],
+ "searches": [
+  "storage migrate missing DB",
+  "Cannot migrate memory database",
+  "migrate missing DB home databases",
+  "migrate joins home path memory",
+  "storage migrate resolve home databases",
+  "storage migrate missing DB memory",
+  "\"Cannot migrate missing DB\" memory",
+  "openminion home database memory path migrate",
+  "storage migrate missing DB memory home",
+  "storage migrate missing DB memory",
+  "\"Cannot migrate missing DB\" memory",
+  "openminion storage migrate home database",
+  "storage migrate missing DB memory home",
+  "Cannot migrate missing DB storage migrate",
+  "\"Cannot migrate missing DB\" openminion",
+  "missing DB storage migrate home database",
+  "Cannot migrate missing DB storage migrate"
+ ],
+ "excluded": "1098",
+ "seconds": 611.1,
+ "requests": 35,
+ "rerouted": 0
+}

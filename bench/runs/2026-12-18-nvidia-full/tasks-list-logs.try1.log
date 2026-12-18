@@ -1,0 +1,74 @@
+## cli: plain `tasks list` prints 67 INFO bootstrap log lines before the list
+
+Running a plain `tasks list` command floods stderr with 67 INFO-level bootstrap log lines from tool registration (e.g., "File: registered via REGISTRAR") before the actual list output. The list itself is produced on stdout (5 lines, exit 0), but the unconditional INFO logging in openminion.modules.tool.bootstrap is not suppressed for plain list commands, so the command output is buried in bootstrap noise. Related to #882 (doctor --json emitting INFO bootstrap logs to stderr), which is the same root cause surfacing in another CLI path.
+
+### Reproduce
+
+```bash
+python /data/cortensor-hack5/repro-scribe/bench/cases/list_info_logs.py
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+A plain `tasks list` prints only the task list, with no INFO bootstrap log lines before the answer.
+
+### Actual
+
+The run failed the expected-output check. Decisive output: "tasks list: exit 0; stdout 5 lines; stderr 67 INFO log lines" followed by "FAIL: every plain `tasks list` prints 67 INFO bootstrap log lines (tool registration) before the answer", with lines such as "2026-12-18 20:11:40,649 INFO openminion.modules.tool.bootstrap: File: registered via REGISTRAR (openminion.tools.file)".
+
+<details><summary>Output (tail)</summary>
+
+```text
+tasks list: exit 0; stdout 5 lines; stderr 67 INFO log lines
+  2026-12-18 20:11:40,649 INFO openminion.modules.tool.bootstrap: File: registered via REGISTRAR (openminion.tools.file)
+  2026-12-18 20:11:40,658 INFO openminion.modules.tool.bootstrap: Code: registered via REGISTRAR (openminion.tools.code)
+FAIL: every plain `tasks list` prints 67 INFO bootstrap log lines (tool registration) before the answer
+```
+
+</details>
+
+### Environment
+
+openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+
+### Possible duplicates
+
+- #882 https://github.com/openminion/openminion/issues/882: Related, not the same command: doctor --json emits the same INFO bootstrap logs to stderr instead of clean output.
+- #1088 https://github.com/openminion/openminion/issues/1088: Related: doctor --json emits non-JSON output for the same class of bootstrap-log contamination, but via a different CLI path.
+
+### Severity
+
+minor
+
+### Suggested fix
+
+In openminion.modules.tool.bootstrap, the per-tool registration messages (e.g., "File: registered via REGISTRAR") are logged at INFO unconditionally at startup; demote them to DEBUG or gate them behind a verbose/debug flag so plain CLI list commands only print the list. Same fix area as #882 (suppress INFO bootstrap logs on the CLI path).
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-nvidia-full/tasks-list-logs.md  (3889.6 s, 19 tool calls)
+
+--- stderr ---
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 35166)
+Traceback (most recent call last):
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 755, in __init__
+    self.handle()
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/http/server.py", line 442, in handle
+    self.handle_one_request()
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/http/server.py", line 428, in handle_one_request
+    method()
+  File "/data/cortensor-hack5/repro-scribe/repro_scribe/gateway.py", line 429, in do_POST
+    self._send(status, payload, ctype, headers)
+  File "/data/cortensor-hack5/repro-scribe/repro_scribe/gateway.py", line 412, in _send
+    self.wfile.write(body)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py", line 834, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+model requests: 43 (3932.6 s), retried 26, rerouted 0, failed 4; ledger bench/runs/2026-12-18-nvidia-full/ledger.jsonl
+human approval for save_draft: asked, yes

@@ -1,0 +1,36 @@
+{
+ "decisive": "openminion sessions: startup error \u2014 config file not found: /data/cortensor-hack5/tmp/repro-gbf5x27l/home/.openminion/agents.json",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1103": "RELATED",
+   "805": "RELATED"
+  },
+  {
+   "1103": "RELATED"
+  }
+ ],
+ "consensus": {
+  "805": "RELATED",
+  "1103": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "sessions list config not found",
+  "agents.json startup error",
+  "fresh install empty sessions error",
+  "sessions list missing config",
+  "config file not found",
+  "config file not found agents.json",
+  "sessions list fresh install empty list",
+  "openminion sessions list agents.json not found",
+  "sessions list agents.json config file not found"
+ ],
+ "excluded": "",
+ "seconds": 537.2,
+ "requests": 18,
+ "rerouted": 0
+}

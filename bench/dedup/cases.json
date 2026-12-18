@@ -1,0 +1,238 @@
+{
+ "_note": "Dedup benchmark cases on openminion 0.1.27. dup = issues that ARE this failure (any one counts); related = same area, not the same bug. Labels were written before any model run.",
+ "cases": [
+  {
+   "id": "doctor-json",
+   "shown": "openminion doctor --json",
+   "note": "With --json I expect JSON on stdout even when the config is missing.",
+   "dup": [
+    573,
+    1088
+   ],
+   "related": [
+    882,
+    1007,
+    1192
+   ],
+   "evidence_from": "doctor-json"
+  },
+  {
+   "id": "sessions-list",
+   "shown": "openminion sessions list",
+   "note": "On a fresh install I expect an empty list, not an error.",
+   "dup": [
+    573
+   ],
+   "related": [
+    1192,
+    1198,
+    1197
+   ],
+   "evidence_from": "sessions-list"
+  },
+  {
+   "id": "verify-unit",
+   "shown": "openminion verify",
+   "note": "verify should pass on a pip install.",
+   "dup": [
+    1023
+   ],
+   "related": [
+    1052
+   ],
+   "evidence_from": "verify-unit"
+  },
+  {
+   "id": "reply-prefix",
+   "shown": "python bench/cases/reply_prefix.py",
+   "note": "result.text should be the model's reply, without the agent label in front.",
+   "dup": [
+    1022,
+    567
+   ],
+   "related": [
+    1219,
+    1141
+   ],
+   "evidence_from": "reply-prefix"
+  },
+  {
+   "id": "instructions-cut",
+   "shown": "python bench/cases/instructions_cut.py",
+   "note": "All 40 rules in Agent(instructions=...) should reach the model, or I should be told.",
+   "dup": [
+    811
+   ],
+   "related": [
+    1272,
+    875,
+    1184
+   ],
+   "evidence_from": "instructions-cut"
+  },
+  {
+   "id": "output-type-schema",
+   "shown": "python bench/cases/output_type_schema.py",
+   "note": "With output_type=Model the model should be told the schema.",
+   "dup": [
+    853
+   ],
+   "related": [
+    1024,
+    720,
+    1214,
+    1218,
+    1168,
+    1004,
+    1171
+   ],
+   "evidence_from": "output-type-schema"
+  },
+  {
+   "id": "status-tools-daemon",
+   "shown": "openminion status tools",
+   "note": "A read-only status command should not leave a process running.",
+   "dup": [],
+   "related": [
+    1054,
+    603,
+    616,
+    592,
+    751,
+    1255
+   ],
+   "evidence_from": "status-tools-daemon"
+  },
+  {
+   "id": "tasks-list-logs",
+   "shown": "openminion tasks list",
+   "note": "A plain listing should print the list, not pages of INFO logs.",
+   "dup": [],
+   "related": [
+    882,
+    572
+   ],
+   "evidence_from": "tasks-list-logs"
+  },
+  {
+   "id": "mcp-import-missing",
+   "run": "python bench/cases/on_setup.py mcp import --from missing.json",
+   "shown": "openminion mcp import --from missing.json",
+   "note": "A missing file should be a plain error, not an internal error.",
+   "dup": [
+    754
+   ],
+   "related": [
+    881
+   ]
+  },
+  {
+   "id": "storage-migrate-memory",
+   "run": "python bench/cases/on_setup.py storage migrate",
+   "shown": "openminion storage migrate",
+   "note": "On a set-up home I expect migrate to use the home's databases.",
+   "dup": [
+    1098
+   ],
+   "related": [
+    1097
+   ]
+  },
+  {
+   "id": "storage-verify-memory-file",
+   "run": "python bench/cases/storage_memory_file.py",
+   "shown": "openminion storage verify",
+   "note": "verify says pass, but it should check the home's databases.",
+   "dup": [
+    1098
+   ],
+   "related": [
+    1097
+   ]
+  },
+  {
+   "id": "config-init-portal",
+   "run": "python bench/cases/on_setup.py config init --provider cortensor-portal",
+   "shown": "openminion config init --provider cortensor-portal",
+   "note": "setup --list-providers lists cortensor-portal, so config init should accept it.",
+   "dup": [
+    876
+   ],
+   "related": [
+    1209
+   ]
+  },
+  {
+   "id": "debug-module-name",
+   "run": "python bench/cases/on_setup.py debug module tools",
+   "shown": "openminion debug module tools",
+   "note": "The operations doc says `openminion debug module <name>`.",
+   "dup": [
+    1109
+   ],
+   "related": []
+  },
+  {
+   "id": "artifactctl-view",
+   "run": "python bench/cases/on_setup.py artifactctl view",
+   "shown": "openminion artifactctl view",
+   "note": "The security-reviewer-readonly skill tells me to run this command.",
+   "dup": [
+    1113
+   ],
+   "related": []
+  },
+  {
+   "id": "demo-run-session",
+   "run": "python bench/cases/on_setup.py --demo run hello",
+   "shown": "openminion --demo run hello",
+   "note": "I expected a demo reply with no provider.",
+   "dup": [
+    603
+   ],
+   "related": [
+    968
+   ]
+  },
+  {
+   "id": "run-hello-noconfig",
+   "run": "openminion run hello",
+   "shown": "openminion run hello",
+   "note": "First command after pip install.",
+   "dup": [
+    573
+   ],
+   "related": [
+    1192,
+    1088
+   ]
+  },
+  {
+   "id": "agent-list-noconfig",
+   "run": "openminion agent list",
+   "shown": "openminion agent list",
+   "note": "Fresh install: I expected an empty list.",
+   "dup": [
+    573
+   ],
+   "related": [
+    1103,
+    1192
+   ]
+  },
+  {
+   "id": "doctor-noconfig",
+   "run": "openminion doctor",
+   "shown": "openminion doctor",
+   "note": "doctor should tell me what to fix on a fresh install.",
+   "dup": [
+    573
+   ],
+   "related": [
+    1007,
+    1088,
+    1192
+   ]
+  }
+ ]
+}

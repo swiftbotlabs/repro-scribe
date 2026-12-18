@@ -1,0 +1,34 @@
+{"id": "doctor-json", "mode": "pos", "exit": 0, "hunters": [{"1088": "DUP", "882": "RELATED"}, {"1088": "DUP"}], "consensus": {"882": "RELATED", "1088": "DUP"}, "seconds": 398.6}
+{"id": "doctor-json", "mode": "holdout", "exit": 0, "hunters": [{"882": "RELATED"}, {}], "consensus": {"882": "RELATED"}, "seconds": 484.0}
+{"id": "sessions-list", "mode": "pos", "exit": 0, "hunters": [{"1103": "RELATED", "805": "RELATED"}, {"1103": "RELATED"}], "consensus": {"805": "RELATED", "1103": "RELATED"}, "seconds": 537.2}
+{"id": "sessions-list", "mode": "holdout", "exit": 0, "hunters": [{}, {"976": "RELATED", "1103": "RELATED"}], "consensus": {"976": "RELATED", "1103": "RELATED"}, "seconds": 873.3}
+{"id": "verify-unit", "mode": "pos", "exit": 0, "hunters": [{"1023": "DUP"}, {"1023": "RELATED"}], "consensus": {"1023": "RELATED"}, "seconds": 428.7}
+{"id": "verify-unit", "mode": "holdout", "exit": 0, "hunters": [{}, {}], "consensus": {}, "seconds": 856.2}
+{"id": "reply-prefix", "mode": "pos", "exit": 0, "hunters": [{"1022": "DUP", "567": "DUP"}, {"1022": "DUP", "567": "RELATED"}], "consensus": {"567": "RELATED", "1022": "DUP"}, "seconds": 299.0}
+{"id": "reply-prefix", "mode": "holdout", "exit": 0, "hunters": [{}, {}], "consensus": {}, "seconds": 342.4}
+{"id": "instructions-cut", "mode": "pos", "exit": 0, "hunters": [{"811": "DUP", "1272": "RELATED", "1184": "RELATED"}, {"811": "DUP"}], "consensus": {"811": "DUP", "1184": "RELATED", "1272": "RELATED"}, "seconds": 400.2}
+{"id": "instructions-cut", "mode": "holdout", "exit": 0, "hunters": [{"1272": "RELATED", "1184": "RELATED"}, {"1184": "DUP"}], "consensus": {"1184": "RELATED", "1272": "RELATED"}, "seconds": 395.9}
+{"id": "output-type-schema", "mode": "pos", "exit": 0, "hunters": [{"853": "DUP"}, {"853": "DUP", "1024": "RELATED", "1214": "RELATED"}], "consensus": {"853": "DUP", "1024": "RELATED", "1214": "RELATED"}, "seconds": 283.6}
+{"id": "output-type-schema", "mode": "holdout", "exit": 0, "hunters": [{"1024": "RELATED"}, {}], "consensus": {"1024": "RELATED"}, "seconds": 614.8}
+{"id": "status-tools-daemon", "mode": "new", "exit": 0, "hunters": [{"1054": "RELATED", "591": "RELATED"}, {}], "consensus": {"591": "RELATED", "1054": "RELATED"}, "seconds": 999.0}
+{"id": "tasks-list-logs", "mode": "new", "exit": 0, "hunters": [{"882": "RELATED"}, {}], "consensus": {"882": "RELATED"}, "seconds": 133.7}
+{"id": "mcp-import-missing", "mode": "pos", "exit": 0, "hunters": [{"754": "DUP"}, {"754": "DUP"}], "consensus": {"754": "DUP"}, "seconds": 2303.6}
+{"id": "mcp-import-missing", "mode": "holdout", "exit": 0, "hunters": [{}, {}], "consensus": {}, "seconds": 943.9}
+{"id": "storage-migrate-memory", "mode": "pos", "exit": 0, "hunters": [{"1098": "DUP", "493": "RELATED"}, {"1098": "DUP"}], "consensus": {"493": "RELATED", "1098": "DUP"}, "seconds": 2184.3}
+{"id": "storage-migrate-memory", "mode": "holdout", "exit": 0, "hunters": [{}, {}], "consensus": {}, "seconds": 611.1}
+{"id": "storage-verify-memory-file", "mode": "pos", "exit": 0, "hunters": [{"1098": "DUP", "1097": "RELATED"}, {"1098": "DUP"}], "consensus": {"1097": "RELATED", "1098": "DUP"}, "seconds": 460.7}
+{"id": "storage-verify-memory-file", "mode": "holdout", "exit": 0, "hunters": [{"1097": "RELATED"}, {"1097": "DUP"}], "consensus": {"1097": "RELATED"}, "seconds": 221.1}
+{"id": "config-init-portal", "mode": "pos", "exit": 0, "hunters": [{"876": "DUP", "1209": "RELATED"}, {"876": "DUP"}], "consensus": {"876": "DUP", "1209": "RELATED"}, "seconds": 581.7}
+{"id": "config-init-portal", "mode": "holdout", "exit": 0, "hunters": [{}, {"1209": "RELATED"}], "consensus": {"1209": "RELATED"}, "seconds": 466.2}
+{"id": "debug-module-name", "mode": "pos", "exit": 0, "hunters": [{"1109": "DUP"}, {}], "consensus": {"1109": "RELATED"}, "seconds": 1477.3}
+{"id": "debug-module-name", "mode": "holdout", "exit": 0, "hunters": [{}, {}], "consensus": {}, "seconds": 652.6}
+{"id": "artifactctl-view", "mode": "pos", "exit": 0, "hunters": [{"1113": "DUP"}, {}], "consensus": {"1113": "RELATED"}, "seconds": 102.7}
+{"id": "artifactctl-view", "mode": "holdout", "exit": 0, "hunters": [{"1159": "RELATED"}, {}], "consensus": {"1159": "RELATED"}, "seconds": 373.7}
+{"id": "demo-run-session", "mode": "pos", "exit": 0, "hunters": [{"603": "DUP", "968": "RELATED", "1009": "RELATED"}, {"968": "RELATED", "1197": "RELATED", "1009": "RELATED", "556": "RELATED"}], "consensus": {"556": "RELATED", "603": "RELATED", "968": "RELATED", "1009": "RELATED", "1197": "RELATED"}, "seconds": 201.0}
+{"id": "demo-run-session", "mode": "holdout", "exit": 0, "hunters": [{"1197": "RELATED", "968": "RELATED"}, {"968": "DUP", "1009": "RELATED", "1197": "RELATED", "808": "RELATED"}], "consensus": {"808": "RELATED", "968": "RELATED", "1009": "RELATED", "1197": "RELATED"}, "seconds": 655.3}
+{"id": "run-hello-noconfig", "mode": "pos", "exit": 0, "hunters": [{"573": "RELATED", "976": "RELATED"}, {"976": "RELATED"}], "consensus": {"573": "RELATED", "976": "RELATED"}, "seconds": 271.1}
+{"id": "run-hello-noconfig", "mode": "holdout", "exit": 0, "hunters": [{}, {"976": "DUP", "1088": "RELATED", "874": "RELATED", "766": "RELATED"}], "consensus": {"766": "RELATED", "874": "RELATED", "976": "RELATED", "1088": "RELATED"}, "seconds": 231.7}
+{"id": "agent-list-noconfig", "mode": "pos", "exit": 0, "hunters": [{"1103": "RELATED", "976": "RELATED"}, {"1103": "RELATED"}], "consensus": {"976": "RELATED", "1103": "RELATED"}, "seconds": 183.2}
+{"id": "agent-list-noconfig", "mode": "holdout", "exit": 0, "hunters": [{"1103": "RELATED"}, {"1103": "RELATED"}], "consensus": {"1103": "RELATED"}, "seconds": 227.9}
+{"id": "doctor-noconfig", "mode": "pos", "exit": 0, "hunters": [{"1088": "RELATED", "976": "RELATED", "1133": "RELATED"}, {"1088": "DUP", "976": "RELATED", "1103": "RELATED", "1023": "RELATED"}], "consensus": {"976": "RELATED", "1023": "RELATED", "1088": "RELATED", "1103": "RELATED", "1133": "RELATED"}, "seconds": 208.2}
+{"id": "doctor-noconfig", "mode": "holdout", "exit": 0, "hunters": [{"1088": "RELATED", "1007": "RELATED", "976": "RELATED"}, {"1088": "RELATED"}], "consensus": {"976": "RELATED", "1007": "RELATED", "1088": "RELATED"}, "seconds": 138.0}

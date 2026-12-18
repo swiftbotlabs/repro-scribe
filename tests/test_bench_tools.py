@@ -93,3 +93,48 @@ def test_gateway_runs_standalone_and_logs_each_request(tmp_path):
     entry = json.loads(ledger.read_text().splitlines()[0])
     assert entry["status"] == 200 and entry["served"] == "gemma4"
     assert "hello" not in ledger.read_text()          # the ledger never stores message text
+
+
+def test_held_out_issues_are_never_returned(monkeypatch):
+    """Dedup benchmark hold-out: an excluded issue must vanish from every search, so 'no duplicate' is the right answer."""
+    from repro_scribe.cli import SNAPSHOT
+    from repro_scribe.tools import search_snapshot
+    q = "openminion verify unit fails pip tests directory"
+    assert search_snapshot(str(SNAPSHOT), q, 5, "issue")["items"][0]["number"] == 1023
+    monkeypatch.setenv("REPRO_SCRIBE_SNAPSHOT_EXCLUDE", "1023")
+    assert 1023 not in [i["number"] for i in search_snapshot(str(SNAPSHOT), q, 50, "issue")["items"]]
+
+
+def test_hunt_only_runs_the_hunters_on_recorded_evidence(tmp_path, monkeypatch):
+    """--hunt-only: the same hunter subagents on a recorded reproduce result, verdicts written as JSON (offline model)."""
+    import json
+    from pathlib import Path
+    from repro_scribe import cli
+    ev = Path(__file__).resolve().parents[1] / "bench" / "dedup" / "evidence" / "mcp-import-missing.json"
+    out = tmp_path / "hunt.json"
+    monkeypatch.setenv("REPRO_SCRIBE_SNAPSHOT_EXCLUDE", "754")
+    monkeypatch.setenv("REPRO_SCRIBE_ISSUE_SNAPSHOT", str(cli.SNAPSHOT))   # --issues-snapshot sets it; undone after the test
+    code = cli.main(["--backend", "loopback", "--consensus", "2", "--issues-snapshot", "bundled", "--again", "--quiet",
+                     "--hunt-only", str(ev), "--command", "openminion mcp import --from missing.json", "--note", "n",
+                     "--out", str(out), "--memory", str(tmp_path / "m.json"), "--home", str(tmp_path / "home")])
+    assert code == 0
+    data = json.loads(out.read_text())
+    assert len(data["hunters"]) == 2 and data["excluded"] == "754"
+    assert data["searches"] and "FileNotFoundError" in data["decisive"]
+    assert "754" not in json.dumps(data["consensus"])
+
+
+def test_writer_request_stays_under_the_sdk_limit():
+    """OpenMinion 0.1.27 refuses a new task request over 12,000 characters (F15): the writer budget must stay below it."""
+    from repro_scribe import cli
+    assert cli.WRITER_BUDGET <= 11500
+
+
+def test_pinned_router_never_reroutes():
+    """--pin-models: a request stays on its own model even when that model is failing, so consensus hunters stay independent."""
+    from repro_scribe.gateway import Router
+    r = Router(["a", "b"], pin=True)
+    for _ in range(5):
+        r.record("a", False, 1.0, "429")
+    assert r.plan("a", 4) == ["a", "a", "a", "a"]
+    assert Router(["a", "b"]).plan("a", 2) == ["a", "b"]

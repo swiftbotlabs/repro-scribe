@@ -1,0 +1,13 @@
+{
+ "id": "status-tools-daemon",
+ "run": "python /data/cortensor-hack5/repro-scribe/bench/cases/status_tools_daemon.py",
+ "result": {
+  "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/status_tools_daemon.py",
+  "exit_code": 1,
+  "seconds": 12.21,
+  "stdout_tail": "status tools: exit 0; status tools: ok=True source=daemon total=106 available=106 blocked=0 disabled=0\nstill running after the command exited: pid 143824: /data/cortensor-hack5/.venv127/bin/python3.11 -m openminion.daemon serve --config /data/cortensor-hack5/tmp/repro-pr6rl473/home/.openminion/agents.json --host 1\nFAIL: a read-only status command started 1 background process(es) (an OpenMinion daemon) that outlive it\n",
+  "stderr_tail": "",
+  "left_running_after_exit": 1
+ },
+ "from": "runs/2026-12-18-gemini/status-tools-daemon.REJECTED.trace.json"
+}

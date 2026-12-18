@@ -1,0 +1,32 @@
+{
+ "decisive": "FAIL: storage verify reported pass but checked a new file named ':memory:' in /data/cortensor-hack5/tmp/repro-1mmu6i5l instead of the home's databases",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1097": "RELATED"
+  },
+  {
+   "1097": "DUP"
+  }
+ ],
+ "consensus": {
+  "1097": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "storage verify memory",
+  "verify checked memory file",
+  "storage verify home databases",
+  "storage verify databases",
+  "storage verify memory home databases",
+  "\":memory:\" storage verify",
+  "storage verify memory home"
+ ],
+ "excluded": "1098",
+ "seconds": 221.1,
+ "requests": 16,
+ "rerouted": 0
+}

@@ -1,0 +1,12 @@
+{
+ "id": "sessions-list",
+ "run": "openminion sessions list",
+ "result": {
+  "command": "openminion sessions list",
+  "exit_code": 1,
+  "seconds": 2.98,
+  "stdout_tail": "",
+  "stderr_tail": "openminion sessions: startup error \u2014 config file not found: /data/cortensor-hack5/tmp/repro-gbf5x27l/home/.openminion/agents.json\n"
+ },
+ "from": "runs/2026-12-18-gemini/sessions-list.trace.json"
+}

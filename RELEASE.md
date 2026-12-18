@@ -1,5 +1,21 @@
 # Release Notes
 
+## v0.4.0 - 2026-12-18
+- **Dedup benchmark** (`bench/dedup/`): the duplicate decision measured on its own, on 18 real OpenMinion 0.1.27 failures (8 from
+  the main benchmark, 10 new ones found on 18 Dec), labels written before any model run. Each filed case runs twice: as is, and
+  with its true duplicates held out of the snapshot (`REPRO_SCRIBE_SNAPSHOT_EXCLUDE`), so "no duplicate" becomes the right answer
+  while every near miss stays in the tracker. 34 runs, scored next to a keyword baseline (and the same baseline with its best
+  cut-off picked in hindsight) and each model alone (`bench/dedup/score_dedup.py`).
+- `--hunt-only EVIDENCE.json`: runs only the duplicate hunters of a full run (same subagents, prompt, tools, consensus) on a
+  recorded `reproduce` result.
+- `--pin-models`: the gateway keeps each request on the model it asked for, so a rate-limited hunter is retried on its own model
+  and the two consensus votes stay independent. `--upstream-timeout` sets the per-attempt read timeout.
+- The writer's request is kept under OpenMinion's 12,000-character limit for a new task (finding F15, upstream #804): search
+  results are trimmed to number, title, URL and state.
+- **Run 3 of the 9-case benchmark on the final code** (two free models, pinned): 8/8 reproduced, duplicate calls 4/4 right, no false
+  duplicate on the two unfiled bugs, 0 of 9 reports rejected (run 1: 3 of 9). Portal dedup run of 18 Dec with every request id.
+- Tests 29 → 33, all offline, on 0.1.23 and 0.1.27.
+
 ## v0.3.0 - 2026-12-18
 - **Benchmark on real failures** (`bench/`): 9 cases on OpenMinion 0.1.27 (6 already filed, 2 not filed anywhere, 1 control that does
   not fail), hand-labelled ground truth (`bench/truth.json`), a frozen snapshot of all 464 OpenMinion issues

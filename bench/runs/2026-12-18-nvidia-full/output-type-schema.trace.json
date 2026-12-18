@@ -1,0 +1,343 @@
+{
+ "seconds": 956.7,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/output_type_schema.py"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "output_type schema not sent to model"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "output_type field schema model request"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "model never told schema"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "output_type schema request model"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #853"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {
+   "853": "DUP"
+  },
+  {}
+ ],
+ "consensus": {
+  "853": "RELATED"
+ },
+ "handoff_used": false,
+ "signature": "3a11c09e51255566",
+ "stream_events": 25,
+ "writer_retries": [],
+ "model_skipped": [
+  "capture_environment"
+ ],
+ "step_failures": [],
+ "session_id": "repro-scribe-writer-20261218T135554-1",
+ "report": {
+  "title": "agent: output_type schema not injected into model request, so replies fail validation",
+  "summary": "With Agent(output_type=...) set, OpenMinion never tells the model the output schema: no request to the model mentions the output_type field 'zebra_crossing_count'. The model therefore replies with free-form text, and the reply fails validation against the Answer model with AgentOutputValidationError (Invalid JSON: expected value at line 1 column 1), making structured output unusable.",
+  "reproduction_command": "python /data/cortensor-hack5/repro-scribe/bench/cases/output_type_schema.py",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "The request sent to the model includes the output_type JSON schema (so it mentions the field 'zebra_crossing_count'), and the model returns JSON that validates against Answer.",
+  "actual": "The schema never reaches the model: \"FAIL: no request to the model mentions the output_type field 'zebra_crossing_count', so the model is never told the schema\", and the free-form reply then fails validation: \"run raised AgentOutputValidationError: Reply did not validate against Answer: ... Invalid JSON: expected value at line 1 column 1 [type=json_invalid ...]\".",
+  "environment": "openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "possible_duplicates": [
+   {
+    "number": 853,
+    "url": "https://github.com/openminion/openminion/issues/853",
+    "why": "Same symptom: #853 reports that Agent(output_type=Model) does not tell the model the schema, so replies fail validation."
+   }
+  ],
+  "severity": "major",
+  "suggested_fix": "Look at the prompt/request construction path used when output_type is set: the output model's JSON schema should be injected into the model request but is not (likely cause per the investigation); #853 tracks the same root cause."
+ },
+ "ledger": "bench/runs/2026-12-18-nvidia-full/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/output_type_schema.py"
+   },
+   "result": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/output_type_schema.py",
+    "exit_code": 1,
+    "seconds": 8.3,
+    "stdout_tail": "run raised AgentOutputValidationError: Reply did not validate against Answer: 1 validation error for Answer\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openmini\nFAIL: no request to the model mentions the output_type field 'zebra_crossing_count', so the model is never told the schema\n",
+    "stderr_tail": ""
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   },
+   "by": "repro-scribe"
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "output_type schema not sent to model"
+   },
+   "result": {
+    "query": "output_type schema not sent to model",
+    "total": 56,
+    "items": [
+     {
+      "number": 853,
+      "title": "`Agent(output_type=Model)` does not tell the model the schema, so replies fail validation",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/853",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 16.89
+     },
+     {
+      "number": 1214,
+      "title": "Echo provider: `forced_tools` silently no-ops; `output_type` raises schema validation error instead of a clear signal",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1214",
+      "labels": [
+       "area:providers",
+       "area:sdk",
+       "question"
+      ],
+      "score": 12.92
+     },
+     {
+      "number": 1024,
+      "title": "api/ollama: Agent(output_type=BaseModel) does not propagate JSON schema to Ollama when custom @tool functions are attached",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1024",
+      "labels": [
+       "area:providers",
+       "area:sdk",
+       "enhancement"
+      ],
+      "score": 12.92
+     },
+     {
+      "number": 1004,
+      "title": "Agent(output_type=list[Model]) silently returns a list of characters",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1004",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 12.23
+     },
+     {
+      "number": 1193,
+      "title": "[0.1.27] llm(ollama): provider-prefixed model 'ollama/<tag>' is sent verbatim and retried 8x on deterministic HTTP 404",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1193",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 9.72
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "output_type field schema model request"
+   },
+   "result": {
+    "query": "output_type field schema model request",
+    "total": 72,
+    "items": [
+     {
+      "number": 853,
+      "title": "`Agent(output_type=Model)` does not tell the model the schema, so replies fail validation",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/853",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 16.89
+     },
+     {
+      "number": 1214,
+      "title": "Echo provider: `forced_tools` silently no-ops; `output_type` raises schema validation error instead of a clear signal",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1214",
+      "labels": [
+       "area:providers",
+       "area:sdk",
+       "question"
+      ],
+      "score": 12.92
+     },
+     {
+      "number": 1024,
+      "title": "api/ollama: Agent(output_type=BaseModel) does not propagate JSON schema to Ollama when custom @tool functions are attached",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1024",
+      "labels": [
+       "area:providers",
+       "area:sdk",
+       "enhancement"
+      ],
+      "score": 12.92
+     },
+     {
+      "number": 1004,
+      "title": "Agent(output_type=list[Model]) silently returns a list of characters",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1004",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 12.23
+     },
+     {
+      "number": 927,
+      "title": "brain: entry schema offers question_quote with no pending clarification, so a filled field always fails the task update",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/927",
+      "labels": [
+       "area:brain",
+       "bug"
+      ],
+      "score": 10.41
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "model never told schema"
+   },
+   "result": {
+    "query": "model never told schema",
+    "total": 57,
+    "items": [
+     {
+      "number": 853,
+      "title": "`Agent(output_type=Model)` does not tell the model the schema, so replies fail validation",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/853",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 8.62
+     },
+     {
+      "number": 1184,
+      "title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1184",
+      "labels": [
+       "area:skills",
+       "bug"
+      ],
+      "score": 7.7
+     },
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.7
+     },
+     {
+      "number": 675,
+      "title": "agent execution flattens tool results: error codes, retry hints and truncation never reach the model",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/675",
+      "labels": [],
+      "score": 7.7
+     },
+     {
+      "number": 667,
+      "title": "config drift: 18 declared knobs are never read, including the memory lock and clarify model settings",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/667",
+      "labels": [],
+      "score": 7.7
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "output_type schema request model"
+   },
+   "result": {
+    "query": "output_type schema request model",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #853"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #853"
+   }
+  }
+ ]
+}

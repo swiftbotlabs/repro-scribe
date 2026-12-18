@@ -1,0 +1,50 @@
+## cli: doctor --json emits no JSON on stdout when the config file is missing
+
+With no config file present, `openminion doctor --json` exits with code 2 and prints a plain-text error to stderr while stdout stays empty. Config loading fail-fasts before the doctor command's `--json` handling, so --json consumers never receive a structured error payload and cannot parse the failure.
+
+### Reproduce
+
+```bash
+openminion doctor --json
+```
+
+Reproduced here: **yes** (exit code 2)
+
+### Expected
+
+With --json, JSON is written to stdout (a structured error payload describing the missing config) even when the config file is absent.
+
+### Actual
+
+Exit code 2 with empty stdout; the plain-text message goes to stderr instead: `openminion: config file not found: /data/cortensor-hack5/tmp/repro-gprd99ld/home/.openminion/agents.json`
+
+<details><summary>Output (tail)</summary>
+
+```text
+openminion: config file not found: /data/cortensor-hack5/tmp/repro-gprd99ld/home/.openminion/agents.json
+```
+
+</details>
+
+### Environment
+
+openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+
+### Possible duplicates
+
+- #1088 https://github.com/openminion/openminion/issues/1088: Same symptom: doctor --json emits non-JSON output when the config is missing.
+- #882 https://github.com/openminion/openminion/issues/882: Only related: doctor --json pollutes output with bootstrap/alembic logs on stderr, but not this missing-config, empty-stdout failure.
+
+### Severity
+
+major
+
+### Suggested fix
+
+In the CLI startup path, make the missing-config fail-fast aware of --json: route the config-not-found error through the doctor command's JSON formatter so a structured error payload is emitted on stdout, instead of config loading printing plain text to stderr and exiting 2 before the JSON handling runs.
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-nvidia-full/doctor-json.md  (779.7 s, 13 tool calls)
+
+--- stderr ---
+model requests: 29 (759.8 s), retried 6, rerouted 0, failed 0; ledger bench/runs/2026-12-18-nvidia-full/ledger.jsonl
+human approval for save_draft: asked, yes

@@ -1,0 +1,35 @@
+{
+ "decisive": "FAIL: result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1022": "DUP",
+   "567": "DUP"
+  },
+  {
+   "1022": "DUP",
+   "567": "RELATED"
+  }
+ ],
+ "consensus": {
+  "567": "RELATED",
+  "1022": "DUP"
+ },
+ "step_failures": [],
+ "searches": [
+  "reply prefix agent label",
+  "result.text prefix JSON parse",
+  "strip agent label prefix",
+  "openminion prefix breaks output_type",
+  "agent label reply prefix openminion",
+  "result.text openminion prefix JSON parsing",
+  "openminion prefix result.text JSON parsing"
+ ],
+ "excluded": "",
+ "seconds": 299.0,
+ "requests": 19,
+ "rerouted": 0
+}

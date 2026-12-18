@@ -1,0 +1,639 @@
+{
+ "seconds": 1147.6,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion verify"
+   }
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "chatcmpl-tool-bad67a42c1fff948"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "verify skills fail"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "skills=0 errors=1"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "verify unit step pip install"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "verify skills unit step"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #1023"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "verify skills fail errors"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion verify skills fail"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"Failure to look up\" verify skills"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "verify unit fails pip wheel install"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #1023"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {
+   "1023": "DUP"
+  },
+  {
+   "1023": "DUP"
+  }
+ ],
+ "consensus": {
+  "1023": "DUP"
+ },
+ "handoff_used": false,
+ "signature": "6f25de1e82b02d06",
+ "stream_events": 22,
+ "writer_retries": [
+  "ProviderError: TIMEOUT: The configured model provider timed out before it could return a decision (openai timeout: TimeoutError: The read operation timed out). Please retry."
+ ],
+ "model_skipped": [
+  "capture_environment"
+ ],
+ "step_failures": [],
+ "session_id": "repro-scribe-writer-20261218T130606-2",
+ "report": {
+  "title": "cli: openminion verify unit fails on pip/wheel install (tests directory not found)",
+  "summary": "Running `openminion verify` on a normal pip-installed environment (openminion 0.1.27) fails the whole verify suite (unit, smoke, skills) and exits 1. The unit step fails because the tests directory is not present in a pip/wheel install, and the reporter's expectation is that verify should pass or skip its unit step on a normal pip install. The duplicate hunter confirmed this is the same issue as #1023 ('cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)').",
+  "reproduction_command": "openminion verify",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "`openminion verify` should pass, or skip its unit step, on a normal pip install (per the reporter's note).",
+  "actual": "`openminion verify` exited 1 with 'verify: FAIL suite=all'; the decisive line is \"verify unit: tests directory not found: /data/cortensor-hack5/.venv127/lib/python3.11/tests\", and the output also shows 'verify skills: fail (skills=0 warnings=0 errors=1)' plus failing doctor and agent-check smoke steps.",
+  "environment": "openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "possible_duplicates": [
+   {
+    "number": 1023,
+    "url": "https://github.com/openminion/openminion/issues/1023",
+    "why": "Same symptom: verify unit fails unconditionally in pip/wheel installs with 'tests directory not found'; confirmed as a duplicate by the hunter (DUP #1023)."
+   }
+  ],
+  "severity": "major",
+  "suggested_fix": "In the `openminion verify` command's unit step, detect a pip/wheel install where the tests directory is absent and skip (rather than fail) the unit check; see #1023 for the same symptom."
+ },
+ "ledger": "bench/runs/2026-12-18-nvidia-full/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion verify"
+   },
+   "result": {
+    "command": "openminion verify",
+    "exit_code": 1,
+    "seconds": 8.5,
+    "stdout_tail": "verify unit: tests directory not found: /data/cortensor-hack5/.venv127/lib/python3.11/tests\nverify smoke: doctor => fail\nverify smoke: protocol => ok\nverify smoke: agent-check => fail\nverify skills: fail (skills=0 warnings=0 errors=1)\nverify: FAIL suite=all\n- unit: fail\n- smoke: fail\n- skills: fail\n",
+    "stderr_tail": ""
+   }
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "chatcmpl-tool-bad67a42c1fff948"
+   },
+   "result": {
+    "approved": false,
+    "mode": "evidence-gated"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   },
+   "by": "repro-scribe"
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "verify skills fail"
+   },
+   "result": {
+    "query": "verify skills fail",
+    "total": 31,
+    "items": [
+     {
+      "number": 1098,
+      "title": "cli: storage verify and migrate without --sqlite use a file named \":memory:\" instead of the home",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1098",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1097,
+      "title": "cli: storage verify reports a failed quick_check as passed and exits 0",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1097",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1023,
+      "title": "cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1023",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 616,
+      "title": "daemon: stop signals the PID in the file without verifying it is the daemon",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/616",
+      "labels": [
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1275,
+      "title": "Skill ingest succeeds with admission.pending, but list shows nothing and show returns NOT_FOUND until admission",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1275",
+      "labels": [
+       "area:skills",
+       "documentation"
+      ],
+      "score": 4.65
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "skills=0 errors=1"
+   },
+   "result": {
+    "query": "skills=0 errors=1",
+    "total": 16,
+    "items": [
+     {
+      "number": 1046,
+      "title": "a2a(http): A2AHTTPRequestHandler double-schemes Host URLs, accepts negative/unbounded Content-Length, and drops connections on runtime errors in job_status/job_cancel",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1046",
+      "labels": [
+       "area:runtime",
+       "bug"
+      ],
+      "score": 5.35
+     },
+     {
+      "number": 1038,
+      "title": "memory(portability): MemoryBundle.from_json and export_bundle silently corrupt non-list items and raise raw errors on malformed payloads",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1038",
+      "labels": [
+       "area:memory",
+       "bug"
+      ],
+      "score": 5.35
+     },
+     {
+      "number": 881,
+      "title": "cli: BrokenPipeError caught by _TERMINAL_CLI_ERRORS as internal error when piping output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/881",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 5.35
+     },
+     {
+      "number": 651,
+      "title": "Slack Socket Mode reports SDK initialization errors as a missing extra",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/651",
+      "labels": [
+       "bug"
+      ],
+      "score": 5.35
+     },
+     {
+      "number": 489,
+      "title": "MemoryAuditStore.query_audit ignores since_ts/until_ts, so query_errors returns stale errors from all time",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/489",
+      "labels": [
+       "area:runtime",
+       "bug"
+      ],
+      "score": 5.35
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "verify unit step pip install"
+   },
+   "result": {
+    "query": "verify unit step pip install",
+    "total": 12,
+    "items": [
+     {
+      "number": 1023,
+      "title": "cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1023",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 23.55
+     },
+     {
+      "number": 966,
+      "title": "Bug: `sessctl` CLI crashes with `ModuleNotFoundError: No module named 'web3'` on default `pip install openminion`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/966",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 11.57
+     },
+     {
+      "number": 1243,
+      "title": "`plugins install --root` enables a plugin outside discovery roots, leaving `plugins list` and other commands failing with `Enabled plugin was not found`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1243",
+      "labels": [
+       "area:cli",
+       "area:tools",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1240,
+      "title": "[Windows 0.1.27] Omitted cron timezone silently resolves to UTC on a UTC+8 host even with tzdata installed",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1240",
+      "labels": [
+       "area:scheduling",
+       "bug",
+       "platform:windows"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1098,
+      "title": "cli: storage verify and migrate without --sqlite use a file named \":memory:\" instead of the home",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1098",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "verify skills unit step"
+   },
+   "result": {
+    "query": "verify skills unit step",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #1023"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #1023"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "verify skills fail errors"
+   },
+   "result": {
+    "query": "verify skills fail errors",
+    "total": 36,
+    "items": [
+     {
+      "number": 1098,
+      "title": "cli: storage verify and migrate without --sqlite use a file named \":memory:\" instead of the home",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1098",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1097,
+      "title": "cli: storage verify reports a failed quick_check as passed and exits 0",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1097",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1023,
+      "title": "cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1023",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 616,
+      "title": "daemon: stop signals the PID in the file without verifying it is the daemon",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/616",
+      "labels": [
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1046,
+      "title": "a2a(http): A2AHTTPRequestHandler double-schemes Host URLs, accepts negative/unbounded Content-Length, and drops connections on runtime errors in job_status/job_cancel",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1046",
+      "labels": [
+       "area:runtime",
+       "bug"
+      ],
+      "score": 5.35
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion verify skills fail"
+   },
+   "result": {
+    "query": "openminion verify skills fail",
+    "total": 61,
+    "items": [
+     {
+      "number": 1023,
+      "title": "cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1023",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 9.14
+     },
+     {
+      "number": 1245,
+      "title": "`openminion skill ingest` fails with `UNKNOWN` when the user id has no passwd entry (`docker run --user`)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1245",
+      "labels": [
+       "area:cli",
+       "area:identity",
+       "area:skills",
+       "bug"
+      ],
+      "score": 8.27
+     },
+     {
+      "number": 1121,
+      "title": "cli: add an openminion import claude-code dry-run planner",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1121",
+      "labels": [
+       "area:cli",
+       "area:memory",
+       "area:skills",
+       "enhancement"
+      ],
+      "score": 8.27
+     },
+     {
+      "number": 1098,
+      "title": "cli: storage verify and migrate without --sqlite use a file named \":memory:\" instead of the home",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1098",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1097,
+      "title": "cli: storage verify reports a failed quick_check as passed and exits 0",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1097",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"Failure to look up\" verify skills"
+   },
+   "result": {
+    "query": "\"Failure to look up\" verify skills",
+    "total": 29,
+    "items": [
+     {
+      "number": 529,
+      "title": "[0.1.15] Execution handoff drops prior conversation constraints on follow-up input",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/529",
+      "labels": [
+       "area:brain",
+       "area:runtime",
+       "bug"
+      ],
+      "score": 5.75
+     },
+     {
+      "number": 449,
+      "title": "Backend without atomic capture: each consolidation run re-extracts up to `batch_limit` unsupported intents and adds one more pending intent",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/449",
+      "labels": [
+       "area:runtime",
+       "area:scheduling",
+       "bug"
+      ],
+      "score": 5.75
+     },
+     {
+      "number": 324,
+      "title": "[0.1.4-0.1.8] A follow-up `Agent.run` on the same `session_id` replays the first reply instead of running a new turn",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/324",
+      "labels": [
+       "area:runtime",
+       "area:sdk",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 5.75
+     },
+     {
+      "number": 1098,
+      "title": "cli: storage verify and migrate without --sqlite use a file named \":memory:\" instead of the home",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1098",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1097,
+      "title": "cli: storage verify reports a failed quick_check as passed and exits 0",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1097",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "verify unit fails pip wheel install"
+   },
+   "result": {
+    "query": "verify unit fails pip wheel install",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #1023"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #1023"
+   }
+  }
+ ]
+}

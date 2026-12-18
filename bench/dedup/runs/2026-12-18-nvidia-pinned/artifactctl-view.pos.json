@@ -1,0 +1,26 @@
+{
+ "decisive": "openminion: error: argument {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}: invalid choice: 'artifactctl' (choose from 'config', 'api', 'acp', 'autonomy', 'browser', 'data', 'daemon', 'service', 'run', 'schedule', 'room', 'channel', 'sessions', 'sidecar', 'tools', 'toolctl', 'time', 'gateway', 'agent', 'agent-check', 'agent-ctl', 'message', 'plugins', 'doctor', 'status', 'tasks', 'replay', 'checkpoint', 'rewind', 'branch', 'export', 'setup', 'storage', 'verify', 'version', 'scaffold', 'cron', 'debug', 'skill', 'identity', 'memory', 'graph', 'project-learning', 'mcp')",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1113": "DUP"
+  },
+  {}
+ ],
+ "consensus": {
+  "1113": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "artifactctl view unknown argument",
+  "skill references nonexistent subcommand",
+  "artifactctl subcommand"
+ ],
+ "excluded": "",
+ "seconds": 102.7,
+ "requests": 9,
+ "rerouted": 0
+}

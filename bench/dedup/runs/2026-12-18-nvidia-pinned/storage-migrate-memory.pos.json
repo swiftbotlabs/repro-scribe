@@ -1,0 +1,39 @@
+{
+ "decisive": "  error commerce: Cannot migrate missing DB: /data/cortensor-hack5/tmp/repro-o4wni13g/:memory:",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1098": "DUP",
+   "493": "RELATED"
+  },
+  {
+   "1098": "DUP"
+  }
+ ],
+ "consensus": {
+  "493": "RELATED",
+  "1098": "DUP"
+ },
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: TIMEOUT: The configured model provider timed out before it could return a decision (openai timeout: TimeoutError: The read operation timed out). Please retry.",
+  "dup_hunter_2 try 2/3: ProviderError: TIMEOUT: The configured model provider timed out before it could return a decision (openai timeout: TimeoutError: The read operation timed out). Please retry."
+ ],
+ "searches": [
+  "storage migrate missing DB",
+  "Cannot migrate missing database",
+  "migrate :memory: configured home",
+  "storage migrate memory database",
+  "openminion storage migrate missing DB",
+  "Cannot migrate missing DB",
+  "Cannot migrate missing DB",
+  ":memory: storage migrate",
+  ":memory: storage migrate"
+ ],
+ "excluded": "",
+ "seconds": 2184.3,
+ "requests": 24,
+ "rerouted": 0
+}

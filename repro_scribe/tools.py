@@ -139,7 +139,11 @@ def search_snapshot(path: str, query: str, limit: int = 5, kind: str = "issue") 
     docs = [set(_words(i["title"] + " " + " ".join(i.get("labels", [])))) for i in items]
     n = len(docs)
     scored = []
+    # Held-out issues (dedup benchmark): searched as if they had never been filed.
+    held = {int(x) for x in os.environ.get("REPRO_SCRIBE_SNAPSHOT_EXCLUDE", "").split(",") if x.strip().isdigit()}
     for item, doc in zip(items, docs):
+        if item["number"] in held:
+            continue
         score = sum(math.log(n / (1 + sum(w in d for d in docs))) + 1 for w in set(_words(query)) if w in doc)
         if score > 0:
             scored.append((round(score, 2), item))

@@ -1,0 +1,41 @@
+{
+ "decisive": "openminion: config file not found: /data/cortensor-hack5/tmp/repro-wkdwu0du/home/.openminion/agents.json",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1088": "RELATED",
+   "976": "RELATED",
+   "1133": "RELATED"
+  },
+  {
+   "1088": "DUP",
+   "976": "RELATED",
+   "1103": "RELATED",
+   "1023": "RELATED"
+  }
+ ],
+ "consensus": {
+  "976": "RELATED",
+  "1023": "RELATED",
+  "1088": "RELATED",
+  "1103": "RELATED",
+  "1133": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "doctor config file not found",
+  "agents.json missing fresh install",
+  "openminion doctor fresh install error",
+  "doctor config file not found",
+  "openminion doctor config file not found agents.json",
+  "openminion doctor fresh install config file not found",
+  "openminion doctor config file not found agents.json"
+ ],
+ "excluded": "",
+ "seconds": 208.2,
+ "requests": 17,
+ "rerouted": 0
+}

@@ -1,0 +1,1 @@
+{"id": "doctor-json", "mode": "pos", "exit": 0, "hunters": [{"1088": "DUP", "882": "RELATED"}, {"1088": "DUP", "882": "RELATED"}], "consensus": {"882": "RELATED", "1088": "DUP"}, "seconds": 151.2}

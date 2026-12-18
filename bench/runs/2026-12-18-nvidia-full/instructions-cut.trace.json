@@ -1,0 +1,538 @@
+{
+ "seconds": 628.5,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut never reached model"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "Agent instructions truncated silently"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "rules truncated no warning caller"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions truncation warning"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811\nRELATED #1184"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules model warning"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions_cut.py rules truncated silently"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions truncated silently rules model"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811\nRELATED #1184\nNONE"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {
+   "811": "DUP",
+   "1184": "RELATED"
+  },
+  {
+   "811": "DUP",
+   "1184": "RELATED"
+  }
+ ],
+ "consensus": {
+  "811": "DUP",
+  "1184": "RELATED"
+ },
+ "handoff_used": false,
+ "signature": null,
+ "stream_events": 32,
+ "writer_retries": [],
+ "model_skipped": [],
+ "step_failures": [],
+ "session_id": "repro-scribe-writer-20261218T134422-1",
+ "report": {
+  "title": "prompts: Agent(instructions=...) silently truncated; rules 17-40 never reach the model",
+  "summary": "With openminion 0.1.27, a 2159-char Agent(instructions=...) containing 40 numbered rules is silently cut during prompt assembly: only rules 1-16 appear in any model request, rules 17-40 are dropped, and the caller receives no warning or error. Per the reporter, all of Agent(instructions=...) should reach the model, or the caller should be told. Hunter-confirmed duplicate of #811; #1184 is related.",
+  "reproduction_command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "All of Agent(instructions=...) should reach the model, or the caller should be told.",
+  "actual": "The repro failed (exit code 1) with: \"instructions: 2159 chars, 40 rules; last rule present in any model request: 16\" followed by \"FAIL: rules 17-40 never reached the model and the caller got no warning\".",
+  "environment": "openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "possible_duplicates": [
+   {
+    "number": 811,
+    "url": "https://github.com/openminion/openminion/issues/811",
+    "why": "Same symptom: Agent(instructions=...) longer than ~860 characters is truncated silently and later rules never reach the model (hunter-confirmed DUP)."
+   },
+   {
+    "number": 1184,
+    "url": "https://github.com/openminion/openminion/issues/1184",
+    "why": "Only related: a selected skill is also cut to ~120 tokens before reaching the model, but via the skill path rather than Agent(instructions=...) (hunter-confirmed RELATED)."
+   }
+  ],
+  "severity": "major",
+  "suggested_fix": "unknown"
+ },
+ "ledger": "bench/runs/2026-12-18-nvidia-full/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py"
+   },
+   "result": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/instructions_cut.py",
+    "exit_code": 1,
+    "seconds": 8.35,
+    "stdout_tail": "instructions: 2159 chars, 40 rules; last rule present in any model request: 16\nFAIL: rules 17-40 never reached the model and the caller got no warning\n",
+    "stderr_tail": ""
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut never reached model"
+   },
+   "result": {
+    "query": "instructions cut never reached model",
+    "total": 53,
+    "items": [
+     {
+      "number": 1184,
+      "title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1184",
+      "labels": [
+       "area:skills",
+       "bug"
+      ],
+      "score": 19.5
+     },
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 13.23
+     },
+     {
+      "number": 249,
+      "title": "[0.1.2] String return value of a @tool function reaches the model as empty output",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/249",
+      "labels": [
+       "area:sdk",
+       "area:tools",
+       "bug"
+      ],
+      "score": 9.31
+     },
+     {
+      "number": 675,
+      "title": "agent execution flattens tool results: error codes, retry hints and truncation never reach the model",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/675",
+      "labels": [],
+      "score": 7.7
+     },
+     {
+      "number": 667,
+      "title": "config drift: 18 declared knobs are never read, including the memory lock and clarify model settings",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/667",
+      "labels": [],
+      "score": 7.7
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "Agent instructions truncated silently"
+   },
+   "result": {
+    "query": "Agent instructions truncated silently",
+    "total": 94,
+    "items": [
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 16.92
+     },
+     {
+      "number": 1170,
+      "title": "brain(closure): Agent(instructions=...) requesting raw JSON triggers brain.closure_gate.invalid_structured_output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1170",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 8.59
+     },
+     {
+      "number": 790,
+      "title": "tools: the prompt truncates every tool output string at a fixed 1200 chars, and agent_loop_tool_result_max_chars does not govern it",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/790",
+      "labels": [
+       "area:brain",
+       "bug"
+      ],
+      "score": 7.8
+     },
+     {
+      "number": 675,
+      "title": "agent execution flattens tool results: error codes, retry hints and truncation never reach the model",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/675",
+      "labels": [],
+      "score": 7.8
+     },
+     {
+      "number": 1218,
+      "title": "[0.1.27] Agent(output_type=BaseModel) silently accepts the first record of a top-level JSON array",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1218",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 6.65
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "rules truncated no warning caller"
+   },
+   "result": {
+    "query": "rules truncated no warning caller",
+    "total": 15,
+    "items": [
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 11.19
+     },
+     {
+      "number": 898,
+      "title": "Default provider timeout_seconds=60 is too small for local CPU models; no setup/doctor warning",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/898",
+      "labels": [
+       "area:config",
+       "area:providers",
+       "enhancement"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 572,
+      "title": "brain: identity bridge logs a WARNING on every turn when no identity profile exists",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/572",
+      "labels": [
+       "area:brain",
+       "area:identity",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 888,
+      "title": "providers: opt-in HTTP retry for Cortensor Portal when the caller accepts resubmission (runtime.provider_retry_max_attempts is ignored for Portal)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/888",
+      "labels": [
+       "area:providers",
+       "enhancement"
+      ],
+      "score": 5.75
+     },
+     {
+      "number": 575,
+      "title": "cli: `run` resolves file tools against the sandbox root instead of the caller's working directory",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/575",
+      "labels": [
+       "area:runtime",
+       "area:tools",
+       "bug"
+      ],
+      "score": 5.75
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions truncation warning"
+   },
+   "result": {
+    "query": "instructions truncation warning",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811\nRELATED #1184"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #811\nRELATED #1184"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions cut rules model warning"
+   },
+   "result": {
+    "query": "instructions cut rules model warning",
+    "total": 28,
+    "items": [
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 15.94
+     },
+     {
+      "number": 1184,
+      "title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1184",
+      "labels": [
+       "area:skills",
+       "bug"
+      ],
+      "score": 10.41
+     },
+     {
+      "number": 898,
+      "title": "Default provider timeout_seconds=60 is too small for local CPU models; no setup/doctor warning",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/898",
+      "labels": [
+       "area:config",
+       "area:providers",
+       "enhancement"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 572,
+      "title": "brain: identity bridge logs a WARNING on every turn when no identity profile exists",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/572",
+      "labels": [
+       "area:brain",
+       "area:identity",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1272,
+      "title": "[0.1.27] config: context.identity_budget.total_tokens can lower the instruction limit but not raise it",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1272",
+      "labels": [
+       "area:brain"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "instructions_cut.py rules truncated silently"
+   },
+   "result": {
+    "query": "instructions_cut.py rules truncated silently",
+    "total": 49,
+    "items": [
+     {
+      "number": 811,
+      "title": "Agent(instructions=...) longer than ~860 characters is truncated silently; later rules never reach the model",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/811",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 20.3
+     },
+     {
+      "number": 1184,
+      "title": "[0.1.26] A selected skill reaches the model cut to ~120 tokens; its Checks section never arrives",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1184",
+      "labels": [
+       "area:skills",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 526,
+      "title": "[0.1.15] examples/sdk/delegation.py --mode handoff always ends at a policy confirmation, and Handoff has no way to declare the handoff's risk",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/526",
+      "labels": [
+       "area:approvals",
+       "area:sdk",
+       "bug",
+       "documentation"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 464,
+      "title": "[0.1.14] `examples/sdk/tool_agent.py` stops at a policy confirmation since 0.1.11: `lookup_order` declares no risk, so it is classified `write` / unknown reversibility",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/464",
+      "labels": [
+       "area:sdk",
+       "area:tools",
+       "bug",
+       "documentation"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1272,
+      "title": "[0.1.27] config: context.identity_budget.total_tokens can lower the instruction limit but not raise it",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1272",
+      "labels": [
+       "area:brain"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "instructions truncated silently rules model"
+   },
+   "result": {
+    "query": "instructions truncated silently rules model",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "DUP #811\nRELATED #1184\nNONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "DUP #811\nRELATED #1184\nNONE"
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "decisive": "FAIL: every plain `tasks list` prints 67 INFO bootstrap log lines (tool registration) before the answer",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "882": "RELATED"
+  },
+  {}
+ ],
+ "consensus": {
+  "882": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "tasks list INFO logs",
+  "bootstrap log lines tool registration",
+  "INFO log noise before output",
+  "suppress INFO bootstrap logs CLI",
+  "tasks list command log pollution"
+ ],
+ "excluded": "",
+ "seconds": 133.7,
+ "requests": 10,
+ "rerouted": 0
+}

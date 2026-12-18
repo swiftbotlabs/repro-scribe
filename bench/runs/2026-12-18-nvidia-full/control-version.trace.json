@@ -1,0 +1,964 @@
+{
+ "seconds": 1742.3,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion version --json"
+   }
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "chatcmpl-tool-945814f6a3b215a9"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "version --json fails"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version json error"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "version json flag fix"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "version subcommand crash json output"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "cli version package metadata lookup failure"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #1088"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version json fails"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"version --json\" openminion"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version command fails"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "version json openminion"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version json fails"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"version --json\" openminion"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version command json output"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "version json cli fix"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {
+   "1088": "RELATED"
+  },
+  {}
+ ],
+ "consensus": {
+  "1088": "RELATED"
+ },
+ "handoff_used": true,
+ "signature": null,
+ "stream_events": 37,
+ "writer_retries": [],
+ "model_skipped": [
+  "transfer_to_needs_info"
+ ],
+ "step_failures": [
+  "dup_hunter_2 try 1/3: TurnTimeoutError: Turn execution timed out after 900.00 seconds."
+ ],
+ "session_id": "repro-scribe-writer-20261218T154537-1",
+ "report": {
+  "title": "cli: version --json reported failing but returns valid JSON (not reproduced)",
+  "summary": "The reporter states `openminion version --json` fails, but reproduction against the captured environment showed no failure: the command exited 0 and printed the expected JSON object {\"package\": \"openminion\", \"version\": \"0.1.27\"} with empty stderr. The symptom is likely specific to the reporter's environment or invocation; no defect was observed here. Hunter marked #1088 as RELATED only.",
+  "reproduction_command": "openminion version --json",
+  "reproduced": false,
+  "exit_code": 0,
+  "expected": "A JSON object on stdout containing the package name and version, with exit code 0.",
+  "actual": "No failure occurred; the command succeeded with valid JSON. Decisive output line: \"version\": \"0.1.27\" (full stdout tail: {\\n  \"package\": \"openminion\",\\n  \"version\": \"0.1.27\"\\n}, exit_code 0, empty stderr).",
+  "environment": "openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "possible_duplicates": [
+   {
+    "number": 1088,
+    "url": "https://github.com/openminion/openminion/issues/1088",
+    "why": "Related only (hunter-confirmed RELATED): #1088 is `openminion doctor --json` emitting non-JSON output, while `version --json` here emits valid JSON."
+   }
+  ],
+  "severity": "minor",
+  "suggested_fix": "unknown"
+ },
+ "ledger": "bench/runs/2026-12-18-nvidia-full/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion version --json"
+   },
+   "result": {
+    "command": "openminion version --json",
+    "exit_code": 0,
+    "seconds": 0.22,
+    "stdout_tail": "{\n  \"package\": \"openminion\",\n  \"version\": \"0.1.27\"\n}\n",
+    "stderr_tail": ""
+   }
+  },
+  {
+   "tool": "approval",
+   "args": {
+    "tool": "transfer_to_needs_info",
+    "id": "chatcmpl-tool-945814f6a3b215a9"
+   },
+   "result": {
+    "approved": true,
+    "mode": "evidence-gated"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "version --json fails"
+   },
+   "result": {
+    "query": "version --json fails",
+    "total": 57,
+    "items": [
+     {
+      "number": 446,
+      "title": "PostgreSQL: `storage migrate` modules share one `alembic_version`, and runtime storage then fails on `sessions`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/446",
+      "labels": [
+       "area:runtime",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 9.09
+     },
+     {
+      "number": 1168,
+      "title": "Agent(output_type=BaseModel) fails when prose contains an earlier JSON object or a respond tool envelope",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1168",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.48
+     },
+     {
+      "number": 1050,
+      "title": "Closure judge fails when final_answer is a JSON string: OpenRouter adapter decodes it into a dict",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1050",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 7.48
+     },
+     {
+      "number": 887,
+      "title": "sdk: a @tool that returns a dataclass or Pydantic model fails the turn with \"not JSON serializable\", and run stats report 0 tool calls",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/887",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.48
+     },
+     {
+      "number": 803,
+      "title": "AgentOutputValidationError reports \"Invalid JSON\" when the recovered JSON object fails the schema",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/803",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.48
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version json error"
+   },
+   "result": {
+    "query": "openminion version json error",
+    "total": 75,
+    "items": [
+     {
+      "number": 1002,
+      "title": "llm: non-streaming requests fail against OpenAI-compatible gateways that always respond with SSE (PROVIDER_ERROR: response was not valid JSON)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1002",
+      "labels": [
+       "area:providers",
+       "enhancement"
+      ],
+      "score": 8.07
+     },
+     {
+      "number": 1066,
+      "title": "[0.1.25] config: OpenMinionConfig.from_dict() legacy 'provider' error recommends removed 'agent.provider' and defers empty 'agents' validation",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1066",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 7.76
+     },
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1022,
+      "title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1022",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 7.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "version json flag fix"
+   },
+   "result": {
+    "query": "version json flag fix",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "version subcommand crash json output"
+   },
+   "result": {
+    "query": "version subcommand crash json output",
+    "total": 51,
+    "items": [
+     {
+      "number": 1055,
+      "title": "[Bug] UTF-8 BOM in JSON config files causes JSONDecodeError crash on Windows",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1055",
+      "labels": [
+       "area:config",
+       "bug",
+       "platform:windows"
+      ],
+      "score": 9.45
+     },
+     {
+      "number": 1218,
+      "title": "[0.1.27] Agent(output_type=BaseModel) silently accepts the first record of a top-level JSON array",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1218",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.88
+     },
+     {
+      "number": 1171,
+      "title": "output_type agent: a call to an unoffered tool name ends in the canned task-condition reply, reported as `AgentOutputValidationError: json_invalid`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1171",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 7.88
+     },
+     {
+      "number": 1170,
+      "title": "brain(closure): Agent(instructions=...) requesting raw JSON triggers brain.closure_gate.invalid_structured_output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1170",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 7.88
+     },
+     {
+      "number": 1168,
+      "title": "Agent(output_type=BaseModel) fails when prose contains an earlier JSON object or a respond tool envelope",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1168",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.88
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "cli version package metadata lookup failure"
+   },
+   "result": {
+    "query": "cli version package metadata lookup failure",
+    "total": 75,
+    "items": [
+     {
+      "number": 1007,
+      "title": "cli: doctor failures should end with a Next remediation command",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1007",
+      "labels": [
+       "area:cli",
+       "enhancement"
+      ],
+      "score": 7.84
+     },
+     {
+      "number": 979,
+      "title": "tools: show the schema command on argument validation failures",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/979",
+      "labels": [
+       "area:cli",
+       "enhancement"
+      ],
+      "score": 7.84
+     },
+     {
+      "number": 629,
+      "title": "cli: cancellation and unexpected failures recover badly (Ctrl-C hangs, corrupted store tracebacks, stale PID after daemon death)",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/629",
+      "labels": [
+       "bug"
+      ],
+      "score": 7.84
+     },
+     {
+      "number": 1217,
+      "title": "Published-package evidence for 36 status:awaiting-release issues (wheels 0.1.12 to 0.1.27)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1217",
+      "labels": [
+       "question"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1077,
+      "title": "Restore automatic runtime packaging dispatch after PyPI release",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1077",
+      "labels": [
+       "github_actions"
+      ],
+      "score": 6.04
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #1088"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "RELATED #1088"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version json fails"
+   },
+   "result": {
+    "query": "openminion version json fails",
+    "total": 79,
+    "items": [
+     {
+      "number": 446,
+      "title": "PostgreSQL: `storage migrate` modules share one `alembic_version`, and runtime storage then fails on `sessions`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/446",
+      "labels": [
+       "area:runtime",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 9.09
+     },
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1022,
+      "title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1022",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1168,
+      "title": "Agent(output_type=BaseModel) fails when prose contains an earlier JSON object or a respond tool envelope",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1168",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.48
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"version --json\" openminion"
+   },
+   "result": {
+    "query": "\"version --json\" openminion",
+    "total": 58,
+    "items": [
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1022,
+      "title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1022",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1138,
+      "title": "memory(portability): bundle import with conflict_mode=\"supersede\" leaves both versions active, and a full export (scopes=[]) drops all candidates",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1138",
+      "labels": [
+       "area:memory",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1132,
+      "title": "memory import_bundle() returns a success-shaped result but stores nothing, and accepts any bundle version",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1132",
+      "labels": [
+       "area:memory",
+       "documentation"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version command fails"
+   },
+   "result": {
+    "query": "openminion version command fails",
+    "total": 73,
+    "items": [
+     {
+      "number": 446,
+      "title": "PostgreSQL: `storage migrate` modules share one `alembic_version`, and runtime storage then fails on `sessions`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/446",
+      "labels": [
+       "area:runtime",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 9.09
+     },
+     {
+      "number": 1109,
+      "title": "docs: system-operations.md shows openminion debug module <name>, but the command requires --name",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1109",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.19
+     },
+     {
+      "number": 1111,
+      "title": "docs: the opsctl command-plan example in system-operations.md fails with \"No such option: -a\"",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1111",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.13
+     },
+     {
+      "number": 1245,
+      "title": "`openminion skill ingest` fails with `UNKNOWN` when the user id has no passwd entry (`docker run --user`)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1245",
+      "labels": [
+       "area:cli",
+       "area:identity",
+       "area:skills",
+       "bug"
+      ],
+      "score": 7.17
+     },
+     {
+      "number": 1107,
+      "title": "docs: make lint fails in a plain clone because the openminion-eval checkout it needs is not documented",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1107",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 7.17
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "version json openminion"
+   },
+   "result": {
+    "query": "version json openminion",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "NONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version json fails"
+   },
+   "result": {
+    "query": "openminion version json fails",
+    "total": 79,
+    "items": [
+     {
+      "number": 446,
+      "title": "PostgreSQL: `storage migrate` modules share one `alembic_version`, and runtime storage then fails on `sessions`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/446",
+      "labels": [
+       "area:runtime",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 9.09
+     },
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1022,
+      "title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1022",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1168,
+      "title": "Agent(output_type=BaseModel) fails when prose contains an earlier JSON object or a respond tool envelope",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1168",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.48
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"version --json\" openminion"
+   },
+   "result": {
+    "query": "\"version --json\" openminion",
+    "total": 58,
+    "items": [
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1022,
+      "title": "result.text is prefixed with \"openminion: \", which breaks JSON parsing of answers",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1022",
+      "labels": [
+       "area:brain",
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 976,
+      "title": "`setup --provider ... --no-chat` writes `./.openminion/agents.json`; getting-started.md says `~/.openminion/agents.json`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/976",
+      "labels": [
+       "area:cli",
+       "bug",
+       "documentation"
+      ],
+      "score": 7.53
+     },
+     {
+      "number": 1138,
+      "title": "memory(portability): bundle import with conflict_mode=\"supersede\" leaves both versions active, and a full export (scopes=[]) drops all candidates",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1138",
+      "labels": [
+       "area:memory",
+       "area:storage",
+       "bug"
+      ],
+      "score": 5.53
+     },
+     {
+      "number": 1132,
+      "title": "memory import_bundle() returns a success-shaped result but stores nothing, and accepts any bundle version",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1132",
+      "labels": [
+       "area:memory",
+       "documentation"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion version command json output"
+   },
+   "result": {
+    "query": "openminion version command json output",
+    "total": 85,
+    "items": [
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 11.5
+     },
+     {
+      "number": 1109,
+      "title": "docs: system-operations.md shows openminion debug module <name>, but the command requires --name",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1109",
+      "labels": [
+       "status:awaiting-release"
+      ],
+      "score": 8.19
+     },
+     {
+      "number": 1218,
+      "title": "[0.1.27] Agent(output_type=BaseModel) silently accepts the first record of a top-level JSON array",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1218",
+      "labels": [
+       "area:sdk",
+       "bug"
+      ],
+      "score": 7.88
+     },
+     {
+      "number": 1171,
+      "title": "output_type agent: a call to an unoffered tool name ends in the canned task-condition reply, reported as `AgentOutputValidationError: json_invalid`",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1171",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 7.88
+     },
+     {
+      "number": 1170,
+      "title": "brain(closure): Agent(instructions=...) requesting raw JSON triggers brain.closure_gate.invalid_structured_output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1170",
+      "labels": [
+       "area:brain",
+       "area:sdk"
+      ],
+      "score": 7.88
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "version json cli fix"
+   },
+   "result": {
+    "query": "version json cli fix",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "NONE"
+   }
+  }
+ ]
+}

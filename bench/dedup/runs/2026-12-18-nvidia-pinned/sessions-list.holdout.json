@@ -1,0 +1,39 @@
+{
+ "decisive": "openminion sessions: startup error \u2014 config file not found: /data/cortensor-hack5/tmp/repro-gbf5x27l/home/.openminion/agents.json",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {},
+  {
+   "976": "RELATED",
+   "1103": "RELATED"
+  }
+ ],
+ "consensus": {
+  "976": "RELATED",
+  "1103": "RELATED"
+ },
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai response returned an unsupported tool). Please retry or switch mo"
+ ],
+ "searches": [
+  "sessions list config file not found",
+  "agents.json startup error fresh install",
+  "openminion sessions list error",
+  "agents.json missing empty list",
+  "openminion sessions list config file not found agents.json",
+  "fresh install empty list sessions agents.json",
+  "sessions list agents.json missing file not found",
+  "sessions list agents.json config file not found fresh install",
+  "openminion sessions config file not found agents.json",
+  "openminion sessions list config file not found fresh install",
+  "openminion sessions list agents.json not found fresh install",
+  "openminion sessions config agents.json fresh install"
+ ],
+ "excluded": "573",
+ "seconds": 873.3,
+ "requests": 25,
+ "rerouted": 0
+}

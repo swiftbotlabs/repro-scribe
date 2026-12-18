@@ -1,0 +1,868 @@
+{
+ "seconds": 3725.6,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/list_info_logs.py"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list INFO log lines"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "bootstrap log lines tool registration"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "CLI output log noise INFO stderr"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "suppress INFO bootstrap logs CLI"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #882\nRELATED #1088"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list INFO bootstrap log lines"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tool registration INFO bootstrap logs"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "excessive INFO logging tasks list"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "tasks list INFO bootstrap logging"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #882\nNONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list INFO bootstrap log lines"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "bootstrap log tool registration INFO"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list excessive logging"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "tasks list bootstrap log INFO"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #882\nNONE"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {
+   "882": "RELATED",
+   "1088": "RELATED"
+  },
+  {
+   "882": "RELATED"
+  }
+ ],
+ "consensus": {
+  "882": "RELATED",
+  "1088": "RELATED"
+ },
+ "handoff_used": false,
+ "signature": null,
+ "stream_events": 32,
+ "writer_retries": [
+  "I could not safely update the task conditions. Please restate the current task and its required conditions."
+ ],
+ "model_skipped": [],
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: TIMEOUT: The configured model provider timed out before it could return a decision (openai timeout: TimeoutError: The read operation timed out). Please retry.",
+  "dup_hunter_2 try 2/3: TurnTimeoutError: Turn execution timed out after 900.00 seconds."
+ ],
+ "session_id": "repro-scribe-writer-20261218T144045-2",
+ "report": {
+  "title": "cli: plain `tasks list` prints 67 INFO bootstrap log lines before the list",
+  "summary": "Running a plain `tasks list` command floods stderr with 67 INFO-level bootstrap log lines from tool registration (e.g., \"File: registered via REGISTRAR\") before the actual list output. The list itself is produced on stdout (5 lines, exit 0), but the unconditional INFO logging in openminion.modules.tool.bootstrap is not suppressed for plain list commands, so the command output is buried in bootstrap noise. Related to #882 (doctor --json emitting INFO bootstrap logs to stderr), which is the same root cause surfacing in another CLI path.",
+  "reproduction_command": "python /data/cortensor-hack5/repro-scribe/bench/cases/list_info_logs.py",
+  "reproduced": true,
+  "exit_code": 1,
+  "expected": "A plain `tasks list` prints only the task list, with no INFO bootstrap log lines before the answer.",
+  "actual": "The run failed the expected-output check. Decisive output: \"tasks list: exit 0; stdout 5 lines; stderr 67 INFO log lines\" followed by \"FAIL: every plain `tasks list` prints 67 INFO bootstrap log lines (tool registration) before the answer\", with lines such as \"2026-12-18 20:11:40,649 INFO openminion.modules.tool.bootstrap: File: registered via REGISTRAR (openminion.tools.file)\".",
+  "environment": "openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "possible_duplicates": [
+   {
+    "number": 882,
+    "url": "https://github.com/openminion/openminion/issues/882",
+    "why": "Related, not the same command: doctor --json emits the same INFO bootstrap logs to stderr instead of clean output."
+   },
+   {
+    "number": 1088,
+    "url": "https://github.com/openminion/openminion/issues/1088",
+    "why": "Related: doctor --json emits non-JSON output for the same class of bootstrap-log contamination, but via a different CLI path."
+   }
+  ],
+  "severity": "minor",
+  "suggested_fix": "In openminion.modules.tool.bootstrap, the per-tool registration messages (e.g., \"File: registered via REGISTRAR\") are logged at INFO unconditionally at startup; demote them to DEBUG or gate them behind a verbose/debug flag so plain CLI list commands only print the list. Same fix area as #882 (suppress INFO bootstrap logs on the CLI path)."
+ },
+ "ledger": "bench/runs/2026-12-18-nvidia-full/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/list_info_logs.py"
+   },
+   "result": {
+    "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/list_info_logs.py",
+    "exit_code": 1,
+    "seconds": 7.74,
+    "stdout_tail": "tasks list: exit 0; stdout 5 lines; stderr 67 INFO log lines\n  2026-12-18 20:11:40,649 INFO openminion.modules.tool.bootstrap: File: registered via REGISTRAR (openminion.tools.file)\n  2026-12-18 20:11:40,658 INFO openminion.modules.tool.bootstrap: Code: registered via REGISTRAR (openminion.tools.code)\nFAIL: every plain `tasks list` prints 67 INFO bootstrap log lines (tool registration) before the answer\n",
+    "stderr_tail": ""
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list INFO log lines"
+   },
+   "result": {
+    "query": "tasks list INFO log lines",
+    "total": 21,
+    "items": [
+     {
+      "number": 1006,
+      "title": "llm(providers): _sanitize_visible_assistant_text strips leading indentation from content lines",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1006",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 882,
+      "title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/882",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 1180,
+      "title": "PolicyCtl.check(config_overrides=...) ignores overrides for subject_id_default (infinite approval loop), decision_log_enabled, and sandbox_path_prefixes",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1180",
+      "labels": [
+       "area:approvals",
+       "area:config",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1035,
+      "title": "An SDK `@tool` whose name normalizes to a built-in tool id (for example `git_log`) is rewritten to the built-in and rejected",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1035",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 726,
+      "title": "Freshness verifier replaces answers to local, time-independent tasks with a live-data refusal (also breaks `output_type`)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/726",
+      "labels": [],
+      "score": 6.04
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "bootstrap log lines tool registration"
+   },
+   "result": {
+    "query": "bootstrap log lines tool registration",
+    "total": 99,
+    "items": [
+     {
+      "number": 1035,
+      "title": "An SDK `@tool` whose name normalizes to a built-in tool id (for example `git_log`) is rewritten to the built-in and rejected",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1035",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 8.69
+     },
+     {
+      "number": 769,
+      "title": "[0.1.22] Runtime bootstrap fails on Windows (WinError 206) because browser-playwright artifact dirs are created under the CWD even when no browser tool is used",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/769",
+      "labels": [
+       "area:tools",
+       "bug",
+       "platform:windows"
+      ],
+      "score": 8.18
+     },
+     {
+      "number": 1181,
+      "title": "PolicyCtl.register_risk('tool_name', spec) silently stores an unreachable dead entry for bare tool names",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1181",
+      "labels": [
+       "area:approvals",
+       "bug"
+      ],
+      "score": 7.59
+     },
+     {
+      "number": 371,
+      "title": "Child agent tool registration waits on the parent's tool-registry lock during a shared-runtime handoff",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/371",
+      "labels": [
+       "area:runtime",
+       "area:sdk",
+       "area:tools",
+       "bug"
+      ],
+      "score": 7.59
+     },
+     {
+      "number": 1006,
+      "title": "llm(providers): _sanitize_visible_assistant_text strips leading indentation from content lines",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1006",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.45
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "CLI output log noise INFO stderr"
+   },
+   "result": {
+    "query": "CLI output log noise INFO stderr",
+    "total": 74,
+    "items": [
+     {
+      "number": 882,
+      "title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/882",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 16.08
+     },
+     {
+      "number": 1088,
+      "title": "bug(cli): openminion doctor --json emits non-JSON output when config is missing or --check-turn runs",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1088",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 7.15
+     },
+     {
+      "number": 881,
+      "title": "cli: BrokenPipeError caught by _TERMINAL_CLI_ERRORS as internal error when piping output",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/881",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 7.15
+     },
+     {
+      "number": 1180,
+      "title": "PolicyCtl.check(config_overrides=...) ignores overrides for subject_id_default (infinite approval loop), decision_log_enabled, and sandbox_path_prefixes",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1180",
+      "labels": [
+       "area:approvals",
+       "area:config",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1035,
+      "title": "An SDK `@tool` whose name normalizes to a built-in tool id (for example `git_log`) is rewritten to the built-in and rejected",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1035",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.04
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "suppress INFO bootstrap logs CLI"
+   },
+   "result": {
+    "query": "suppress INFO bootstrap logs CLI",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #882\nRELATED #1088"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "RELATED #882\nRELATED #1088"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list INFO bootstrap log lines"
+   },
+   "result": {
+    "query": "tasks list INFO bootstrap log lines",
+    "total": 24,
+    "items": [
+     {
+      "number": 882,
+      "title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/882",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 11.98
+     },
+     {
+      "number": 1006,
+      "title": "llm(providers): _sanitize_visible_assistant_text strips leading indentation from content lines",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1006",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 1180,
+      "title": "PolicyCtl.check(config_overrides=...) ignores overrides for subject_id_default (infinite approval loop), decision_log_enabled, and sandbox_path_prefixes",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1180",
+      "labels": [
+       "area:approvals",
+       "area:config",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1035,
+      "title": "An SDK `@tool` whose name normalizes to a built-in tool id (for example `git_log`) is rewritten to the built-in and rejected",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1035",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 726,
+      "title": "Freshness verifier replaces answers to local, time-independent tasks with a live-data refusal (also breaks `output_type`)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/726",
+      "labels": [],
+      "score": 6.04
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tool registration INFO bootstrap logs"
+   },
+   "result": {
+    "query": "tool registration INFO bootstrap logs",
+    "total": 100,
+    "items": [
+     {
+      "number": 882,
+      "title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/882",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 17.51
+     },
+     {
+      "number": 769,
+      "title": "[0.1.22] Runtime bootstrap fails on Windows (WinError 206) because browser-playwright artifact dirs are created under the CWD even when no browser tool is used",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/769",
+      "labels": [
+       "area:tools",
+       "bug",
+       "platform:windows"
+      ],
+      "score": 8.18
+     },
+     {
+      "number": 1181,
+      "title": "PolicyCtl.register_risk('tool_name', spec) silently stores an unreachable dead entry for bare tool names",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1181",
+      "labels": [
+       "area:approvals",
+       "bug"
+      ],
+      "score": 7.59
+     },
+     {
+      "number": 371,
+      "title": "Child agent tool registration waits on the parent's tool-registry lock during a shared-runtime handoff",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/371",
+      "labels": [
+       "area:runtime",
+       "area:sdk",
+       "area:tools",
+       "bug"
+      ],
+      "score": 7.59
+     },
+     {
+      "number": 1028,
+      "title": "health(cortensor): probe_provider_session ignores Cortensor env overrides and contradicts runtime bootstrap",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1028",
+      "labels": [
+       "area:config",
+       "area:providers",
+       "bug"
+      ],
+      "score": 5.53
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "excessive INFO logging tasks list"
+   },
+   "result": {
+    "query": "excessive INFO logging tasks list",
+    "total": 18,
+    "items": [
+     {
+      "number": 882,
+      "title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/882",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 726,
+      "title": "Freshness verifier replaces answers to local, time-independent tasks with a live-data refusal (also breaks `output_type`)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/726",
+      "labels": [],
+      "score": 6.04
+     },
+     {
+      "number": 486,
+      "title": "POST requests lose their query string: query-param POST routes (e.g. /v1/tasks?agent_id=...) fail",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/486",
+      "labels": [
+       "area:runtime",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1275,
+      "title": "Skill ingest succeeds with admission.pending, but list shows nothing and show returns NOT_FOUND until admission",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1275",
+      "labels": [
+       "area:skills",
+       "documentation"
+      ],
+      "score": 4.37
+     },
+     {
+      "number": 1268,
+      "title": "[0.1.27] github.fetch_checks reports overall success on a truncated run list with an unseen failure",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1268",
+      "labels": [
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.37
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "tasks list INFO bootstrap logging"
+   },
+   "result": {
+    "query": "tasks list INFO bootstrap logging",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #882\nNONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "RELATED #882\nNONE"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list INFO bootstrap log lines"
+   },
+   "result": {
+    "query": "tasks list INFO bootstrap log lines",
+    "total": 24,
+    "items": [
+     {
+      "number": 882,
+      "title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/882",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 11.98
+     },
+     {
+      "number": 1006,
+      "title": "llm(providers): _sanitize_visible_assistant_text strips leading indentation from content lines",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1006",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.45
+     },
+     {
+      "number": 1180,
+      "title": "PolicyCtl.check(config_overrides=...) ignores overrides for subject_id_default (infinite approval loop), decision_log_enabled, and sandbox_path_prefixes",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1180",
+      "labels": [
+       "area:approvals",
+       "area:config",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1035,
+      "title": "An SDK `@tool` whose name normalizes to a built-in tool id (for example `git_log`) is rewritten to the built-in and rejected",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1035",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 726,
+      "title": "Freshness verifier replaces answers to local, time-independent tasks with a live-data refusal (also breaks `output_type`)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/726",
+      "labels": [],
+      "score": 6.04
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "bootstrap log tool registration INFO"
+   },
+   "result": {
+    "query": "bootstrap log tool registration INFO",
+    "total": 98,
+    "items": [
+     {
+      "number": 882,
+      "title": "cli: doctor --json emits INFO bootstrap and alembic logs to stderr",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/882",
+      "labels": [
+       "area:cli",
+       "bug"
+      ],
+      "score": 11.98
+     },
+     {
+      "number": 1035,
+      "title": "An SDK `@tool` whose name normalizes to a built-in tool id (for example `git_log`) is rewritten to the built-in and rejected",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1035",
+      "labels": [
+       "area:providers",
+       "bug"
+      ],
+      "score": 8.69
+     },
+     {
+      "number": 769,
+      "title": "[0.1.22] Runtime bootstrap fails on Windows (WinError 206) because browser-playwright artifact dirs are created under the CWD even when no browser tool is used",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/769",
+      "labels": [
+       "area:tools",
+       "bug",
+       "platform:windows"
+      ],
+      "score": 8.18
+     },
+     {
+      "number": 1181,
+      "title": "PolicyCtl.register_risk('tool_name', spec) silently stores an unreachable dead entry for bare tool names",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1181",
+      "labels": [
+       "area:approvals",
+       "bug"
+      ],
+      "score": 7.59
+     },
+     {
+      "number": 371,
+      "title": "Child agent tool registration waits on the parent's tool-registry lock during a shared-runtime handoff",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/371",
+      "labels": [
+       "area:runtime",
+       "area:sdk",
+       "area:tools",
+       "bug"
+      ],
+      "score": 7.59
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "tasks list excessive logging"
+   },
+   "result": {
+    "query": "tasks list excessive logging",
+    "total": 17,
+    "items": [
+     {
+      "number": 726,
+      "title": "Freshness verifier replaces answers to local, time-independent tasks with a live-data refusal (also breaks `output_type`)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/726",
+      "labels": [],
+      "score": 6.04
+     },
+     {
+      "number": 486,
+      "title": "POST requests lose their query string: query-param POST routes (e.g. /v1/tasks?agent_id=...) fail",
+      "state": "closed",
+      "url": "https://github.com/openminion/openminion/issues/486",
+      "labels": [
+       "area:runtime",
+       "bug"
+      ],
+      "score": 6.04
+     },
+     {
+      "number": 1275,
+      "title": "Skill ingest succeeds with admission.pending, but list shows nothing and show returns NOT_FOUND until admission",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1275",
+      "labels": [
+       "area:skills",
+       "documentation"
+      ],
+      "score": 4.37
+     },
+     {
+      "number": 1268,
+      "title": "[0.1.27] github.fetch_checks reports overall success on a truncated run list with an unseen failure",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1268",
+      "labels": [
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.37
+     },
+     {
+      "number": 1262,
+      "title": "[0.1.27] github_pr_review: unavailable list tool reports every previously seen PR as closed",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1262",
+      "labels": [
+       "area:runtime",
+       "bug"
+      ],
+      "score": 4.37
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "tasks list bootstrap log INFO"
+   },
+   "result": {
+    "query": "tasks list bootstrap log INFO",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #882\nNONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "RELATED #882\nNONE"
+   }
+  }
+ ]
+}

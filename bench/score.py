@@ -39,8 +39,10 @@ def main() -> int:
                     hunt_claims += 1
                     hunt_ok += n in dup
         if case.get("control"):
-            how = "model handed to needs-info" if r.get("handoff") else (
-                "needs-info questions written" if "transfer_to_needs_info" in (r.get("model_skipped") or []) else "no questions")
+            skipped = "transfer_to_needs_info" in (r.get("model_skipped") or [])
+            how = ("model handed to needs-info; no peer reply came back, so plain Python ran the peer" if skipped and r.get("handoff") else
+                   "needs-info questions written; the model skipped the handoff, so plain Python ran the peer" if skipped else
+                   "model handed to needs-info" if r.get("handoff") else "no questions")
             verdict = (f"control: correctly says not reproduced ({how})" if r.get("reproduced") is False
                        else f"control: WRONG, says reproduced={r.get('reproduced')}")
         elif dup:

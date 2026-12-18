@@ -50,6 +50,7 @@ A task_update with operation start must include objective."""
 
 
 CANNED = "could not safely update the task conditions"
+WRITER_BUDGET = 11500   # characters per writer request (the SDK refuses more than 12,000: F15)
 SNAPSHOT = Path(__file__).with_name("fixtures") / "openminion-issues-2026-12-18.json"
 
 
@@ -198,7 +199,8 @@ def model_backend(backend: str, models: list[str], ledger: str | None, home: str
         raise SystemExit("--backend portal needs CORTENSOR_API_KEY (a free Portal key: portal.cortensor.network)")
     kw = {}
     if backend == "openai":
-        kw = dict(api_key_env=upstream["key_env"], min_interval_s=float(upstream.get("min_interval") or 0), attempts=5)
+        kw = dict(api_key_env=upstream["key_env"], min_interval_s=float(upstream.get("min_interval") or 0), attempts=6,
+                  timeout_s=float(upstream.get("timeout") or 150), pin_models=bool(upstream.get("pin")))
     with Gateway(upstream=upstream["url"] if backend == "openai" else backend, models=models, ledger=ledger, **kw) as gw:
         h = Path(home or f".repro-scribe/home-{backend}").resolve()
         write_home(h, gw.base_url, models)
@@ -224,6 +226,62 @@ def _failed(a, code: int, verdicts: list, skipped: list, failures: list, retries
     return code
 
 
+def decisive_line(raw: str) -> str:
+    """The output line a maintainer would search for: the last error-looking line, else the tail."""
+    return next((l for l in reversed(raw.splitlines()) if re.search(r"error|exception|failed|fail:|not found|invalid", l, re.I)),
+                raw[-300:])
+
+
+def run_hunters(investigator, a, decisive: str, hunt_models: list, failures: list[str], run_tag: str) -> list[dict[int, str]]:
+    """Independent duplicate hunters, one per model: subagents of the investigator with read-only search tools only.
+    A hunter whose provider fails is retried in a fresh session (up to 3 tries); one that never answers votes for nothing,
+    so consensus stays safe. Every failed try is logged in `failures`."""
+    from openminion import ProviderError, TurnTimeoutError, subagent
+    verdicts = []
+    for i, hm in enumerate(hunt_models):
+        text, mark = "", len(CALLS)
+        for hunt_try in (1, 2, 3):
+            mark = len(CALLS)
+            hunter = subagent(investigator, name=f"dup_hunter_{i + 1}", instructions=HUNTER, model=hm,
+                              tools=[find_existing_issues, find_related_prs, record_verdict], timeout_seconds=int(a.timeout))
+            try:
+                vr = hunter.run(f"Failure to look up: {decisive.strip()[:300]} -- Command: {a.command} -- Reporter's note: {a.note or '(none)'}",
+                                session_id=f"{a.session}-hunter-{i + 1}-{run_tag}-{hunt_try}", timeout_seconds=a.timeout)
+                text = vr.text
+                break
+            except (ProviderError, TurnTimeoutError) as exc:
+                failures.append(f"dup_hunter_{i + 1} try {hunt_try}/3: {type(exc).__name__}: {str(exc)[:160]}")
+                text = ""
+        verdicts.append(hunter_numbers(text, CALLS[mark:]))
+    return verdicts
+
+
+def hunt_only(a, models: list[str], use_models: bool, ledger: str | None, upstream: dict) -> int:
+    """--hunt-only EVIDENCE.json: run only the duplicate hunters on a recorded `reproduce` result (the dedup benchmark).
+    Same hunters, prompts, tools and consensus as a full run; no investigator turn, writer or publisher."""
+    from openminion import Agent
+    ev = json.load(open(a.hunt_only, encoding="utf-8"))
+    last = ev["result"]
+    raw = ((last.get("stderr_tail") or "") + "\n" + (last.get("stdout_tail") or "")).strip()[-2500:]
+    decisive, failures, t0 = decisive_line(raw), [], time.monotonic()
+    run_tag = time.strftime("%Y%m%dT%H%M%S", time.gmtime())
+    with model_backend(a.backend, models, ledger, a.home, upstream) as gw:
+        with Agent(agent_id=a.agent, instructions=INSTRUCTIONS, tools=[capture_environment, reproduce],
+                   model=models[0] if use_models else None, session_id=f"{a.session}-hunt-{run_tag}", name="investigator") as inv:
+            hunt_models = (models * 3)[:a.consensus] if use_models else [None] * a.consensus
+            verdicts = run_hunters(inv, a, decisive, hunt_models, failures, run_tag)
+        served = gw.summary() if gw is not None else {}
+    out = {"decisive": decisive, "hunter_models": hunt_models, "hunters": [{str(k): v for k, v in h.items()} for h in verdicts],
+           "consensus": {str(k): v for k, v in consensus(verdicts).items()}, "step_failures": failures,
+           "searches": [c["args"].get("query") for c in CALLS if c["tool"] in ("find_existing_issues", "find_related_prs")],
+           "excluded": os.environ.get("REPRO_SCRIBE_SNAPSHOT_EXCLUDE", ""), "seconds": round(time.monotonic() - t0, 1),
+           "requests": served.get("requests"), "rerouted": served.get("rerouted")}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("hunters", "consensus", "seconds")}))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["probe"]:
@@ -244,6 +302,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--upstream-url", default=None, help="--backend openai: base URL, e.g. https://generativelanguage.googleapis.com/v1beta/openai")
     ap.add_argument("--upstream-key-env", default="OPENAI_API_KEY", help="--backend openai: env var holding the API key")
     ap.add_argument("--min-interval", type=float, default=0.0, help="gateway pacing: seconds between upstream requests (free tiers)")
+    ap.add_argument("--pin-models", action="store_true", help="gateway never reroutes to the other model (keeps 2-model consensus "
+                    "independent; a rate-limited model is retried after its Retry-After instead)")
+    ap.add_argument("--upstream-timeout", type=float, default=150.0, help="gateway: seconds per upstream attempt before it retries/reroutes")
     ap.add_argument("--models", default="oss-20b,gemma4", help="Portal aliases the gateway may route between (first = default)")
     ap.add_argument("--consensus", type=int, choices=(1, 2, 3), default=1, help="independent duplicate hunters, one per model")
     ap.add_argument("--ledger", default=None, help="JSONL of every model request (gateway backends; default runs/<time>.ledger.jsonl)")
@@ -252,6 +313,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="search a frozen issue snapshot instead of the live GitHub API ('bundled' = the 18 Dec 2026 OpenMinion snapshot)")
     ap.add_argument("--timeout", type=float, default=420, help="seconds per agent turn")
     ap.add_argument("--quiet", action="store_true", help="no streamed progress lines")
+    ap.add_argument("--hunt-only", metavar="EVIDENCE_JSON", help="run only the duplicate hunters on a recorded reproduce result "
+                    "(bench/dedup); writes their verdicts to --out")
     a = ap.parse_args(argv)
     CALLS.clear(); PENDING.clear()
     if a.issues_snapshot:
@@ -276,7 +339,10 @@ def main(argv: list[str] | None = None) -> int:
     needs_info, handed, sig, same, raw, writer_retries = "", [], None, None, "", []
     model_skipped: list[str] = []
     failures: list[str] = []
-    upstream = {"url": a.upstream_url, "key_env": a.upstream_key_env, "min_interval": a.min_interval}
+    upstream = {"url": a.upstream_url, "key_env": a.upstream_key_env, "min_interval": a.min_interval, "timeout": a.upstream_timeout,
+                "pin": a.pin_models}
+    if a.hunt_only:
+        return hunt_only(a, models, use_models, ledger, upstream)
     with model_backend(a.backend, models, ledger, a.home, upstream) as gw:
         try:
             peer = Agent(agent_id=a.agent, instructions=NEEDS_INFO, model=model, name="needs_info", session_id=a.session + "-needs-info")
@@ -309,26 +375,10 @@ def main(argv: list[str] | None = None) -> int:
                 raw = ((last.get("stderr_tail") or "") + "\n" + (last.get("stdout_tail") or "")).strip()[-2500:]
                 sig = memory.signature(raw)
                 same = memory.find(bundle, sig=sig) if sig else None
-                decisive = next((l for l in reversed(raw.splitlines()) if re.search(r"error|exception|failed|not found|invalid", l, re.I)),
-                                raw[-300:])
+                decisive = decisive_line(raw)
                 # 2) duplicate hunters: subagents of the investigator with only read-only search tools and no parent transcript.
                 hunt_models = (models * 3)[:a.consensus] if use_models else [None] * a.consensus
-                for i, hm in enumerate(hunt_models):
-                    # A hunter whose provider fails is retried in a fresh session (up to 3 tries); one that never answers
-                    # votes for nothing, so consensus stays safe. Every failed try is logged in the trace.
-                    for hunt_try in (1, 2, 3):
-                        mark = len(CALLS)
-                        hunter = subagent(investigator, name=f"dup_hunter_{i + 1}", instructions=HUNTER, model=hm,
-                                          tools=[find_existing_issues, find_related_prs, record_verdict], timeout_seconds=int(a.timeout))
-                        try:
-                            vr = hunter.run(f"Failure to look up: {decisive.strip()[:300]} -- Command: {a.command} -- Reporter's note: {a.note or '(none)'}",
-                                            session_id=f"{a.session}-hunter-{i + 1}-{run_tag}-{hunt_try}", timeout_seconds=a.timeout)
-                            text = vr.text
-                            break
-                        except (ProviderError, TurnTimeoutError) as exc:
-                            failures.append(f"dup_hunter_{i + 1} try {hunt_try}/3: {type(exc).__name__}: {str(exc)[:160]}")
-                            text = ""
-                    verdicts.append(hunter_numbers(text, CALLS[mark:]))
+                verdicts = run_hunters(investigator, a, decisive, hunt_models, failures, run_tag)
                 verdict = consensus(verdicts)
                 handed = [c for c in CALLS if c["tool"] == "approval" and c["args"]["tool"] == "transfer_to_needs_info" and c["result"]["approved"]]
                 if last.get("exit_code") == 0:
@@ -340,7 +390,12 @@ def main(argv: list[str] | None = None) -> int:
                         except (ProviderError, TurnTimeoutError) as exc:
                             failures.append(f"needs_info: {type(exc).__name__}: {str(exc)[:160]}")
                     needs_info = speech(peer_replies[-1] if peer_replies else notes.text)
-            evidence = json.dumps([{"tool": c["tool"], "args": c["args"], "result": c["result"]} for c in CALLS], default=str)[:12000]
+            def _brief(c: dict) -> dict:   # search results: number, title, url only (the writer cites, it does not re-rank)
+                r = c["result"]
+                if c["tool"] in ("find_existing_issues", "find_related_prs") and isinstance(r, dict):
+                    r = {"items": [{k: i.get(k) for k in ("number", "title", "url", "state")} for i in r.get("items", [])[:8]]}
+                return {"tool": c["tool"], "args": c["args"], "result": r}
+            evidence = json.dumps([_brief(c) for c in CALLS], default=str)
             schema = json.dumps(BugReport.model_json_schema(), separators=(",", ":"))
             env = next((c["result"] for c in reversed(CALLS) if c["tool"] == "capture_environment"), {})
             env_line = ", ".join([f"{k} {v}" for k, v in (env.get("packages") or {}).items()] +
@@ -353,10 +408,11 @@ def main(argv: list[str] | None = None) -> int:
                 with Agent(agent_id=a.agent, instructions=WRITER, output_type=BugReport, model=model,
                            session_id=f"{a.session}-writer-{run_tag}-{attempt}", name="writer") as writer:
                     try:
-                        result = writer.run(f"Schema: {schema} -- Command: {a.command} -- Reporter's note: {a.note or '(none)'} -- "
-                                            f"Investigator notes: {notes.text[:1500]} -- Duplicates confirmed by the hunter: {confirmed} -- "
-                                            f"Environment line: {env_line} -- "
-                                            f"Tool results: {evidence}", timeout_seconds=a.timeout)
+                        head = (f"Schema: {schema} -- Command: {a.command} -- Reporter's note: {a.note or '(none)'} -- "
+                                f"Investigator notes: {notes.text[:1500]} -- Duplicates confirmed by the hunter: {confirmed} -- "
+                                f"Environment line: {env_line} -- Tool results: ")
+                        # OpenMinion 0.1.27 refuses a new task request over 12,000 characters (finding F15): stay under it.
+                        result = writer.run(head + evidence[:max(2000, WRITER_BUDGET - len(head))], timeout_seconds=a.timeout)
                         break
                     except AgentOutputValidationError as exc:
                         if attempt == 3 or CANNED not in (exc.raw_text or ""):

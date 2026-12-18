@@ -1,0 +1,21 @@
+{
+ "id": "doctor-noconfig",
+ "run": "openminion doctor",
+ "result": {
+  "command": "openminion doctor",
+  "exit_code": 2,
+  "seconds": 3.08,
+  "stdout_tail": "",
+  "stderr_tail": "openminion: config file not found: /data/cortensor-hack5/tmp/repro-wkdwu0du/home/.openminion/agents.json\n"
+ },
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "packages": {
+   "openminion": "0.1.27",
+   "pydantic": "2.14.4",
+   "httpx": "0.29.0"
+  }
+ }
+}

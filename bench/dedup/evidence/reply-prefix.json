@@ -1,0 +1,12 @@
+{
+ "id": "reply-prefix",
+ "run": "python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py",
+ "result": {
+  "command": "python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py",
+  "exit_code": 1,
+  "seconds": 8.5,
+  "stdout_tail": "result.text = 'openminion: ok'\nFAIL: result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break\n",
+  "stderr_tail": ""
+ },
+ "from": "runs/2026-12-18-gemini/reply-prefix.trace.json"
+}

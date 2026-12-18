@@ -1,0 +1,12 @@
+{
+ "id": "verify-unit",
+ "run": "openminion verify",
+ "result": {
+  "command": "openminion verify",
+  "exit_code": 1,
+  "seconds": 8.55,
+  "stdout_tail": "verify unit: tests directory not found: /data/cortensor-hack5/.venv127/lib/python3.11/tests\nverify smoke: doctor => fail\nverify smoke: protocol => ok\nverify smoke: agent-check => fail\nverify skills: fail (skills=0 warnings=0 errors=1)\nverify: FAIL suite=all\n- unit: fail\n- smoke: fail\n- skills: fail\n",
+  "stderr_tail": ""
+ },
+ "from": "runs/2026-12-18-gemini/verify-unit.trace.json"
+}

@@ -1,0 +1,19 @@
+{"id": "doctor-json", "mode": "pos", "exit": 0, "hunters": [{}, {}], "consensus": {}, "seconds": 1936.9}
+Traceback (most recent call last):
+  File "/data/cortensor-hack5/repro-scribe/bench/dedup/run_dedup.py", line 54, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/cortensor-hack5/repro-scribe/bench/dedup/run_dedup.py", line 42, in main
+    p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=3600)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/data/cortensor-hack5/.venv127/bin/python', '-m', 'repro_scribe.cli', '--hunt-only', '/data/cortensor-hack5/repro-scribe/bench/dedup/evidence/doctor-json.json', '--command', 'openminion doctor --json', '--note', 'With --json I expect JSON on stdout even when the config is missing.', '--issues-snapshot', 'bundled', '--consensus', '2', '--again', '--quiet', '--memory', 'bench/dedup/runs/2026-12-18-portal/memory.json', '--out', 'bench/dedup/runs/2026-12-18-portal/doctor-json.holdout.json', '--ledger', 'bench/dedup/runs/2026-12-18-portal/ledger.jsonl', '--backend', 'portal', '--models', 'gemma4,oss-20b', '--timeout', '1200', '--home', '/data/cortensor-hack5/tmp/pthome3']' timed out after 3600 seconds

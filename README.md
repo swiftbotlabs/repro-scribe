@@ -3,13 +3,36 @@
 **An OpenMinion agent that turns a failing command into a bug report maintainers can act on, and that checks itself.**
 
 [![ci](https://github.com/swiftbotlabs/repro-scribe/actions/workflows/ci.yml/badge.svg)](https://github.com/swiftbotlabs/repro-scribe/actions/workflows/ci.yml)
-· OpenMinion 0.1.23 and 0.1.27 · 29 offline tests · 13-check probe · [9-case benchmark on real failures](bench/RESULTS.md)
+· OpenMinion 0.1.23 and 0.1.27 · 33 offline tests · 13-check probe · [9-case benchmark on real failures](bench/RESULTS.md)
+· [34-run dedup benchmark vs keyword and single-model baselines](bench/dedup/README.md)
 · upstream fix [openminion#812](https://github.com/OpenMinion/openminion/pull/812) merged
 
 **What it shows that triage bots don't:** it does not classify a report someone already wrote. It runs the failing command itself
 on a clean install, searches the tracker with two models that must agree, and refuses to save any claim the tool output doesn't
-back. On 9 real OpenMinion failures (18 Dec 2026) every duplicate call it made was right (3 of 3, no false duplicate), and two of
-the nine are problems nobody had filed (F12, F13). It found 3 of the 6 known duplicates: recall is its weak side, and the numbers say so.
+back. On 9 real OpenMinion failures (18 Dec 2026, final code) every duplicate call it made was right (4 of 4), it called no false
+duplicate on the two problems nobody had filed (F12, F13), and the self-check passed all nine reports. It found 4 of the 6 known
+duplicates as DUP: recall is its weak side, and the numbers say so. A separate dedup benchmark (18 failures, 34 runs, half of
+them with the true duplicate held out of the tracker) compares that decision with a keyword search and with each model alone:
+agreement made 8 duplicate calls, all right, and no false duplicate in the 18 cases where the right answer was "no duplicate";
+a keyword search called a false duplicate in all 18 (1 even with its cut-off picked in hindsight, at 6 of 16 recall), and one of the
+two models alone in 4. The other model alone was as precise with more recall (12 of 16 vs 8 of 16): with a model you trust,
+`--consensus 1` is the better setting, and the numbers say so.
+
+| System (same evidence, same frozen tracker; [method](bench/dedup/README.md)) | Duplicate calls right | Known duplicates found as DUP | True duplicate shown at all (DUP or RELATED) | False duplicates in 18 "no duplicate" cases |
+|---|---|---|---|---|
+| Keyword search, top hit = duplicate | 8 of 34 (24%) | 8 of 16 | 8 of 16 | 18 |
+| Keyword search, best score cut-off picked in hindsight | 6 of 8 (75%) | 6 of 16 | 6 of 16 | 1 |
+| One model alone: qwen4-35b-a3b | 13 of 13 | 12 of 16 | 13 of 16 | 0 |
+| One model alone: nemotron-3-ultra | 8 of 13 (62%) | 8 of 16 | 9 of 16 | 4 |
+| **Repro Scribe, both must agree** | **8 of 8** | 8 of 16 | **13 of 16** | **0** |
+
+**Try it with one command** (Python 3.11+, [uv](https://docs.astral.sh/uv/); no key, no network beyond the install):
+
+```bash
+uvx --python 3.11 --from git+https://github.com/swiftbotlabs/repro-scribe repro-scribe probe --backend loopback   # 13/13
+uvx --python 3.11 --from git+https://github.com/swiftbotlabs/repro-scribe repro-scribe --backend loopback \
+  --consensus 2 --approve yes --command "openminion doctor --json"                                             # saves a report
+```
 
 **Demo (2:32, narrated):** [docs/repro-scribe-demo.mp4](docs/repro-scribe-demo.mp4). The pipeline, a live Cortensor Portal run (real
 gateway ledger with Portal request ids), the 13-check probe, and the findings.
@@ -39,6 +62,33 @@ benchmark below measures exactly that on nine real failures; the first three rea
 Nine commands on `openminion==0.1.27`, each reproduced by hand first: six failures already filed by others or by us, two failures
 nobody had filed, and one control command that works. Ground truth is hand-labelled against a frozen snapshot of all 464 OpenMinion
 issues (18 Dec), and every run searches that snapshot, so the result can be re-checked. Method: [bench/README.md](bench/README.md).
+
+**Run 3, the final code** (18 Dec, all nine cases; two free models on NVIDIA's OpenAI-compatible endpoint, one per duplicate
+hunter: `qwen/qwen4-35b-a3b` and `nvidia/nemotron-3-ultra-550b-a55b`, pinned with `--pin-models` so a rate-limited hunter is never
+moved onto the other model; `--consensus 2`). Recomputed from `bench/runs/2026-12-18-nvidia-full/results.jsonl` by `bench/score.py`:
+
+| Measure | Run 1 (Gemini, code before the fixes) | Run 3 (final code) |
+|---|---|---|
+| Failing commands reproduced on a clean install, right exit code | 8 of 8; control correctly "not reproduced" | **8 of 8**; control correctly "not reproduced" |
+| Duplicate calls right after 2-model consensus | 3 of 3 | **4 of 4** (#1088, #1023, #1022, #811) |
+| Duplicate calls right for one hunter alone | 8 of 9 | 10 of 10 |
+| Known duplicates found as DUP | 3 of 6 | **4 of 6**; #853 as RELATED (one hunter said DUP, the other found nothing); #573 missed |
+| False duplicates on the two unfiled bugs | 0 (weak: hunter turns failed) | **0**, with both hunters' verdicts in (only RELATED: #591, #603, #1255 / #882, #1088) |
+| Reports rejected by the self-check | 3 of 9 | **0 of 9** |
+| Hunter turns lost to provider errors | 6 of 18 (no retry yet) | 0 of 18 (5 failed tries retried in a fresh session) |
+
+**The three cases run 1 rejected, before and after.** `status tools` daemon: rejected (writer named #1255 as a duplicate nobody
+confirmed, environment line without the SDK version) → saved, no duplicate, #1255 listed as RELATED. `tasks list` INFO logs:
+rejected (writer named #882 as a duplicate) → saved, #882 RELATED. `version --json` control: rejected (writer named #1088 on a
+command that works) → saved as "not reproduced" with questions for the reporter, #1088 RELATED only. What fixed them: hunters
+retried in a fresh session, the captured environment line handed to the writer verbatim, needs-info questions written even when the
+model's handoff produces nothing. The self-check itself did not change. Run 1 and run 3 used different models (the Gemini free
+quota was gone), so this before/after mixes the code change with a model change.
+
+**What run 3 cost.** 216 min for nine cases, 309 model requests; the free endpoint answered 161 attempts with 429 (rate limit, the
+key was shared with the dedup run) and 85 timed out; the gateway retried them on the same model, and the 11 requests that still
+failed were caught by the step retries. In 5 cases the model skipped an
+evidence tool (`capture_environment`) and plain Python ran it, as the trace records.
 
 **Run 1** (18 Dec, Gemini free tier, one model per duplicate hunter: `gemini-flash-lite-latest` and `gemini-3.1-flash-lite`,
 `--consensus 2`; 43 min for all nine, 246 model requests). Recomputed from `bench/runs/2026-12-18-gemini/results.jsonl` by
@@ -71,9 +121,8 @@ provider error ("unsupported tool", F14); 3 times the model skipped an evidence 
 bug and left the openminion version out of the environment line; it named #882 (related, not a duplicate) for the logging bug; and
 it named #1088 on the control. None of the three was saved as a draft. What changed after run 1: a failed hunter is retried in a
 fresh session (up to 3 tries), the needs-info questions are written even when the model forgets the handoff, and the writer gets
-the captured environment line verbatim. A rerun of those three cases on the final code could not be completed on 18 Dec: the
-free-tier quota of the remaining Gemini models ran out during the first case (`bench/runs/2026-12-18-rerun-rejected/NOTE.md`; its trace
-shows the retries and the evidence backfill working, and no report saved without evidence).
+the captured environment line verbatim. A first rerun of those three cases on Gemini ran out of free-tier quota during the first
+case (`bench/runs/2026-12-18-rerun-rejected/NOTE.md`); run 3 above is the complete rerun.
 
 **Run 2** of all nine on that final code stopped after one case (`doctor --json`: DUP #1088 again, report saved) when the free tier's
 daily quota for both models ran out at 10:18 UTC (`bench/runs/2026-12-18-gemini-run2-stopped/NOTE.md`, ledger kept).
@@ -86,7 +135,7 @@ Development runs on the same cases (`bench/runs/dev-2026-12-18-*`) hardened the 
 ```bash
 python3.11 -m venv .venv && . .venv/bin/activate
 pip install -e ".[test]"                     # openminion 0.1.27 (0.1.23 also tested), pydantic, pytest
-pytest -q                                    # 29 offline tests: the full SDK pipeline on the loopback model, gateway, probe, bench
+pytest -q                                    # 33 offline tests: the full SDK pipeline on the loopback model, gateway, probe, bench
 repro-scribe probe --backend loopback        # 13 building blocks, ~10 s, 13/13 PASS
 repro-scribe --backend loopback --consensus 2 --approve yes --command "openminion doctor --json"
 ```
@@ -117,8 +166,12 @@ rejects (WHAT_WE_LEARNED.md F11). Plan for minutes per agent turn on Portal toda
 (`bench/runs/2026-12-18-portal/`): 10 Portal requests in 41 min, 4 answered, the rest were read timeouts at 150 s or 502s for
 model-output validation (F10: "function not advertised", "tool arguments do not match the schema"; request ids in the ledger), and the
 hunter's turn hit the 900 s turn timeout (exit 4, `FAILED.trace.json` keeps everything collected). A two-check live probe
-(`bench/runs/2026-12-18-portal-probe/`) timed out the same way. A full run under 5 minutes on Portal is not possible at today's
-latency; the 20 Nov complete run is the Portal evidence, and the gateway is why it finished.
+(`bench/runs/2026-12-18-portal-probe/`) timed out the same way. Later that day we ran the dedup benchmark's hunters on Portal
+for three cases (`bench/dedup/runs/2026-12-18-portal/NOTE.md`): in 88 minutes Portal answered **2 of 51 attempts**; the rest were
+read timeouts (24), F10 502s for model output Portal itself rejected (18: "tool arguments do not match the advertised schema",
+"function not advertised"), F11 502s with no required tool call (2) and "router capacity full" 503s (5). Every attempt's request id is
+listed there. A full run under 5 minutes on Portal is not possible at today's latency; the 20 Nov complete run is the Portal
+evidence, and the gateway is why it finished.
 
 ### The gateway on its own
 
@@ -189,7 +242,7 @@ Each report has a `.trace.json` next to it: tool calls in order, their full resu
 4 turn timeout, 5 already drafted (memory, no model call), 6 not saved (the human said no, or the publisher failed).
 
 See [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md) for what each SDK piece did and [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md)
-/ [FEEDBACK.md](FEEDBACK.md) for fourteen findings with repros (F1-F14).
+/ [FEEDBACK.md](FEEDBACK.md) for fifteen findings with repros (F1-F15).
 
 ## Safety
 

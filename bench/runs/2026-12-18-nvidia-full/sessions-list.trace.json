@@ -1,0 +1,609 @@
+{
+ "seconds": 666.7,
+ "backend": "openai",
+ "tool_calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion sessions list --"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {}
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "sessions list unrecognized arguments"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions list error"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "unrecognized arguments sessions"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "sessions list arguments parsing"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #1103"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions list unrecognized arguments"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "unrecognized arguments -- openminion"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"unrecognized arguments\" sessions list"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "openminion sessions list unrecognized arguments"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   }
+  }
+ ],
+ "checks": [
+  "ok"
+ ],
+ "hunter_verdicts": [
+  {
+   "1103": "RELATED"
+  },
+  {}
+ ],
+ "consensus": {
+  "1103": "RELATED"
+ },
+ "handoff_used": false,
+ "signature": "03d042c273987769",
+ "stream_events": 35,
+ "writer_retries": [],
+ "model_skipped": [],
+ "step_failures": [],
+ "session_id": "repro-scribe-writer-20261218T125250-1",
+ "report": {
+  "title": "sessions list: trailing `--` triggers argparse error (exit 2) instead of an empty-list result on a fresh install",
+  "summary": "Running `openminion sessions list --` on a fresh install (openminion 0.1.27) fails before any session-listing logic runs: the subcommand's argument parser does not accept a bare `--` terminator, so argparse exits with code 2 and no stdout. The reporter expected an empty list (or a clear next step) with the same exit code as other commands. No stdout was produced; the error went to stderr. On a fresh install with no sessions there is no empty-list output or next-step hint at all.",
+  "reproduction_command": "openminion sessions list --",
+  "reproduced": true,
+  "exit_code": 2,
+  "expected": "On a fresh install, the command prints an empty session list (or a clear next-step hint) and exits with 0, like the other commands.",
+  "actual": "The CLI aborts with an argparse error before listing any sessions: \"openminion: error: unrecognized arguments: --\" (exit code 2, empty stdout, usage text on stderr).",
+  "environment": "openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "possible_duplicates": [
+   {
+    "number": 1103,
+    "url": "https://github.com/openminion/openminion/issues/1103",
+    "why": "Only related (hunter verdict: RELATED): also a fresh-install CLI failure, but on `agent list` with a DB OperationalError rather than argparse rejecting a trailing `--`."
+   }
+  ],
+  "severity": "minor",
+  "suggested_fix": "In the `sessions list` subcommand's argparse setup, tolerate/strip a trailing `--` (e.g., parse_known_args or an ignored-positional guard) so the shell-style terminator does not hard-fail parsing, and when the session store is empty print an empty list and exit 0."
+ },
+ "ledger": "bench/runs/2026-12-18-nvidia-full/ledger.jsonl",
+ "calls": [
+  {
+   "tool": "reproduce",
+   "args": {
+    "command": "openminion sessions list --"
+   },
+   "result": {
+    "command": "openminion sessions list --",
+    "exit_code": 2,
+    "seconds": 2.78,
+    "stdout_tail": "",
+    "stderr_tail": "usage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbosity {quiet,normal,verbose}]\n                  [--progress {full,minimal,off}] [--no-progress]\n                  [--no-activity-indicator] [--plain-spinner]\n                  {sessions,session} ...\nopenminion: error: unrecognized arguments: --\n"
+   }
+  },
+  {
+   "tool": "capture_environment",
+   "args": {},
+   "result": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "packages": {
+     "openminion": "0.1.27",
+     "pydantic": "2.14.4",
+     "httpx": "0.29.0"
+    }
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "sessions list unrecognized arguments"
+   },
+   "result": {
+    "query": "sessions list unrecognized arguments",
+    "total": 81,
+    "items": [
+     {
+      "number": 1198,
+      "title": "sessions list reports message count as turns",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1198",
+      "labels": [
+       "area:cli",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 7.45
+     },
+     {
+      "number": 1219,
+      "title": "[0.1.26] A text reply holding only the `respond` arguments reaches the user as raw JSON",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1219",
+      "labels": [
+       "area:providers",
+       "question"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1116,
+      "title": "bug(tool): Optional/Union container & aliased @tool arguments fail stringified-JSON coercion",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1116",
+      "labels": [
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1087,
+      "title": "bug(llm): _decode_bridge_json_like recursively parses JSON string arguments into dict, breaking ClosureJudgment.final_answer",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1087",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 979,
+      "title": "tools: show the schema command on argument validation failures",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/979",
+      "labels": [
+       "area:cli",
+       "enhancement"
+      ],
+      "score": 4.74
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions list error"
+   },
+   "result": {
+    "query": "openminion sessions list error",
+    "total": 117,
+    "items": [
+     {
+      "number": 1103,
+      "title": "openminion agent list exits 1 on a fresh config: OperationalError: no such table: daemon_registry",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1103",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 7.98
+     },
+     {
+      "number": 1089,
+      "title": "cli: add an offline openminion models view (list, show, compare)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1089",
+      "labels": [
+       "area:cli",
+       "area:providers",
+       "enhancement"
+      ],
+      "score": 7.98
+     },
+     {
+      "number": 1066,
+      "title": "[0.1.25] config: OpenMinionConfig.from_dict() legacy 'provider' error recommends removed 'agent.provider' and defers empty 'agents' validation",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1066",
+      "labels": [
+       "area:config",
+       "bug"
+      ],
+      "score": 7.76
+     },
+     {
+      "number": 1198,
+      "title": "sessions list reports message count as turns",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1198",
+      "labels": [
+       "area:cli",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 7.45
+     },
+     {
+      "number": 676,
+      "title": "session turn lease rejects concurrent turns correctly, but the busy error is mapped to nothing and retry_after is discarded",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/676",
+      "labels": [],
+      "score": 7.22
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "unrecognized arguments sessions"
+   },
+   "result": {
+    "query": "unrecognized arguments sessions",
+    "total": 67,
+    "items": [
+     {
+      "number": 1219,
+      "title": "[0.1.26] A text reply holding only the `respond` arguments reaches the user as raw JSON",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1219",
+      "labels": [
+       "area:providers",
+       "question"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1116,
+      "title": "bug(tool): Optional/Union container & aliased @tool arguments fail stringified-JSON coercion",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1116",
+      "labels": [
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1087,
+      "title": "bug(llm): _decode_bridge_json_like recursively parses JSON string arguments into dict, breaking ClosureJudgment.final_answer",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1087",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 979,
+      "title": "tools: show the schema command on argument validation failures",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/979",
+      "labels": [
+       "area:cli",
+       "enhancement"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 783,
+      "title": "brain: the per-loop read cache keeps serving stale results after writes it does not recognise (grep results, exec writes, alias argument names)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/783",
+      "labels": [
+       "area:brain",
+       "bug"
+      ],
+      "score": 4.74
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "sessions list arguments parsing"
+   },
+   "result": {
+    "query": "sessions list arguments parsing",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "RELATED #1103"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "RELATED #1103"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "openminion sessions list unrecognized arguments"
+   },
+   "result": {
+    "query": "openminion sessions list unrecognized arguments",
+    "total": 110,
+    "items": [
+     {
+      "number": 1103,
+      "title": "openminion agent list exits 1 on a fresh config: OperationalError: no such table: daemon_registry",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1103",
+      "labels": [
+       "area:cli",
+       "area:storage",
+       "bug"
+      ],
+      "score": 7.98
+     },
+     {
+      "number": 1089,
+      "title": "cli: add an offline openminion models view (list, show, compare)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1089",
+      "labels": [
+       "area:cli",
+       "area:providers",
+       "enhancement"
+      ],
+      "score": 7.98
+     },
+     {
+      "number": 1198,
+      "title": "sessions list reports message count as turns",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1198",
+      "labels": [
+       "area:cli",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 7.45
+     },
+     {
+      "number": 1197,
+      "title": "sessions continue cannot resolve a session created by openminion run",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1197",
+      "labels": [
+       "area:cli",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 6.69
+     },
+     {
+      "number": 556,
+      "title": "openminion run --session returns the settled first turn instead of continuing the session",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/556",
+      "labels": [
+       "area:runtime",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 6.69
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "unrecognized arguments -- openminion"
+   },
+   "result": {
+    "query": "unrecognized arguments -- openminion",
+    "total": 43,
+    "items": [
+     {
+      "number": 1219,
+      "title": "[0.1.26] A text reply holding only the `respond` arguments reaches the user as raw JSON",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1219",
+      "labels": [
+       "area:providers",
+       "question"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1116,
+      "title": "bug(tool): Optional/Union container & aliased @tool arguments fail stringified-JSON coercion",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1116",
+      "labels": [
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1087,
+      "title": "bug(llm): _decode_bridge_json_like recursively parses JSON string arguments into dict, breaking ClosureJudgment.final_answer",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1087",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 979,
+      "title": "tools: show the schema command on argument validation failures",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/979",
+      "labels": [
+       "area:cli",
+       "enhancement"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 783,
+      "title": "brain: the per-loop read cache keeps serving stale results after writes it does not recognise (grep results, exec writes, alias argument names)",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/783",
+      "labels": [
+       "area:brain",
+       "bug"
+      ],
+      "score": 4.74
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_existing_issues",
+   "args": {
+    "query": "\"unrecognized arguments\" sessions list"
+   },
+   "result": {
+    "query": "\"unrecognized arguments\" sessions list",
+    "total": 81,
+    "items": [
+     {
+      "number": 1198,
+      "title": "sessions list reports message count as turns",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1198",
+      "labels": [
+       "area:cli",
+       "area:sessions",
+       "bug"
+      ],
+      "score": 7.45
+     },
+     {
+      "number": 1219,
+      "title": "[0.1.26] A text reply holding only the `respond` arguments reaches the user as raw JSON",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1219",
+      "labels": [
+       "area:providers",
+       "question"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1116,
+      "title": "bug(tool): Optional/Union container & aliased @tool arguments fail stringified-JSON coercion",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1116",
+      "labels": [
+       "area:tools",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 1087,
+      "title": "bug(llm): _decode_bridge_json_like recursively parses JSON string arguments into dict, breaking ClosureJudgment.final_answer",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/1087",
+      "labels": [
+       "area:brain",
+       "area:providers",
+       "bug"
+      ],
+      "score": 4.74
+     },
+     {
+      "number": 979,
+      "title": "tools: show the schema command on argument validation failures",
+      "state": "open",
+      "url": "https://github.com/openminion/openminion/issues/979",
+      "labels": [
+       "area:cli",
+       "enhancement"
+      ],
+      "score": 4.74
+     }
+    ],
+    "snapshot": "2026-12-18"
+   }
+  },
+  {
+   "tool": "find_related_prs",
+   "args": {
+    "query": "openminion sessions list unrecognized arguments"
+   },
+   "result": {
+    "query": "openminion sessions list unrecognized arguments",
+    "total": 0,
+    "items": [],
+    "snapshot": "2026-12-18",
+    "note": "no prs in the snapshot"
+   }
+  },
+  {
+   "tool": "record_verdict",
+   "args": {
+    "lines": "NONE"
+   },
+   "result": {
+    "recorded": true,
+    "lines": "NONE"
+   }
+  }
+ ]
+}

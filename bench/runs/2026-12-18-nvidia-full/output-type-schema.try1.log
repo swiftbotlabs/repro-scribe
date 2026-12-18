@@ -1,0 +1,51 @@
+## agent: output_type schema not injected into model request, so replies fail validation
+
+With Agent(output_type=...) set, OpenMinion never tells the model the output schema: no request to the model mentions the output_type field 'zebra_crossing_count'. The model therefore replies with free-form text, and the reply fails validation against the Answer model with AgentOutputValidationError (Invalid JSON: expected value at line 1 column 1), making structured output unusable.
+
+### Reproduce
+
+```bash
+python /data/cortensor-hack5/repro-scribe/bench/cases/output_type_schema.py
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+The request sent to the model includes the output_type JSON schema (so it mentions the field 'zebra_crossing_count'), and the model returns JSON that validates against Answer.
+
+### Actual
+
+The schema never reaches the model: "FAIL: no request to the model mentions the output_type field 'zebra_crossing_count', so the model is never told the schema", and the free-form reply then fails validation: "run raised AgentOutputValidationError: Reply did not validate against Answer: ... Invalid JSON: expected value at line 1 column 1 [type=json_invalid ...]".
+
+<details><summary>Output (tail)</summary>
+
+```text
+run raised AgentOutputValidationError: Reply did not validate against Answer: 1 validation error for Answer
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openmini
+FAIL: no request to the model mentions the output_type field 'zebra_crossing_count', so the model is never told the schema
+```
+
+</details>
+
+### Environment
+
+openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+
+### Possible duplicates
+
+- #853 https://github.com/openminion/openminion/issues/853: Same symptom: #853 reports that Agent(output_type=Model) does not tell the model the schema, so replies fail validation.
+
+### Severity
+
+major
+
+### Suggested fix
+
+Look at the prompt/request construction path used when output_type is set: the output model's JSON schema should be injected into the model request but is not (likely cause per the investigation); #853 tracks the same root cause.
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-nvidia-full/output-type-schema.md  (1093.1 s, 9 tool calls)
+
+--- stderr ---
+model requests: 23 (1073.2 s), retried 4, rerouted 0, failed 0; ledger bench/runs/2026-12-18-nvidia-full/ledger.jsonl
+human approval for save_draft: asked, yes

@@ -65,6 +65,7 @@ class Router:
     models: list[str]
     cooldown_s: float = 120.0
     health: dict[str, ModelHealth] = field(default_factory=dict)
+    pin: bool = False          # never reroute: each request stays on the model it asked for (independent hunters)
 
     def __post_init__(self) -> None:
         for m in self.models:
@@ -72,6 +73,8 @@ class Router:
 
     def plan(self, requested: str | None, attempts: int) -> list[str]:
         """Order of models to try: the requested one first if its circuit is closed, then the others by health and latency."""
+        if self.pin and requested in self.health:
+            return [requested] * max(1, attempts)
         def score(m: str) -> tuple:
             h = self.health[m]
             return (not h.available, h.failed - h.ok, h.latency_ewma if h.latency_ewma is not None else 1e9)
@@ -378,10 +381,11 @@ class Gateway:
 
     def __init__(self, upstream: str = "portal", models: list[str] | None = None, ledger: str | Path | None = None,
                  api_key_env: str = "CORTENSOR_API_KEY", attempts: int = 3, timeout_s: float = 150.0,
-                 backoff_s: float = 2.0, port: int = 0, fail_plan: dict[str, int] | None = None, min_interval_s: float = 0.0):
+                 backoff_s: float = 2.0, port: int = 0, fail_plan: dict[str, int] | None = None, min_interval_s: float = 0.0,
+                 pin_models: bool = False):
         self.upstream = upstream
         self.upstream_url = PORTAL_URL if upstream == "portal" else upstream
-        self.router = Router(models or ["oss-20b", "gemma4"])
+        self.router = Router(models or ["oss-20b", "gemma4"], pin=pin_models)
         self.ledger_path = Path(ledger) if ledger else None
         self.entries: list[dict] = []
         self.api_key_env, self.attempts, self.timeout_s, self.backoff_s = api_key_env, attempts, timeout_s, backoff_s

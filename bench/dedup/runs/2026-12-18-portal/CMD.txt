@@ -1,0 +1,1 @@
+python -u bench/dedup/run_dedup.py --out bench/dedup/runs/2026-12-18-portal --only doctor-json,verify-unit,instructions-cut --backend portal --models gemma4,oss-20b --timeout 1200 --home /tmp/pthome3 

@@ -1,0 +1,41 @@
+{
+ "decisive": "FAIL: a read-only status command started 1 background process(es) (an OpenMinion daemon) that outlive it",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1054": "RELATED",
+   "591": "RELATED"
+  },
+  {}
+ ],
+ "consensus": {
+  "591": "RELATED",
+  "1054": "RELATED"
+ },
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai response returned an unsupported tool). Please retry or switch mo"
+ ],
+ "searches": [
+  "status command background process",
+  "openminion status tools daemon",
+  "read-only command spawns daemon outlives",
+  "status command daemon outlives",
+  "status command leaves daemon running",
+  "openminion status tools background daemon",
+  "status tools daemon process running",
+  "read-only status command daemon outlive",
+  "openminion status tools daemon background",
+  "\"status tools\" daemon background",
+  "read-only status command background process daemon",
+  "status tools daemon background process",
+  "\"status tools\" daemon",
+  "status tools daemon background process"
+ ],
+ "excluded": "",
+ "seconds": 999.0,
+ "requests": 29,
+ "rerouted": 0
+}

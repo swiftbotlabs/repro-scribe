@@ -1,0 +1,33 @@
+{
+ "decisive": "verify skills: fail (skills=0 warnings=0 errors=1)",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1023": "DUP"
+  },
+  {
+   "1023": "RELATED"
+  }
+ ],
+ "consensus": {
+  "1023": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "openminion verify skills",
+  "Failure to look up",
+  "verify errors=1 pip install",
+  "openminion verify skills",
+  "verify skills fail lookup error",
+  "\"verify skills\" fail openminion",
+  "\"Failure to look up\" verify skills",
+  "verify skills fail pip install"
+ ],
+ "excluded": "",
+ "seconds": 428.7,
+ "requests": 17,
+ "rerouted": 0
+}

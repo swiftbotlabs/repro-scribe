@@ -1,0 +1,1 @@
+Stopped 12:40Z: nemotron-3-ultra answered 429 within seconds and the gateway rerouted 4 of 5 of its requests to qwen, so the hunters were not independent. Restarted with --pin-models (no rerouting; a rate-limited model waits for its Retry-After).

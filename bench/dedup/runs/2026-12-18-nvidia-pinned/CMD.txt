@@ -1,0 +1,1 @@
+python -u bench/dedup/run_dedup.py --out bench/dedup/runs/2026-12-18-nvidia-pinned --backend openai --upstream-url https://integrate.api.nvidia.com/v1 --upstream-key-env NVIDIA_API_KEY --models qwen/qwen4-35b-a3b,nvidia/nemotron-3-ultra-550b-a55b --pin-models --min-interval 3 --upstream-timeout 60 --timeout 900 --home /tmp/nvhome4 

@@ -1,0 +1,51 @@
+## Agent.run reply text is prefixed with the agent label 'openminion: '
+
+Agent.run(...).text returns the model's reply with the agent label prepended ('openminion: ok' instead of 'ok'), so callers that parse the reply (JSON parsing, exact match) break.
+
+### Reproduce
+
+```bash
+python /data/cortensor-hack5/repro-scribe/bench/cases/reply_prefix.py
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+result.text equals the model's reply without any label (e.g., 'ok').
+
+### Actual
+
+The run returns the reply with the agent label attached; the repro prints "result.text = 'openminion: ok'" and then "FAIL: result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break" (exit code 1).
+
+<details><summary>Output (tail)</summary>
+
+```text
+result.text = 'openminion: ok'
+FAIL: result.text starts with the agent label 'openminion: ', so callers that parse the reply (JSON, exact match) break
+```
+
+</details>
+
+### Environment
+
+openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+
+### Possible duplicates
+
+- #1022 https://github.com/openminion/openminion/issues/1022: Same symptom: result.text is prefixed with "openminion: ", which breaks JSON parsing of answers (hunter verdict: DUP).
+- #567 https://github.com/openminion/openminion/issues/567: Related: the same 'openminion: ' prefix breaks Agent.run(output_type=...) on the console channel, though that issue reports the structured-output failure path (hunter verdict: RELATED).
+
+### Severity
+
+major
+
+### Suggested fix
+
+unknown
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-nvidia-full/reply-prefix.md  (1064.4 s, 12 tool calls)
+
+--- stderr ---
+model requests: 27 (1049.9 s), retried 8, rerouted 0, failed 1; ledger bench/runs/2026-12-18-nvidia-full/ledger.jsonl
+human approval for save_draft: asked, yes

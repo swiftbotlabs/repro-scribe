@@ -1,0 +1,57 @@
+## cli: openminion verify unit fails on pip/wheel install (tests directory not found)
+
+Running `openminion verify` on a normal pip-installed environment (openminion 0.1.27) fails the whole verify suite (unit, smoke, skills) and exits 1. The unit step fails because the tests directory is not present in a pip/wheel install, and the reporter's expectation is that verify should pass or skip its unit step on a normal pip install. The duplicate hunter confirmed this is the same issue as #1023 ('cli: openminion verify unit fails unconditionally in pip/wheel installs (tests directory not found)').
+
+### Reproduce
+
+```bash
+openminion verify
+```
+
+Reproduced here: **yes** (exit code 1)
+
+### Expected
+
+`openminion verify` should pass, or skip its unit step, on a normal pip install (per the reporter's note).
+
+### Actual
+
+`openminion verify` exited 1 with 'verify: FAIL suite=all'; the decisive line is "verify unit: tests directory not found: /data/cortensor-hack5/.venv127/lib/python3.11/tests", and the output also shows 'verify skills: fail (skills=0 warnings=0 errors=1)' plus failing doctor and agent-check smoke steps.
+
+<details><summary>Output (tail)</summary>
+
+```text
+verify unit: tests directory not found: /data/cortensor-hack5/.venv127/lib/python3.11/tests
+verify smoke: doctor => fail
+verify smoke: protocol => ok
+verify smoke: agent-check => fail
+verify skills: fail (skills=0 warnings=0 errors=1)
+verify: FAIL suite=all
+- unit: fail
+- smoke: fail
+- skills: fail
+```
+
+</details>
+
+### Environment
+
+openminion 0.1.27, pydantic 2.14.4, httpx 0.29.0, Python 3.11.18, Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+
+### Possible duplicates
+
+- #1023 https://github.com/openminion/openminion/issues/1023: Same symptom: verify unit fails unconditionally in pip/wheel installs with 'tests directory not found'; confirmed as a duplicate by the hunter (DUP #1023).
+
+### Severity
+
+major
+
+### Suggested fix
+
+In the `openminion verify` command's unit step, detect a pip/wheel install where the tests directory is absent and skip (rather than fail) the unit check; see #1023 for the same symptom.
+
+ok (saved): /data/cortensor-hack5/repro-scribe/bench/runs/2026-12-18-nvidia-full/verify-unit.md  (1229.0 s, 15 tool calls)
+
+--- stderr ---
+model requests: 33 (1213.4 s), retried 5, rerouted 0, failed 1; ledger bench/runs/2026-12-18-nvidia-full/ledger.jsonl
+human approval for save_draft: asked, yes

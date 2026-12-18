@@ -1,6 +1,6 @@
 # Building Blocks Tested
 
-What Repro Scribe uses from the OpenMinion 0.1 Python SDK, how we exercised it, and what we saw. Built on 0.1.23 (a55a98a); re-tested on 0.1.27 (18 Dec 2026): 29 offline tests and the 13-check probe pass on both (the CI workflow runs both), and the 9-case benchmark ran on 0.1.27.
+What Repro Scribe uses from the OpenMinion 0.1 Python SDK, how we exercised it, and what we saw. Built on 0.1.23 (a55a98a); re-tested on 0.1.27 (18 Dec 2026): 33 offline tests and the 13-check probe pass on both (the CI workflow runs both), and the 9-case and dedup benchmarks ran on 0.1.27.
 
 | Building block | How Repro Scribe uses it | Result |
 |---|---|---|

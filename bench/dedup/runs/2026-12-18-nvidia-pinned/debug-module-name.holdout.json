@@ -1,0 +1,29 @@
+{
+ "decisive": "openminion debug module: error: the following arguments are required: --name",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {},
+  {}
+ ],
+ "consensus": {},
+ "step_failures": [],
+ "searches": [
+  "openminion debug module --name",
+  "debug module required arguments",
+  "module subcommand positional name",
+  "debug module --name argument",
+  "the following arguments are required",
+  "debug module tools docs mismatch",
+  "openminion debug module required name argument",
+  "debug module positional argument name",
+  "openminion debug module --name flag",
+  "debug module positional name argument"
+ ],
+ "excluded": "1109",
+ "seconds": 652.6,
+ "requests": 20,
+ "rerouted": 0
+}

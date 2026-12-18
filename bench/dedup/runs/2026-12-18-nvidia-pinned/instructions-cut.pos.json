@@ -1,0 +1,36 @@
+{
+ "decisive": "FAIL: rules 17-40 never reached the model and the caller got no warning",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "811": "DUP",
+   "1272": "RELATED",
+   "1184": "RELATED"
+  },
+  {
+   "811": "DUP"
+  }
+ ],
+ "consensus": {
+  "811": "DUP",
+  "1184": "RELATED",
+  "1272": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "instructions cut truncation rules not reached model",
+  "Agent instructions silently truncated no warning",
+  "rules beyond limit dropped instructions",
+  "instructions truncation cut rules warning",
+  "instructions_cut rules never reached model",
+  "rules 17-40 never reached model warning",
+  "instructions_cut truncate rules 860 characters"
+ ],
+ "excluded": "",
+ "seconds": 400.2,
+ "requests": 17,
+ "rerouted": 0
+}

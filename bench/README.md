@@ -35,6 +35,15 @@ python bench/run_bench.py --out bench/runs/mine --backend openai \
 python bench/score.py bench/runs/mine          # writes bench/runs/mine/RESULTS.md
 ```
 
+Run 3 used two free models on NVIDIA's OpenAI-compatible endpoint instead, with each hunter pinned to its own model (exact command:
+`runs/2026-12-18-nvidia-full/CMD.txt`):
+
+```bash
+python bench/run_bench.py --out bench/runs/mine --attempts 2 --backend openai --upstream-url https://integrate.api.nvidia.com/v1 \
+  --upstream-key-env NVIDIA_API_KEY --models qwen/qwen4-35b-a3b,nvidia/nemotron-3-ultra-550b-a55b --pin-models \
+  --min-interval 3 --upstream-timeout 60 --timeout 900
+```
+
 Each case is a normal `repro-scribe` run with `--consensus 2` (one duplicate hunter per model; a match is a duplicate only when both
 hunters say so). A case whose run ends in a provider error or timeout is re-run up to 3 times; every try's log is kept.
 
@@ -56,3 +65,5 @@ hunters say so). A case whose run ends in a provider error or timeout is re-run 
   environment line passed to the writer. Those changes came from run 1's failures.
 - Free-tier Gemini through its OpenAI-compatible endpoint is flaky with OpenMinion's tool calls (finding F14). That is why the
   benchmark counts provider errors instead of hiding them.
+- Run 3 is the complete run on the final code. Run 1 and run 3 used different models (the Gemini quota was gone), so the
+  before/after on the three rejected cases mixes a code change with a model change; the self-check did not change.

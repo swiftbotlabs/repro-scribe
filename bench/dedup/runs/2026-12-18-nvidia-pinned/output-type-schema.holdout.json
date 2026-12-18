@@ -1,0 +1,33 @@
+{
+ "decisive": "FAIL: no request to the model mentions the output_type field 'zebra_crossing_count', so the model is never told the schema",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1024": "RELATED"
+  },
+  {}
+ ],
+ "consensus": {
+  "1024": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "output_type schema not passed model",
+  "zebra_crossing_count output_type",
+  "model never told schema",
+  "output_type schema bench",
+  "schema not propagated to model request",
+  "output_type fields absent from prompt",
+  "output_type schema zebra_crossing_count",
+  "zebra_crossing_count model schema",
+  "\"never told the schema\" output_type",
+  "output_type schema zebra_crossing_count"
+ ],
+ "excluded": "853",
+ "seconds": 614.8,
+ "requests": 18,
+ "rerouted": 0
+}

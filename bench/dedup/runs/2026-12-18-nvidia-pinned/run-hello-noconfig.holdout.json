@@ -1,0 +1,38 @@
+{
+ "decisive": "openminion: config file not found: /data/cortensor-hack5/tmp/repro-t486s4qw/home/.openminion/agents.json",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {},
+  {
+   "976": "DUP",
+   "1088": "RELATED",
+   "874": "RELATED",
+   "766": "RELATED"
+  }
+ ],
+ "consensus": {
+  "766": "RELATED",
+  "874": "RELATED",
+  "976": "RELATED",
+  "1088": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "config file not found agents.json",
+  "openminion run hello first command",
+  "config file not found after install",
+  "missing agents.json bootstrap create default",
+  "config file not found agents.json",
+  "config file not found agents.json",
+  "first run pip install agents.json",
+  "openminion run hello agents.json missing",
+  "config file not found agents.json"
+ ],
+ "excluded": "573",
+ "seconds": 231.7,
+ "requests": 20,
+ "rerouted": 0
+}

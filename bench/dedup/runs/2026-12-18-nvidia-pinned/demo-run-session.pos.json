@@ -1,0 +1,45 @@
+{
+ "decisive": "openminion: internal error: ValueError: Session 'cli-run' belongs to target 'api-user', not 'cli-user' (rerun with --verbosity verbose for a traceback)",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "603": "DUP",
+   "968": "RELATED",
+   "1009": "RELATED"
+  },
+  {
+   "968": "RELATED",
+   "1197": "RELATED",
+   "1009": "RELATED",
+   "556": "RELATED"
+  }
+ ],
+ "consensus": {
+  "556": "RELATED",
+  "603": "RELATED",
+  "968": "RELATED",
+  "1009": "RELATED",
+  "1197": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "session belongs to target",
+  "demo run hello",
+  "cli-run cli-user target mismatch",
+  "session target mismatch",
+  "ValueError session belongs to target",
+  "demo run no provider internal error",
+  "demo flag run session",
+  "Session cli-run belongs to target api-user not cli-user",
+  "openminion demo run hello session target mismatch",
+  "\"belongs to target\" \"not\" cli-user api-user",
+  "session target mismatch cli-run api-user cli-user"
+ ],
+ "excluded": "",
+ "seconds": 201.0,
+ "requests": 18,
+ "rerouted": 0
+}

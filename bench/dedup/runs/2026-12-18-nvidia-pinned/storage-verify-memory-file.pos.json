@@ -1,0 +1,39 @@
+{
+ "decisive": "FAIL: storage verify reported pass but checked a new file named ':memory:' in /data/cortensor-hack5/tmp/repro-1mmu6i5l instead of the home's databases",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1098": "DUP",
+   "1097": "RELATED"
+  },
+  {
+   "1098": "DUP"
+  }
+ ],
+ "consensus": {
+  "1097": "RELATED",
+  "1098": "DUP"
+ },
+ "step_failures": [
+  "dup_hunter_2 try 1/3: ProviderError: PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai response returned an unsupported tool). Please retry or switch mo"
+ ],
+ "searches": [
+  "storage verify wrong database",
+  "verify pass checked memory file",
+  "storage verify home databases",
+  "storage verify databases fix",
+  "storage verify memory home databases",
+  "openminion storage verify memory file",
+  "storage verify memory home databases",
+  "storage verify memory home databases",
+  "openminion storage verify :memory:",
+  "storage verify memory home databases"
+ ],
+ "excluded": "",
+ "seconds": 460.7,
+ "requests": 24,
+ "rerouted": 0
+}

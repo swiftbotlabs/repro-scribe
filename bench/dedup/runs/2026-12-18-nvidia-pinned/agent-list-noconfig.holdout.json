@@ -1,0 +1,33 @@
+{
+ "decisive": "openminion: config file not found: /data/cortensor-hack5/tmp/repro-y4z53fv5/home/.openminion/agents.json",
+ "hunter_models": [
+  "qwen/qwen4-35b-a3b",
+  "nvidia/nemotron-3-ultra-550b-a55b"
+ ],
+ "hunters": [
+  {
+   "1103": "RELATED"
+  },
+  {
+   "1103": "RELATED"
+  }
+ ],
+ "consensus": {
+  "1103": "RELATED"
+ },
+ "step_failures": [],
+ "searches": [
+  "config file not found agents.json",
+  "agent list fresh install error",
+  "openminion agent list empty",
+  "config file not found agent list",
+  "config file not found agents.json",
+  "openminion agent list config file not found",
+  "fresh install empty list agents.json",
+  "config file not found agents.json fresh install"
+ ],
+ "excluded": "573",
+ "seconds": 227.9,
+ "requests": 17,
+ "rerouted": 0
+}
