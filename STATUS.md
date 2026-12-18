@@ -21,5 +21,5 @@
 ## Known issues / next
 - Free-tier limits: Groq answers 413 on the default tool set (finding F1); Gemini flash-lite through `--backend openai` is the tested path.
 - Dedup recall: run 3 found 4 of 6 known duplicates as DUP, one more as RELATED, and missed #573 (bench/RESULTS.md); the dedup benchmark shows the same trade: consensus gives up recall for no false duplicates.
-- Upstream: F12 (`status tools` leaves a daemon running) and F13 (INFO logs on `tasks list`, with a proposed fix), found by the benchmark; reported as openminion#ISSUE_F12 and openminion#ISSUE_F13.
+- Upstream: F12 (`status tools` leaves a daemon running) and F13 (INFO logs on `tasks list`, with a proposed fix), found by the benchmark; reported as openminion#1289 and openminion#1290.
 - Portal: slow (minutes per turn) and 502s on model-output errors (F10); the gateway retries and reroutes. On 18 Dec a new run timed out (41 min, 10 requests, 4 answered) and a dedup run got 2 answers in 51 attempts (bench/dedup/runs/2026-12-18-portal/NOTE.md); the 20 Nov run is the complete one.

@@ -153,7 +153,7 @@ the job ends with a server still listening, holding the home's files. `status re
 the other inspect commands could do the same, or print that they started a daemon. Repro: `python bench/cases/status_tools_daemon.py`
 (exits 1 while it happens). Repro Scribe noticed it in its own sandbox: `reproduce` now stops anything left running in its temp home
 and reports `left_running_after_exit`. Not in the 18 Dec issue snapshot; related: #1054 (daemon outlives its deleted home).
-Reported upstream as openminion#ISSUE_F12.
+Reported upstream as openminion#1289.
 
 ## F13. `openminion tasks list` prints ~67 INFO bootstrap lines on stderr (0.1.27, new variant of #882)
 
@@ -163,7 +163,7 @@ A plain listing command on a fresh home writes the runtime's bootstrap and migra
 Cause: `cli/commands/run.py` turns default INFO logs off when `OPENMINION_LOG_LEVEL` is unset (`logging.disable(logging.INFO)`),
 but `cli/main.py` builds `APIRuntime.from_config_path(...)` for every other `needs_app` command without that guard. Checked from
 outside on 0.1.27: with INFO disabled around that branch, the same `tasks list` writes 1 stderr line instead of 49, and
-`OPENMINION_LOG_LEVEL=INFO` brings all 49 back. Reported upstream as openminion#ISSUE_F13, with the fix offered as a PR.
+`OPENMINION_LOG_LEVEL=INFO` brings all 49 back. Reported upstream as openminion#1290, with the fix offered as a PR.
 
 ## F14. OpenAI-compatible providers: "unsupported tool" and empty responses end a turn
 
